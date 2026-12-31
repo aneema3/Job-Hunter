@@ -59,6 +59,7 @@ def heading(t, F):
     if not all(w.casefold() in HEAD or any(a.search(w) and any(b.search(f['text']) for f in F.values()) for a, b in NEEDS) for w in L): return ''
     return t[0].upper() + t[1:]
 FREEWORK = set('experience work professional relevant related employment history'.split()) # every job stands under this one, so it may not name a field
+def usual(student): return ('summary', 'education', 'work', 'projects', 'skills', 'extras') if student else ('summary', 'work', 'projects', 'skills', 'education', 'extras')
 def holds(c, k): return c[k] if k in TITLES else next((x['points'] for x in c.get('sections') or [] if x['id'] == k), None)
 def says(a, b):
     """Does line a still tell most of b?"""
@@ -107,10 +108,10 @@ def build(a, brief, start, show):
             if q and len(P) < 5 and not any(same(q['text'], y) for y in stand): P.append(q); stand.append(q['text'])
         if P: i = f"Z{len(c['sections']) + 1}"; at[words(t)] = i; c['sections'].append(dict(id=i, title=t, points=P))
     c['extras'] = [x for x in c['extras'] if x.get('facts') or not any(x['id'] in q['facts'] and says(q['text'], x['text']) for z in c['sections'] for q in z['points'])] # it moved there
-    usual = [k for k in (('summary', 'education', 'work', 'projects', 'skills', 'extras') if start['student'] else ('summary', 'work', 'projects', 'skills', 'education', 'extras')) if c[k]]
+    plain = [k for k in usual(start['student']) if c[k]]
     wish = [(at.get(words(str(x['section'] or ''))), heading(x['title'], F)) for x in a.get('order') or []]; wish = [(k, t) for k, t in wish if k and holds(c, k)]; named = dict(reversed(wish))
     rest = [x['id'] for x in c['sections'] if len(named) < 2 or x['id'] not in named]
-    c['order'] = [k for k in dict.fromkeys(['summary'] + [k for k, _ in wish] + rest + usual) if holds(c, k)] if len(named) > 1 else usual[:-1] + rest + usual[-1:]
+    c['order'] = [k for k in dict.fromkeys(['summary'] + [k for k, _ in wish] + rest + plain) if holds(c, k)] if len(named) > 1 else plain[:-1] + rest + plain[-1:]
     c['titles'] = {k: t for k, t in named.items() if k in TITLES and t and t != TITLES[k] and (k != 'work' or set(words(t).split()) <= FREEWORK)}
     return c, good[0]
 
@@ -136,7 +137,7 @@ def trim(c):
 def visible(c):
     """What a resume may show. No ids, no references."""
     e = lambda x: {**{k: v for k, v in x.items() if k not in ('id', 'points')}, 'points': [q['text'] for q in x['points']]}
-    return dict(order=list(c['order']), pages=c['pages'], summary=c['summary']['text'] if c['summary'] else '', education=[{k: v for k, v in x.items() if k != 'id'} for x in c['education']], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(group=g['group'], items=list(g['items'])) for g in c['skills']], extras=[x['text'] for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=dict(c.get('titles') or {}))
+    return dict(order=list(c['order']), pages=c['pages'], summary=c['summary']['text'] if c['summary'] else '', education=[{k: v for k, v in x.items() if k != 'id'} for x in c['education']], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(group=g['group'], items=list(g['items'])) for g in c['skills']], extras=[x['text'] for x in c['extras']], sections=[dict(key=x['id'], **e(x)) for x in c.get('sections') or []], titles=dict(c.get('titles') or {}))
 
 def about(brief):
     """The brief, as the AI reads it. Eligibility stays out: a resume has nothing to say about it."""

@@ -90,18 +90,27 @@ def note(s, rows):
 
 def changes(start, c):
     """What is different from the original, found by comparing, not by asking."""
-    o, T = start['original'], {f['id']: f['text'] for f in start['facts']}; points = {p['id']: p['text'] for k in ('work', 'projects') for e in o[k] for p in e['points']}; out = []; used = set()
+    o, T = start['original'], {f['id']: f['text'] for f in start['facts']}; points = {p['id']: p['text'] for k in ('work', 'projects') for e in o[k] for p in e['points']}; out = []; used = set(); told = set(); facts = '\n'.join(T.values())
     add = lambda what, line='', was='', now='': out.append(dict(what=what, line=line, was=was, now=now))
     if c['summary']: add('summary', c['summary']['id'], '', c['summary']['text'])
     for e in c['work'] + c['projects']:
         for q in e['points']:
             used.update(q['facts']); f = [T[i] for i in q['facts'] if i in points or i[0] == 'A' and i in T] or [T[i] for i in q['facts'] if i in T]
-            if W.words(q['text']) not in {W.words(t) for t in T.values()}: add('reworded', q['id'], ' / '.join(f), q['text'])
+            if W.words(q['text']) in {W.words(t) for t in T.values()}: continue
+            own = {i for i in q['facts'] if i in points or i[0] == 'A'}; new = not own or own <= told; told |= own # the first line on a fact says it in other words; the next one is new
+            add('new point' if new else 'reworded', q['id'], '' if new else ' / '.join(f), q['text'])
+    for x in c.get('sections') or []:
+        add('section added', x['points'][0]['id'], '', x['title']); used.update(i for q in x['points'] for i in q['facts'])
+        for q in x['points']:
+            if W.words(q['text']) not in {W.words(t) for t in T.values()}: add('new point', q['id'], '', q['text'])
+    titles = c.get('titles') or {}; [add('renamed', '', W.TITLES[k], t) for k, t in titles.items()]; now = [k for k in c['order'] if k in W.TITLES]; name = {**W.TITLES, **titles, **{x['id']: x['title'] for x in c.get('sections') or []}}
+    if now != [k for k in W.usual(start['student']) if k in now]: add('reordered', '', '', ', '.join(name[k] for k in c['order']))
     if c['projects'] and o['projects'] and c['projects'][0]['id'] != o['projects'][0]['id']: add('moved first', c['projects'][0]['id'], '', c['projects'][0]['name'])
     had = {i.casefold() for g in o['skills'] for i in g['items']}; now = {i.casefold() for g in c['skills'] for i in g['items']}
     for n, g in enumerate(c['skills'], 1):
         new = [i for i in g['items'] if i.casefold() not in had]
-        if new: add('skill added', f'S{n}', '', ', '.join(new))
+        for what, L in (('skill added', [i for i in new if has(facts, i)]), ('skill shown', [i for i in new if not has(facts, i)])):
+            if L: add(what, f'S{n}', '', ', '.join(L))
     shown = {e['id'] for e in c['work'] + c['projects']}
     for k in ('work', 'projects'):
         for e in o[k]:
@@ -109,5 +118,5 @@ def changes(start, c):
             else: [add('left out', '', p['text']) for p in e['points'] if p['id'] not in used]
     gone = [i for g in o['skills'] for i in g['items'] if i.casefold() not in now]
     if gone: add('left out', '', ', '.join(gone))
-    [add('left out', '', x['text']) for x in o['extras'] if x['id'] not in {y['id'] for y in c['extras']}]
+    [add('left out', '', x['text']) for x in o['extras'] if x['id'] not in {y['id'] for y in c['extras']} and x['id'] not in used]
     return out

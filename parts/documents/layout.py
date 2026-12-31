@@ -22,7 +22,7 @@ def resume(c, r):
     def entry(x, a, b, url=None): return [('row', [(a, True, url)] + ([((', ' if a else '') + b, False, None)] if b else []), dates(x))]
     def draw(k):
         if k == 'summary': return [('para', [(clean(r['summary']), False, None)])] if clean(r['summary']) else []
-        if k == 'skills': return [('para', [(clean(g['group']) + ': ', True, None), (joined(*g['items']), False, None)]) for g in r[k] if joined(*g['items'])]
+        if k == 'skills': return [('para', ([] if len(r[k]) == 1 and clean(g['group']) == 'Skills' else [(clean(g['group']) + ': ', True, None)]) + [(joined(*g['items']), False, None)]) for g in r[k] if joined(*g['items'])]
         if k == 'extras': return [('bullet', [(clean(x), False, None)]) for x in r[k] if clean(x)]
         out = []
         for x in r[k]:
@@ -30,9 +30,10 @@ def resume(c, r):
             elif k == 'work': out += entry(x, clean(x.get('title') or x.get('org')), joined(x.get('title') and x.get('org'), x.get('place'))) + points(x)
             else: out += entry(x, clean(x.get('name')), joined(*(x.get('tools') or [])), link(x.get('link'))) + points(x)
         return out
+    own = {x['key']: x for x in r.get('sections') or []}
     for k in r['order']:
-        b = draw(k)
-        if b: B += [('head', TITLES[k].upper())] + b
+        b = draw(k) if k in TITLES else points(own[k]) if k in own else []; t = clean(own[k]['title']) if k in own else clean((r.get('titles') or {}).get(k)) or TITLES.get(k, '')
+        if b: B += [('head', t.upper())] + b
     return B
 def text(b):
     if b[0] in ('name', 'head'): return b[1]

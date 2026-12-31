@@ -208,9 +208,11 @@ def spots(c, T):
     if c['summary']: add(c['summary'], 'summary', '', c['summary']['text'], [])
     for k in ('work', 'projects'):
         for e in c[k]: [add(q, 'point', F.joined(e.get('title') or e.get('name'), e.get('org')), q['text'], q['facts']) for q in e['points']]
+    for x in c.get('sections') or []: [add(q, 'own', '', q['text'], q['facts']) for q in x['points']]
     for x in c['extras']: add(x, 'extra', '', x['text'], x.get('facts') or [x['id']])
     for n, g in enumerate(c['skills'], 1): g['id'] = f'S{n}'; add(g, 'skill', g['group'], ', '.join(g['items']), [])
     return out
+def alike(a, b): a, b = set(W.words(a).split()), set(W.words(b).split()); return round(len(a & b) / len(a | b or {1}), 2)
 def mine(r, which='done'):
     """The AI's resume with the person's own changes put in. -> content, ids of the changes that found their place"""
     d = r[which]; c = copy.deepcopy(d['content']); L = spots(c, d['facts']); used, gone = {}, set()
@@ -219,14 +221,16 @@ def mine(r, which='done'):
             if e['id'] in used.values(): continue
             fits = [x for x in L if id(x['q']) not in used and x['kind'] == e['kind'] and x['at'] == e['at'] and (x['facts'] == e['facts'] if exact else set(x['facts']) & set(e['facts']))]
             if not fits: continue
-            x = max(fits, key=lambda x: (x['text'] == e['was'], len(set(x['facts']) & set(e['facts'])))); q = x['q']; used[id(q)] = e['id']; q.update(own=True, edit=e['id'])
+            x = max(fits, key=lambda x: (x['text'] == e['was'], alike(x['text'], e['was']), len(set(x['facts']) & set(e['facts'])))); q = x['q']; used[id(q)] = e['id']; q.update(own=True, edit=e['id'])
             if not e['text']: gone.add(id(q))
             elif e['kind'] == 'skill': q['items'] = e['text'].split(', ')
             else: q['text'] = e['text']
     if c['summary'] and id(c['summary']) in gone: c['summary'] = None
     for e in c['work'] + c['projects']: e['points'] = [q for q in e['points'] if id(q) not in gone]
     for k in ('extras', 'skills'): c[k] = [x for x in c[k] if id(x) not in gone]
-    c['order'] = [k for k in c['order'] if c[k]]; return c, set(used.values())
+    for x in c.get('sections') or []: x['points'] = [q for q in x['points'] if id(q) not in gone]
+    if c.get('sections'): c['sections'] = [x for x in c['sections'] if x['points']]
+    c['order'] = [k for k in c['order'] if W.holds(c, k)]; return c, set(used.values())
 def said(r): return hashlib.sha256(json.dumps(sorted((e['was'], e['text']) for e in r['edits'])).encode()).hexdigest()[:16] if r.get('edits') else ''
 def told(r):
     """The explanation, where the person's own lines are called theirs."""
@@ -234,7 +238,7 @@ def told(r):
 def sheet(d, c):
     """The resume with an id on every part, and under each line the person's own words it rests on."""
     T = d['facts']; spots(c, T); q = lambda x: dict(id=x['id'], text=x['text'], own=bool(x.get('own')), **{'from': [T[i] for i in x.get('facts') or [] if i in T]}); e = lambda x: {**x, 'points': [q(y) for y in x['points']]}
-    return dict(order=c['order'], pages=c['pages'], summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']])
+    return dict(order=c['order'], pages=c['pages'], summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=c.get('titles') or {})
 
 def start(part):
     t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.offer('list', t.list)

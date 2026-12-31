@@ -22,6 +22,11 @@ class Layout(unittest.TestCase):
     def test_order_and_headings(self):
         t = flat(L.resume(C, resume())); at = [t.index(x) for x in ('Maya Okonkwo', 'Oakland, CA', 'SUMMARY', 'EDUCATION', 'EXPERIENCE', 'PROJECTS', 'SKILLS', 'ADDITIONAL')]; self.assertEqual(at, sorted(at))
         t = flat(L.resume(C, resume(order=['work', 'education']))); self.assertLess(t.index('EXPERIENCE'), t.index('EDUCATION')); self.assertNotIn('SKILLS', t)
+    def test_own_sections_and_headings(self):
+        r = resume(order=['summary', 'projects', 'Z1', 'work'], titles=dict(projects='Software Projects'), sections=[dict(key='Z1', title='Volunteer Experience', points=['Tutored children on Saturdays'])]); t = flat(L.resume(C, r)); at = [t.index(x) for x in ('SUMMARY', 'SOFTWARE PROJECTS', 'VOLUNTEER EXPERIENCE', 'Tutored children', 'EXPERIENCE\nSoftware')]; self.assertEqual(at, sorted(at)); self.assertNotIn('\nPROJECTS', t)
+    def test_one_group_called_skills_needs_no_label(self): t = flat(L.resume(C, resume(skills=[dict(group='Skills', items=['Python', 'Git'])]))); self.assertIn('SKILLS\nPython, Git', t); t = flat(L.resume(C, resume(skills=[dict(group='Skills', items=['Python']), dict(group='Tools', items=['Git'])]))); self.assertIn('Skills: Python\nTools: Git', t)
+    def test_a_section_that_is_not_there(self): t = flat(L.resume(C, resume(order=['work', 'Z1', 'nonsense']))); self.assertIn('EXPERIENCE', t); self.assertNotIn('NONSENSE', t); self.assertNotIn('Z1', t)
+    def test_an_odd_heading_is_only_text(self): h = L.html(L.resume(C, resume(titles=dict(work='<b>x</b>')))); self.assertNotIn('<b>X</b>', h); self.assertNotIn('<b>x</b>', h)
     def test_everything_is_on_it(self):
         t = flat(L.resume(C, resume()))
         for x in ('maya@example.edu', '(415) 555-0142', 'linkedin.com/in/mayaok', 'github.com/mayaok', 'San Jose State University', 'Bachelor of Science, Computer Science', 'GPA 3.7', 'Aug 2024 – May 2028', 'Software Intern', 'Lumen Freight', 'Jun 2026 – Aug 2026', 'Built a tracking page in React for 40 dispatchers', 'Tidepool', 'Python, SQLite', 'Languages: Python, TypeScript, C++', 'Spanish, fluent'): self.assertIn(x, t)
@@ -50,6 +55,10 @@ class Fit(unittest.TestCase):
         have = flat(L.resume(C, r)); [self.assertNotIn(x, have) for x in out]; every = [q for e in b['work'] for q in e['points']]; self.assertEqual(sorted([q for e in r['work'] for q in e['points']] + [x for x in out if x in every]), sorted(every))
     def test_two_pages_may_be_two(self): r, level, out, n = P.fit(C, dict(big(4, 5), pages=2), self.printer(5000)); self.assertLessEqual(n, 2); self.assertEqual(out, [])
     def test_smallest_text_is_readable(self): self.assertGreaterEqual(min(x['size'] for x in L.LEVELS), 10); self.assertEqual([x['size'] for x in L.LEVELS], sorted((x['size'] for x in L.LEVELS), reverse=True))
+    def test_own_sections_get_shorter_too(self):
+        r = resume(order=['work', 'Z1'], sections=[dict(key='Z1', title='Design', points=[f'Point {i}' for i in range(5)])]); out = []
+        while (x := P.shorten(r)) is not None: out.append(x)
+        self.assertEqual(out[:4], ['Point 4', 'Point 3', 'Point 2', 'Point 1']); self.assertIn('Point 0', out); self.assertEqual(r['sections'], []); self.assertTrue(r['work'][0]['points'])
     def test_it_always_ends(self): r, level, out, n = P.fit(C, big(), lambda b, l: 3); self.assertEqual(n, 3); self.assertTrue(r['work'][0]['title'])
     def test_few_prints(self): P.fit(C, big(9, 6), self.printer(3500)); self.assertLessEqual(len(self.seen), 14)
     def test_an_unordered_section_is_not_counted_as_removed(self): r, l, out, n = P.fit(C, dict(big(), order=['work']), self.printer(3000)); self.assertNotIn('Spanish, fluent', out)

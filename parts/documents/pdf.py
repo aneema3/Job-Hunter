@@ -55,10 +55,11 @@ def save(page, out):
 
 def shorten(r):
     """Takes out the least relevant thing. Lines are in order of relevance, so the last ones go. -> what it said, or None when only the core is left."""
-    on = set(r['order']); W, J = r['work'] if 'work' in on else [], r['projects'] if 'projects' in on else []; E = [e for e in W + J if len(e['points']) > 1]; old = [e for e in W[1:] if e['points']]
+    on = set(r['order']); W, J = r['work'] if 'work' in on else [], r['projects'] if 'projects' in on else []; own = [x for x in r.get('sections') or [] if x['key'] in on]; E = [e for e in W + J + own if len(e['points']) > 1]; old = [e for e in W[1:] if e['points']]
     if E: return max(reversed(E), key=lambda e: len(e['points']))['points'].pop()
     if len(J) > 1: return J.pop()['name']
     if 'extras' in on and r['extras']: return r['extras'].pop()
+    if own: x = own[-1]; r['sections'].remove(x); r['order'] = [k for k in r['order'] if k != x['key']]; return x['points'][0] if x['points'] else x['title']
     if old: return old[-1]['points'].pop()
     if len(W) > 1: x = W.pop(); return L.joined(x.get('title'), x.get('org'))
     if 'skills' in on and len(r['skills']) > 1: g = r['skills'].pop(); return f"{g['group']}: {', '.join(g['items'])}"

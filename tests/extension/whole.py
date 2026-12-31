@@ -15,7 +15,9 @@ def ai(i, m, shape):
     ASKED.append(i + m); places.write(HOME + '/asked.json', ASKED); f = HOME + '/ai.txt'; bad = open(f).read().strip() if os.path.exists(f) else ''
     if bad: raise server.Unavailable('Claude Code is at its limit until 5 PM.' if bad == 'limit' else 'You are offline.', bad, time.time() + 2)
     if 'paragraphs' in shape['properties']: L = [(k, x) for k, x in re.findall(r'^\[([A-Z]\d+[.\d]*)[^\]]*\] (.*)$', m, re.M) if '.' in k]; return dict(paragraphs=[dict(sentences=[dict(text='I ' + x[:1].lower() + x[1:].rstrip('.') + '.', facts=[k]) for k, x in L[:3]])])
-    return echo(i, m, shape)
+    a = echo(i, m, shape)
+    if os.environ.get('BOLD') and 'sections' in shape['properties']: f = re.findall(r'^\[([WP]\d+\.\d+)[^\]]*\] (.*)$', m, re.M); a.update(sections=[dict(title='Web Development', points=[dict(text='Tested and debugged pages with the people who use them', facts=[f[0][0]])])], implied=[dict(item='Problem solving', facts=[f[0][0]])], order=[dict(section='skills', title='Technical Skills'), dict(section='Web Development', title=''), dict(section='work', title='')])
+    return a
 if not os.environ.get('OLDHOME'):
     S = os.environ.get('SEED') or '{}'; S = json.load(open(S[1:])) if S[0] == '@' else json.loads(S); J = {j['id']: {**dict(remote=False, posted=time.time() - 9e4, found=time.time(), type='', via='', score=80, why='', gap='', hidden=False), **j} for j in S.pop('jobs', [])}; open(HOME + '/ai.txt', 'w').write(S.pop('trouble', ''))
     HUNT = S.pop('hunt', dict(on=True, every=24))

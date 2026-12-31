@@ -12,8 +12,8 @@
 | 5.8 Fact check, new rule (revises 5.4) | **done** |
 | 5.9 Writer (revises 5.3) | **done** |
 | 5.10 Sections (revises 5.3) | **done** |
-| 5.11 Page, PDF and Word (revises 5.6) | next |
-| 5.12 Score (revises 5.5) | |
+| 5.11 Page, PDF and Word (revises 5.6) | **done** |
+| 5.12 Score (revises 5.5) | next |
 | 5.13 Resumes already made (extends 5.7) | |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
@@ -415,3 +415,17 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Live (Claude Code, 10 requests):** software: Relevant Coursework, Software Projects, Technical Skills, Volunteer Experience. Marketing: Events and Leadership, Relevant Coursework. Medical assistant: the certification moved to the top. Finance: reordered only. "Technical Support Experience" over all jobs was refused, as intended.
 
 **Weak:** jobs can't be split into two headings such as "Marketing Experience" and "Other Experience".
+
+## 5.11 Page, PDF and Word (revises 5.6)
+**Purpose:** show what 5.9 and 5.10 made, everywhere the resume goes.
+
+- **Page (`web/page.js`, `part.py`):** own sections and renamed headings in the AI's order. Every line in them says what it is based on and can be changed or taken out. An emptied section goes, and comes back with Undo.
+- **Read it first:** above the resume, once, and only when it has points or skills beyond the person's own words: "Read it before you apply, and change anything that isn't true for you."
+- **What I changed:** also lists new points, skills the work shows, new sections, changed headings and a new order.
+- **PDF and Word (`parts/documents/layout.py`, `pdf.py`):** the same sections and headings. When it doesn't fit, own sections get shorter like jobs do, and go before a job's last point.
+- **Hand edits:** several points may now rest on the same fact, so after a rewrite an edit goes to the line most like the one it replaced.
+- Resumes made before this still open, and can be edited.
+
+**Tests:** `BoldPage` (11), five in `test_documents.py`, and `tailor` in `pages.mjs` (18 checks in a real browser, light, dark and phone size). Before the code, all but three failed. 9 deliberate breaks, all caught.
+
+**Looked at:** the PDF and the Word file of two live resumes from 5.10. A "Skills:" label right under the SKILLS heading was removed.
