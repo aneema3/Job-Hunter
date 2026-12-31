@@ -1,0 +1,1499 @@
+[
+[
+"s",
+"Do you require visa sponsorship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or will you in the future require employment visa sponsorship to work in the country in which the job you're applying for is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"We collect information about your right to work in Singapore and whether you may require employer sponsorship to assess applicable work authorisation requirements and support immigration compliance. We will handle such information in accordance with our privacy notice and applicable legal requirements.",
+[
+"Singapore citizen",
+"Singapore permanent resident",
+"Foreign national"
+]
+],
+[
+"A",
+"Are you authorized to work in the country for which you applied?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"What Duolingo sponsored conferences have you attended and/or organizations are you a part of?",
+[
+"Rewriting the Code",
+"ColorStack"
+]
+],
+[
+"S",
+"Will you now, or in the future, require sponsorship (i.e. H-1B visa, etc.) to legally work in the U.S.?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"If so, are you eligible or currently in a period of Optional Practical Training (OPT)?",
+[
+"Yes",
+"No",
+"NA"
+]
+],
+[
+"-",
+"After the OPT, are you eligible for a 24-month OPT extension or are currently in a 24-month OPT extension based upon a degree from a qualifying U.S. institution in Science, Technology, Engineering, or Mathematics after the Optional Practical Training (OPT)?",
+[
+"Yes",
+"No",
+"NA"
+]
+],
+[
+"A",
+"Are you authorized to work lawfully in the United States for Duolingo?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Are you authorized to work in the location(s) you selected in your previous response?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you authorized to work lawfully in the United States for Oscar?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require sponsorship for employment visa status (e.g., H-1B visa status, etc.) to work legally for Oscar in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Federal law and our policies, as a condition of employment, require employees show proof of legal eligibility to work in the United States. Are you authorized to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the United States for our Company?",
+[
+"Yes",
+"No"
+]
+],
+[
+"s",
+"Will you now or in the future require sponsorship for a visa to remain in your current location?",
+[
+"No",
+"Yes, Netherlands Highly Skilled Migrant Visa",
+"Yes, Ireland Highly Skilled Worker Visa",
+"Yes, EU Blue Card",
+"Yes, USMCA Professional (TN) Visa (USA)",
+"Yes, F-1 Visa OPT (USA)",
+"Yes, but not one of the visas listed here"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country where the job is located?",
+[
+"Yes, I am currently legally authorized to work in the country where the job is located.",
+"No, I am not currently legally authorized to work in the country where the job is located."
+]
+],
+[
+"s",
+"Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
+[
+"Yes, I will require immigration sponsorship now to legally work in the country where the job is located.",
+"Yes, I will require immigration sponsorship in the future to legally work in the country where the job is located.",
+"No, I do not and will not require immigration sponsorship to legally work in the country where the job is located."
+]
+],
+[
+"W",
+"Work Authorization",
+[
+"I am authorized to work for any employer in the country in which this position is based.",
+"I require/will require Lyft's sponsorship to obtain work authorization in the country in which this position is based (e.g. H-1B, TN, etc.)",
+"My status to work in the country in which this position is based is unknown."
+]
+],
+[
+"-",
+"I certify that the facts set forth in this Application for Employment are true and complete to the best of my knowledge. I understand that if I am employed, false statements, omissions or misrepresentations may result in my dismissal. I authorize the Employer to make an investigation of any of the facts set forth in this application and release the Employer from any liability. The employer may contact any provided references.",
+[]
+],
+[
+"A",
+"Are you legally authorized to work in the country in which you are applying for a position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require employer sponsorship or other employer assistance to obtain, extend, or maintain authorization to work in the country in which you are applying for a position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"If you do require employee sponsorship or assistance for work authorization, please list the type of support you may require.",
+[]
+],
+[
+"A",
+"Are you currently authorized to work in the U.S.?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require immigration sponsorship to work at Reddit?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you currently authorized to work in this country?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship for work authorization?",
+[
+"No, I can work for any employer in the offer location without sponsorship",
+"Yes, I require sponsorship for work authorization in the offer location"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship or a visa transfer for employment visa status (ie: H-1B visa)?",
+[
+"No, I can work for any US employer without sponsorship (eg: US citizen, permanent resident, EAD, etc.)",
+"Yes, I require sponsorship or a visa transfer (eg: J-1, F-1 CPT/OPT, H-1B, TN, etc.)"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country where this position is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you require sponsorship for employment visa status now or in the future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally work authorized to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now (or in the future) require visa sponsorship in order to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country in which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now or will you in the future need sponsorship for employment visa status in the country in which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+[
+"Yes",
+"No"
+]
+],
+[
+"w",
+"Are you legally authorised to work full-time in the country where this job is based?",
+[
+"Yes, no restriction.",
+"Yes, but I will need sponsorship in the future.",
+"No, I need sponsorship now."
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require immigration sponsorship for work authorization to work in this location?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Asana is seeking the below information for the exclusive and limited purpose of complying with U.S. export control laws given that the position for which you are applying may require access to technology subject to those laws. We will not use the information that you provide for any other purpose. Are you a citizen or legal permanent resident of Cuba, Iran, North Korea, Syria or Ukraine (Crimea region)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"s",
+"Do you require immigration sponsorship to work for Affirm in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you require immigration sponsorship at any point in the future to maintain authorization to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Do you now or in the future require sponsorship for employment visa status in Poland?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Are you an EU citizen (a citizen of European Union Member State)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you authorized to work in the stated location of this role?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"If you're not authorized to work at the stated location, what sponsorship would you require for the role?",
+[]
+],
+[
+"A",
+"Are you legally authorized to work in the country where you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require visa sponsorship for employment?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require visa sponsorship for employment at Gusto?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you authorized to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require immigration sponsorship to work for Instacart?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you, now or in the future, require sponsorship to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Your response is mandatory when applying for a U.S.-based position. Do you need, or will you need in the future, any immigration related support or sponsorship from Amazon in order to begin or continue employment with Amazon?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"In which country/region do you have citizenship?",
+[
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bhutan",
+"Bolivia",
+"Bosnia and Herzegovina",
+"Botswana",
+"Brazil",
+"Brunei",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Cabo Verde",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Colombia",
+"Comoros",
+"Congo, Democratic Republic of the",
+"Congo, Republic of the",
+"Costa Rica",
+"Cote d'Ivoire",
+"Croatia",
+"Cuba",
+"Cyprus",
+"Czechia",
+"Denmark",
+"Djibouti",
+"Dominica",
+"Dominican Republic",
+"Ecuador",
+"Egypt",
+"El Salvador",
+"Equatorial Guinea",
+"Eritrea",
+"Estonia",
+"Eswatini",
+"Ethiopia",
+"Fiji",
+"Finland",
+"France",
+"Gabon",
+"Gambia",
+"Georgia",
+"Germany",
+"Ghana",
+"Greece",
+"Grenada",
+"Guatemala",
+"Guinea",
+"Guinea-Bissau",
+"Guyana",
+"Haiti",
+"Honduras",
+"Hungary",
+"Iceland",
+"India",
+"Indonesia",
+"Iran",
+"Iraq",
+"Ireland",
+"Israel",
+"Italy",
+"Jamaica",
+"Japan",
+"Jordan",
+"Kazakhstan",
+"Kenya",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Kyrgyzstan",
+"Laos",
+"Latvia",
+"Lebanon",
+"Lesotho",
+"Liberia",
+"Libya",
+"Liechtenstein",
+"Lithuania",
+"Luxembourg",
+"Madagascar",
+"Malawi",
+"Malaysia",
+"Maldives",
+"Mali",
+"Malta",
+"Marshall Islands",
+"Mauritania",
+"Mauritius",
+"Mexico",
+"Micronesia",
+"Moldova",
+"Monaco",
+"Mongolia",
+"Montenegro",
+"Morocco",
+"Mozambique",
+"Myanmar",
+"Namibia",
+"Nauru",
+"Nepal",
+"Netherlands",
+"New Zealand",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"North Korea",
+"North Macedonia",
+"Norway",
+"Oman",
+"Pakistan",
+"Palau",
+"Palestine",
+"Panama",
+"Papua New Guinea",
+"Paraguay",
+"Peru",
+"Philippines",
+"Poland",
+"Portugal",
+"Qatar",
+"Romania",
+"Russia",
+"Rwanda",
+"Saint Kitts and Nevis",
+"Saint Lucia",
+"Saint Vincent and the Grenadines",
+"Samoa",
+"San Marino",
+"Sao Tome and Principe",
+"Saudi Arabia",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leone",
+"Singapore",
+"Slovakia",
+"Slovenia",
+"Solomon Islands",
+"Somalia",
+"South Africa",
+"South Korea",
+"South Sudan",
+"Spain",
+"Sri Lanka",
+"Sudan",
+"Suriname",
+"Sweden",
+"Switzerland",
+"Syria",
+"Taiwan",
+"Tajikistan",
+"Tanzania",
+"Thailand",
+"Timor-Leste",
+"Togo",
+"Tonga",
+"Trinidad and Tobago",
+"Tunisia",
+"Turkey",
+"Turkmenistan",
+"Tuvalu",
+"Uganda",
+"Ukraine",
+"United Arab Emirates (UAE)",
+"United Kingdom (UK)",
+"United States of America (USA)",
+"Uruguay",
+"Uzbekistan",
+"Vanuatu",
+"Vatican City (Holy See)",
+"Venezuela",
+"Vietnam",
+"Yemen",
+"Zambia",
+"Zimbabwe"
+]
+],
+[
+"-",
+"Since obtaining your most recent citizenship, did you afterwards become a permanent resident in any other country/region? This does not include temporary statuses such as student visas or time-limited work permits.",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"For the sole purpose of determining export licensing requirements, please provide your country of citizenship or legal permanent residence, whichever was obtained last.",
+[
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bhutan",
+"Bolivia",
+"Bosnia and Herzegovina",
+"Botswana",
+"Brazil",
+"Brunei",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Cabo Verde",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Colombia",
+"Comoros",
+"Congo, Democratic Republic of the",
+"Congo, Republic of the",
+"Costa Rica",
+"Cote d'Ivoire",
+"Croatia",
+"Cuba",
+"Cyprus",
+"Czechia",
+"Denmark",
+"Djibouti",
+"Dominica",
+"Dominican Republic",
+"Ecuador",
+"Egypt",
+"El Salvador",
+"Equatorial Guinea",
+"Eritrea",
+"Estonia",
+"Eswatini",
+"Ethiopia",
+"Fiji",
+"Finland",
+"France",
+"Gabon",
+"Gambia",
+"Georgia",
+"Germany",
+"Ghana",
+"Greece",
+"Grenada",
+"Guatemala",
+"Guinea",
+"Guinea-Bissau",
+"Guyana",
+"Haiti",
+"Honduras",
+"Hungary",
+"Iceland",
+"India",
+"Indonesia",
+"Iran",
+"Iraq",
+"Ireland",
+"Israel",
+"Italy",
+"Jamaica",
+"Japan",
+"Jordan",
+"Kazakhstan",
+"Kenya",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Kyrgyzstan",
+"Laos",
+"Latvia",
+"Lebanon",
+"Lesotho",
+"Liberia",
+"Libya",
+"Liechtenstein",
+"Lithuania",
+"Luxembourg",
+"Madagascar",
+"Malawi",
+"Malaysia",
+"Maldives",
+"Mali",
+"Malta",
+"Marshall Islands",
+"Mauritania",
+"Mauritius",
+"Mexico",
+"Micronesia",
+"Moldova",
+"Monaco",
+"Mongolia",
+"Montenegro",
+"Morocco",
+"Mozambique",
+"Myanmar",
+"Namibia",
+"Nauru",
+"Nepal",
+"Netherlands",
+"New Zealand",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"North Korea",
+"North Macedonia",
+"Norway",
+"Oman",
+"Pakistan",
+"Palau",
+"Palestine",
+"Panama",
+"Papua New Guinea",
+"Paraguay",
+"Peru",
+"Philippines",
+"Poland",
+"Portugal",
+"Qatar",
+"Romania",
+"Russia",
+"Rwanda",
+"Saint Kitts and Nevis",
+"Saint Lucia",
+"Saint Vincent and the Grenadines",
+"Samoa",
+"San Marino",
+"Sao Tome and Principe",
+"Saudi Arabia",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leone",
+"Singapore",
+"Slovakia",
+"Slovenia",
+"Solomon Islands",
+"Somalia",
+"South Africa",
+"South Korea",
+"South Sudan",
+"Spain",
+"Sri Lanka",
+"Sudan",
+"Suriname",
+"Sweden",
+"Switzerland",
+"Syria",
+"Taiwan",
+"Tajikistan",
+"Tanzania",
+"Thailand",
+"Timor-Leste",
+"Togo",
+"Tonga",
+"Trinidad and Tobago",
+"Tunisia",
+"Turkey",
+"Turkmenistan",
+"Tuvalu",
+"Uganda",
+"Ukraine",
+"United Arab Emirates (UAE)",
+"United Kingdom (UK)",
+"United States of America (USA)",
+"Uruguay",
+"Uzbekistan",
+"Vanuatu",
+"Vatican City (Holy See)",
+"Venezuela",
+"Vietnam",
+"Yemen",
+"Zambia",
+"Zimbabwe"
+]
+],
+[
+"-",
+"If offered employment by Amazon, would you be legally eligible to begin employment immediately?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship for work authorization?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require sponsorship for employment authorization in order to legally work in the location associated with this job posting?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Do you have legal authorization to work in the geographic region specified for the internship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require sponsorship to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Riot Games participates in E-Verify and will submit your information to the government for confirmation of your work authorization only after a conditional offer of employment has been made, unless doing so is required by federal law or as a condition of Riot Games' receipt of federal funds. After a condition offer of employment has been made, you will be required to present a document with your photo ID in connection when completing the I-9 form. If the government’s system does not immediately verify your work authorization, you will be provided with instructions and an opportunity to contact the government and resolve any issues. Riot Games may rescind any offer of employment if Riot Games does not receive confirmation of your work authorization through the E-Verify system. By submitting an application, I acknowledge that I have read and understand the E-verify notice.",
+[
+"Yes"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require sponsorship for employment visa status? (e.g. H1-B, TN, E3, CPT, OPT, or other employment based visa)",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you currently eligible to work legally in the United States of America?",
+[
+"No",
+"Yes"
+]
+],
+[
+"S",
+"Do you now or in the future require immigration support or visa sponsorship to continue working in the United States?",
+[
+"No",
+"Yes"
+]
+],
+[
+"S",
+"Will you now or in the future require SoFi to commence (“sponsor”) an immigration case in order to employ you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you authorized to lawfully work in the country where this role is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Which of the following best describes your right to work in Japan?",
+[
+"I am a Japanese citizen",
+"I am on a dependent visa",
+"I need visa sponsorship",
+"None of the above"
+]
+],
+[
+"S",
+"Will you now or in the future require Samsara to commence (“sponsor”) an immigration case in order to employ you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you currently legally authorized to work in the country in which this job is based (e.g. you are a citizen, you have a visa, etc.)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or at any point in the future require employer visa sponsorship (e.g., H-1B, TN, O-1)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country where the job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Do you have permanent work authorization to work in the U.S?",
+[]
+],
+[
+"W",
+"Are you currently authorized to work in the country outlined for this job (e.g. H-1B status)?",
+[
+"I am authorized to work for any employer in the country outlined in this role (ie: citizen, permanent resident, etc.)",
+"My current work authorization requires a renewal or sponsorship now or in the future (ie: H1-B, OPT, TN, etc.)",
+"My status to work in the country in this role's location is unknown"
+]
+],
+[
+"S",
+"Will you now or in the future for a full time role require employment sponsorship? (e.g. H1B, OPT, J1, TN)?",
+[
+"Yes, I will require sponsorship",
+"No, I will not require sponsorship"
+]
+],
+[
+"S",
+"Will you now or in the future require employment sponsorship?",
+[
+"Yes, I will require sponsorship",
+"No, I will not require sponsorship"
+]
+],
+[
+"S",
+"Will you require Elastic's sponsorship to continue or extend your work authorization status?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"In what countries do you have the unrestricted right to work?",
+[]
+],
+[
+"-",
+"Is your most recent country of citizenship one of the following countries: Cuba, Iran, North Korea (DPRK), or Syria?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Are you legally authorized to work in Japan?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require Visa Sponsorship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country you reside?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Please indicate whether you are either a citizen or resident of any of the following countries: Cuba, Iran, North Korea, Syria or Crimea Region of Ukraine.",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country in which this role is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"What is the source of your right to work where this role is listed?",
+[
+"Citizen or permanent resident where this role is listed",
+"Citizen of a country with an unlimited right to work where this role is listed",
+"Valid visa with permission to work with any employer where this role is listed",
+"I do not currently have an unlimited right to work where this role is listed and will require sponsorship"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country where this job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you ever, require employment sponsorship to work in the country where this job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country where this position is located? Note: If hired, a right to work check such as US Form I-9 Employment Eligibility Verification must be completed at the start of employment.",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Will you now or in the future require Peloton to file, sponsor, or support any immigration petition, application, or employer documentation to obtain, transfer, extend, or maintain your authorization to work for Peloton? This includes, for example: H-1B petitions (including H-1B transfers or \"portability\"); TN, E-3, O-1, or L-1 status; STEM OPT extensions (including the employer training plan); and green card sponsorship (PERM/I-140). Answer \"No\" only if your ability to work for Peloton does not depend on any filing, signature, or action by Peloton.",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"I understand that Peloton relies on my answers about work authorization and sponsorship. If any answer is inaccurate or incomplete, Peloton may stop considering my application, withdraw any offer, or end my employment.",
+[
+"I acknowledge and agree",
+"I do not agree"
+]
+],
+[
+"S",
+"Will you require U.S. work authorization (e.g., visa sponsorship) now or at any point in the future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require visa sponsorship for employment? (e.g., H-1B, TN, E-3, O-1, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you currently eligible to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"s",
+"Would you now or in future require visa sponsorship to be eligible to work in the United States?",
+[
+"Yes, now",
+"Yes, in the future",
+"No"
+]
+],
+[
+"U",
+"Are you legally authorized to work for any employer in the United States without any restrictions?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship to maintain that work authorization (e.g., H-1B status)? Note: Responding “Yes” to this question will not preclude you from consideration for employment.",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship for employment status (for example, H-1B visa status)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require visa sponsorship to obtain work authorization in the country where this job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship for employment visa status?",
+[
+"Yes",
+"No"
+]
+],
+[
+"w",
+"Are you legally authorized to work in the United States?",
+[
+"I am authorized to work in the United States for any employer",
+"I am authorized to work in the United States for my present employer only",
+"I require sponsorship to work in the United States",
+"I am not authorized to work in the United States",
+"My status to work in the United States is unknown"
+]
+],
+[
+"-",
+"Citizenship Status",
+[
+"(a) U.S. citizen or national of the United States",
+"(b) U.S. lawful permanent resident",
+"(c) Refugee under 8 U.S.C. 1157",
+"(d) Asylee under 8 U.S.C. 1158",
+"(e) Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program",
+"(f) Other (please explain)"
+]
+],
+[
+"-",
+"Citizenship Status",
+[
+"1) U.S. citizen or national of the United States",
+"2) U.S. lawful permanent resident",
+"3) Refugee under 8 U.S.C 1157",
+"4) Asylee under 8 U.S.C 1158",
+"5) Authorized to work in the United States under the Deferred Action For Childhood Arrivals (DACA Program)",
+"6) Other (please explain)"
+]
+],
+[
+"-",
+"If Citizenship Status Other, please explain:",
+[]
+],
+[
+"-",
+"Authorization to work in Canada",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"EXPORT CONTROLS - This position requires access to information and technology that is subject to U.S. export controls. Your responses to the questions below will be used solely to determine your eligibility under U.S. law to receive information and materials subject to U.S. export controls.",
+[
+"A United States citizen or national",
+"A person lawfully admitted for permanent residence of the United States (i.e., “Green Card” holder)",
+"A person admitted as a refugee to the United States under 8 U.S.C. 1157",
+"A person admitted as an asylee to the United States under 8 U.S.C. 1158",
+"None of the above"
+]
+],
+[
+"-",
+"U.S. WORK AUTHORIZATION",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you require sponsorship from Anduril for employment now or in the future (e.g, H1B visa)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you authorized to work in the country in which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require sponsorship for employment in the country which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"U",
+"Are you currently eligible to work in the country where this position is located for any employer?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now or in the future require visa sponsorship to continue working in the country where this position is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now or in the future require visa sponsorship to continue working in the country where this position is located? (e.g., H-1B visa status, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now or in the future require sponsorship for an employment visa in order to work in the country for which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Do you have the right to work in the country for which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"A",
+"Are you legally authorized to work in the country in which the job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you now, or in the future require sponsorship in order for Calm to employ you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"If you answered 'Yes' to needing sponsorship now or in the future in order for Calm to employ you, please explain.",
+[]
+],
+[
+"S",
+"Will you now or in the future require sponsorship to work in the US by One Medical?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require sponsorship to work in the United States? (e.g. F-1, OPT-EAD, H-1B, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"If yes you will require sponsorship: Are you willing to answer questions to help the company evaluate potential sponsorship of a work visa?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Please note that some positions may not be authorized or eligible for sponsorship by the company. Failure to disclose sponsorship requirements may result in disqualification from the application process or withdrawal of any offer of employment. Please select \"Acknowledge\" below to signify that you have read and understand this notice.",
+[
+"Acknowledge"
+]
+],
+[
+"S",
+"Will you now, or in the future, require sponsorship to work in the U.S.?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"If you answered 'Yes' to the sponsorship question above, please provide additional details.",
+[]
+],
+[
+"-",
+"This role has a product manager title, but much of the work is hands-on. Our learning activities are authored in a structured file format with AI coding tools, so technical comfort matters in the role. Which of these have you used in your work? Select all that apply.",
+[
+"A code or text editor such as VS Code, Cursor, or Sublime",
+"Structured content files such as JSON, XML, or YAML",
+"Git or another version control system",
+"An AI coding assistant such as Claude Code, Cursor, or Copilot, to produce code or files",
+"AI chat assistants such as ChatGPT or Claude, for writing, research or analysis",
+"Spreadsheets with formulas or pivot tables",
+"SQL or another query language",
+"None of these"
+]
+],
+[
+"S",
+"Do you now, or will you in the future, require immigration sponsorship for work authorization?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"13. If you attended a post-high school education program, did you or members of your household qualify for federal need-based financial aid (e.g. Pell Grant, Pell eligible, and/or other financial aid)?",
+[
+"Yes, I received need-based financial aid",
+"No, I did not receive need-based financial aid",
+"I do not recall if I received need-based financial aid",
+"I don't wish to answer"
+]
+],
+[
+"S",
+"Will you now or in the future require Glean's sponsorship to work in the United Stats?",
+[
+"Yes",
+"No"
+]
+],
+[
+"s",
+"Do you require sponsorship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"S",
+"Will you require Visa Sponsorship now, or in the future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"Your authorization to work in the country where you live. Please choose the option that describes your work authorization.",
+[
+"I am authorized to work in the country due to my nationality",
+"I am authorized to work in the country based on a valid work permit and do not need a company to sponsor my visa",
+"I am authorized to work in the country based on a valid work permit which needs to be sponsored by the company I work for",
+"I am not authorized to work in the country and need visa support",
+"Other"
+]
+],
+[
+"W",
+"Are you authorised to work in the country in which this role is located? (Fin sponsors immigration for some roles so we encourage you to still apply if you require sponsorship.)",
+[
+"I am authorised to work in the country which this role is located (citizen, permanent resident etc)",
+"My current work authorisation requires sponsorship or renewal now or in the future.",
+"My authorisation to work in this country is unknown"
+]
+],
+[
+"-",
+"US Export Control laws 2026: Are you a citizen, national or permanent resident of Iran, Cuba, North Korea or Syria?",
+[
+"Yes",
+"No"
+]
+],
+[
+"-",
+"US Export Control laws 2026: Do you hold an ADDITIONAL citizenship, nationality, or permanent residency of any other country that is NOT Iran, Cuba, Syria or North Korea?",
+[
+"N/A",
+"Yes",
+"No"
+]
+],
+[
+"-",
+"US Export Control laws 2026: In which country did you obtain citizenship, nationality, or permanent residency first?",
+[
+"N/A",
+"Iran, Cuba, Syria or North Korea",
+"The additional country (NOT Iran, Cuba, Syria or North Korea"
+]
+]
+]

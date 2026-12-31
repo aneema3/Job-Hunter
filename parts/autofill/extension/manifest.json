@@ -1,0 +1,58 @@
+{
+ "manifest_version": 3,
+ "name": "Job Hunter Autofill",
+ "version": "0.9.0",
+ "description": "Fills in job applications from your own Job Hunter on this computer. You check and submit.",
+ "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoE/Lb2oQjfM1H7sY5ZhGMjUmg4ahsSkPpK8KQZ8+CJWnr/U+jhwOvAiz3d8XCsT/Y9ENMzsK6S8OuRisv6iCQ5GsMrR+9NprJFEzy9z/41ipvSOLLw6BHvUVRKeIz1G4sZDuXJpvKFbTQrpQO7wAv2k/Tl4ERRs6PSVNkj0Q0Ki4yimcvaqAyGcsuYrLYepxTGMOZ01AAXvsInUrftoG2xbtf0kS34RtQZMjju76iORnYvlgk8lz0wrhk5QIiBm2Yn3XZJEVX70rIfu2HEJSxIR047vmq7295tGlIuNiZlUsSjrj9FTu3+Kmr7Ek+oNWcjP87Q+EvZT6l9nxzXH+IQIDAQAB",
+ "minimum_chrome_version": "120",
+ "permissions": [
+  "activeTab",
+  "scripting",
+  "storage"
+ ],
+ "host_permissions": [
+  "http://127.0.0.1/*"
+ ],
+ "action": {
+  "default_popup": "popup.html",
+  "default_title": "Fill this page"
+ },
+ "background": {
+  "service_worker": "background.js",
+  "type": "module"
+ },
+ "externally_connectable": {
+  "matches": [
+   "http://localhost/*",
+   "http://127.0.0.1/*"
+  ]
+ },
+ "content_scripts": [
+  {
+   "matches": [
+    "https://boards.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://boards.eu.greenhouse.io/*",
+    "https://job-boards.eu.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.eu.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://apply.workable.com/*",
+    "https://*.recruitee.com/*",
+    "https://*.myworkdayjobs.com/*"
+   ],
+   "js": [
+    "say.js",
+    "fields.js",
+    "fill.js",
+    "answers.js",
+    "workday.js",
+    "run.js",
+    "applied.js",
+    "panel.js"
+   ],
+   "all_frames": true,
+   "run_at": "document_idle"
+  }
+ ]
+}

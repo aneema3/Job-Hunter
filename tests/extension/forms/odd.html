@@ -1,0 +1,6 @@
+<!doctype html><title>Odd</title><div id="root"></div><div id="host"></div><script src="/kit.js"></script><script>
+// draws the whole form again after every change, so every element is replaced
+const S = {}, names = ['First name', 'Last name', 'City', 'School']; function draw() { root.innerHTML = names.map((n, i) => `<div><label for="o${i}">${n}</label><input id="o${i}" value="${S[i] || ''}"></div>`).join('') + '<button type="button" onclick="sentForm++">Continue</button>'; names.forEach((n, i) => document.getElementById('o' + i).addEventListener('input', e => { if (!e.target.isConnected) return; S[i] = e.target.value; setTimeout(draw, 10); })); }
+setTimeout(draw, 1500); // the form comes late
+class Field extends HTMLElement { connectedCallback() { const s = this.attachShadow({ mode: 'open' }); s.innerHTML = `<label for="i">${this.getAttribute('label')}</label><input id="i">`; } } customElements.define('x-field', Field); host.innerHTML = '<x-field label="Current company"></x-field><x-field label="LinkedIn profile"></x-field>';
+</script><iframe id="fr" src="/frame.html" style="width:400px;height:200px"></iframe>

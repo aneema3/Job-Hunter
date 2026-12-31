@@ -1,0 +1,7346 @@
+[
+[
+"First Name",
+[]
+],
+[
+"Last Name",
+[]
+],
+[
+"Email",
+[]
+],
+[
+"Phone",
+[]
+],
+[
+"Resume/CV",
+[]
+],
+[
+"(Optional) Personal Preferences",
+[]
+],
+[
+"Website",
+[]
+],
+[
+"Are you open to working in-person in one of our offices 25% of the time?",
+[
+"Yes",
+"No"
+]
+],
+[
+"When is the earliest you would want to start working with us?",
+[]
+],
+[
+"Do you have any deadlines or timeline considerations we should be aware of?",
+[]
+],
+[
+"AI Policy for Application",
+[
+"Yes",
+"No"
+]
+],
+[
+"Why Anthropic?",
+[]
+],
+[
+"Do you require visa sponsorship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or will you in the future require employment visa sponsorship to work in the country in which the job you're applying for is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Additional Information",
+[]
+],
+[
+"LinkedIn Profile",
+[]
+],
+[
+"Are you open to relocation for this role?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is the address from which you plan on working? If you would need to relocate, please type \"relocating\".",
+[]
+],
+[
+"Have you ever interviewed at Anthropic before?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please read the arbitration agreement below",
+[
+"I will read the arbitration agreement below."
+]
+],
+[
+"Agreement to Arbitrate",
+[
+"I understand and agree to the terms of the Agreement to Arbitrate set forth above."
+]
+],
+[
+"We collect information about your right to work in Singapore and whether you may require employer sponsorship to assess applicable work authorisation requirements and support immigration compliance. We will handle such information in accordance with our privacy notice and applicable legal requirements.",
+[
+"Singapore citizen",
+"Singapore permanent resident",
+"Foreign national"
+]
+],
+[
+"VeteranStatus",
+[
+"I don't wish to answer",
+"I identify as one or more of the classifications of a protected veteran",
+"I am not a protected veteran"
+]
+],
+[
+"Race",
+[
+"Decline To Self Identify",
+"Two or More Races",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Hispanic or Latino",
+"Black or African American",
+"Asian",
+"American Indian or Alaskan Native"
+]
+],
+[
+"Gender",
+[
+"Decline To Self Identify",
+"Female",
+"Male"
+]
+],
+[
+"Preferred First Name",
+[]
+],
+[
+"Pronouns",
+[
+"she/her/hers",
+"he/him/his",
+"they/them/theirs",
+"self-describe"
+]
+],
+[
+"Other Website",
+[]
+],
+[
+"Why do you want to join Figma?",
+[]
+],
+[
+"From where do you intend to work?",
+[]
+],
+[
+"Are you authorized to work in the country for which you applied?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you ever worked for Figma before, as an employee or a contractor/consultant?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Longitude",
+[]
+],
+[
+"Latitude",
+[]
+],
+[
+"Location",
+[]
+],
+[
+"Cover Letter",
+[]
+],
+[
+"How do you pronounce your name? (e.g., 'An-na' or 'Ah-na')",
+[]
+],
+[
+"Alternative Email",
+[]
+],
+[
+"Website/Portfolio Link",
+[]
+],
+[
+"What is your expected graduation timeline?",
+[
+"Anything before Fall/Winter 2026",
+"Fall/Winter 2026",
+"Spring/Summer 2027",
+"Fall/Winter 2027",
+"Spring/Summer 2028",
+"Fall/Winter 2028",
+"Spring/Summer 2029",
+"Anything AFTER Spring/Summer 2029"
+]
+],
+[
+"Do you plan to have a PhD by August 2027?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This role requires working from a Duolingo office four days per week. Are you willing to work from the office location of the job?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please select all office locations where you would be willing to work. (Note: some roles may be limited to specific offices)",
+[
+"Detroit, MI",
+"New York, NY",
+"Pittsburgh, PA",
+"Seattle, WA",
+"None of the above"
+]
+],
+[
+"Undergraduate GPA",
+[]
+],
+[
+"Do you use Duolingo?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Why are you interested in Duolingo?",
+[]
+],
+[
+"How will your personal experience make an impact at Duolingo?",
+[]
+],
+[
+"Do you have a Duolingo account? If yes, what is your username?",
+[]
+],
+[
+"What Duolingo sponsored conferences have you attended and/or organizations are you a part of?",
+[
+"Rewriting the Code",
+"ColorStack"
+]
+],
+[
+"How has AI changed the way you approach your work?",
+[]
+],
+[
+"How would you describe your current level of experience using AI tools or technologies in your work? Select the option that best fits.",
+[
+"I haven't used AI tools in my work yet.",
+"I'm starting to explore AI and how it might fit into my workflow.",
+"I use AI occasionally to support or enhance parts of my work.",
+"I regularly use AI tools as part of my core responsibilities.",
+"I design, build, or lead AI-driven solutions as a key part of my role."
+]
+],
+[
+"Will you now, or in the future, require sponsorship (i.e. H-1B visa, etc.) to legally work in the U.S.?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If so, are you eligible or currently in a period of Optional Practical Training (OPT)?",
+[
+"Yes",
+"No",
+"NA"
+]
+],
+[
+"After the OPT, are you eligible for a 24-month OPT extension or are currently in a 24-month OPT extension based upon a degree from a qualifying U.S. institution in Science, Technology, Engineering, or Mathematics after the Optional Practical Training (OPT)?",
+[
+"Yes",
+"No",
+"NA"
+]
+],
+[
+"How would you describe your gender identity? (mark all that apply)",
+[
+"Man",
+"Non-binary",
+"Woman",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"How would you describe your racial/ethnic background? (mark all that apply)",
+[
+"Black or of African descent",
+"East Asian",
+"Hispanic, Latinx or of Spanish Origin",
+"Indigenous, American Indian or Alaska Native",
+"Middle Eastern or North African Native",
+"Hawaiian or Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White or European",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"How would you describe your sexual orientation? (mark all that apply)",
+[
+"Asexual",
+"Bisexual and/or pansexual",
+"Gay",
+"Heterosexual",
+"Lesbian",
+"Queer",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Do you identify as transgender?",
+[
+"Yes",
+"No",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), & learning",
+[
+"Yes",
+"No",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Are you a veteran or active member of the United States Armed Forces?",
+[
+"I am a veteran or active member",
+"No, I am not a veteran or active member",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Do you plan to have a PhD by August 2028?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Where did you hear about this job?",
+[
+"LinkedIn",
+"Glassdoor",
+"Blind",
+"TikTok",
+"Twitter / X",
+"Instagram",
+"Youtube",
+"Reddit",
+"Mastodon",
+"Discord",
+"Podcasts",
+"Duolingo Employee",
+"Recruiter",
+"Duolingo Blog",
+"In the Duolingo app"
+]
+],
+[
+"How will your personal experiences make an impact at Duolingo?",
+[]
+],
+[
+"Alternate Email",
+[]
+],
+[
+"Website/Portfolio",
+[]
+],
+[
+"Are you authorized to work lawfully in the United States for Duolingo?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This role requires working from a Duolingo office four days per week. Please select all office locations where you would be willing to work. (Note: some roles may be limited to specific offices)",
+[
+"Detroit, MI",
+"New York, NY",
+"Pittsburgh, PA",
+"Seattle, WA",
+"None of the above"
+]
+],
+[
+"If you're less than 3 years out of school, what is your undergraduate GPA?",
+[]
+],
+[
+"Please share a link to your portfolio",
+[]
+],
+[
+"Who is your current or previous employer?",
+[]
+],
+[
+"What is your current or previous job title?",
+[]
+],
+[
+"Please select the country where you currently reside.",
+[
+"Australia",
+"Belgium",
+"Brazil",
+"Canada",
+"Egypt",
+"France",
+"Germany",
+"India",
+"Indonesia",
+"Ireland",
+"Israel",
+"Italy",
+"Japan",
+"Malaysia",
+"Mexico"
+]
+],
+[
+"Please select the country or countries you anticipate working in for the role in which you are applying.",
+[
+"Australia",
+"Belgium",
+"Brazil",
+"Canada",
+"France",
+"Germany",
+"India",
+"Indonesia",
+"Ireland",
+"Israel",
+"Italy",
+"Japan",
+"Luxembourg",
+"Malaysia",
+"Mexico"
+]
+],
+[
+"Are you authorized to work in the location(s) you selected in your previous response?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you require Stripe to sponsor you for a work permit now or in the future for the location(s) you selected in in your previous response?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If this role offers the option to work from a remote location, do you plan to work remotely?",
+[
+"Yes, I intend to work remotely.",
+"No, I intend to work from an office location."
+]
+],
+[
+"Have you ever been employed by Stripe or a Stripe affiliate?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you opt-in to receive WhatsApp messages from Stripe Recruiting?",
+[
+"Yes",
+"No"
+]
+],
+[
+"To ensure we can focus fully on our conversation, we use BrightHire to record and transcribe interviews. This helps us get to know you better without the distraction of note-taking. We also use BrightHire to help us analyze interview notes and for internal Stripe interview quality training and assurance purposes. After the recruitment process ends, recordings may be shared internally for recruiter and interviewer training to help us improve our interview processes. Please confirm if you consent to BrightHire being enabled for this interview and for your personal data to be collected and processed for the purposes mentioned above, by responding below",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you authorized to work lawfully in the United States for Oscar?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you in the future, require sponsorship for employment visa status (e.g., H-1B visa status, etc.) to work legally for Oscar in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you acknowledge the work location expectations listed on this job posting?",
+[
+"Yes, I acknowledge the work location expectations for this role.",
+"No, I do not acknowledge the work location expectation for this role."
+]
+],
+[
+"How did you hear about this job?",
+[]
+],
+[
+"Tell us about your favorite food memory!",
+[]
+],
+[
+"How do you demonstrate leadership to your team?",
+[]
+],
+[
+"Please tell us how you would describe great customer service.",
+[]
+],
+[
+"Did one of our amazing employees refer you? If so, give them a shout out! Please let us know the name of the person that referred you.",
+[]
+],
+[
+"What do you love about sweetgreen?",
+[]
+],
+[
+"This job requires you to be 18 years old or older. Are you 18 years or older?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is your desired salary?",
+[]
+],
+[
+"Are you a current sweetgreen employee?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Having a valid ServSafe/Food Handler Card is a required condition of employment. Do you currently have, or will you be able to obtain a ServSafe/Food Handler Card within 30 days of employment?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you ever worked for sweetgreen in the past?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Federal law and our policies, as a condition of employment, require employees show proof of legal eligibility to work in the United States. Are you authorized to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you read and do you agree to the Application Arbitration Agreement linked below?",
+[
+"Yes"
+]
+],
+[
+"During the interview process, we may collect personal information, including the video recording itself (“sensory data”), your name and other identifiers, work experience and other employment-related information, as well as any other personal information you include in your recorded responses. You are free to block or cover your video camera: we only consider your oral responses. We’ll use this information to evaluate your application, to administer and improve the interview process, and for other recruiting-related purposes. We will also use artificial intelligence (“A.I.”) tools in assessing your fitness for the position by analyzing your responses to see how well you align with the key traits and other criteria listed in the job description. These tools are designed to help us administer and improve the interview process; however, people ultimately make hiring decisions. We will retain your personal information during the application process (or employment relationship, if you join our team) and thereafter, as permitted or required by applicable law. We don’t sell or disclose any applicant’s personal information for advertising purposes. California residents can find more information on how we collect and handle your personal information in our Privacy Notice for California Candidates.",
+[
+"I consent to the video interview process and handling of my personal information described above."
+]
+],
+[
+"Why do you want to work at Discord?",
+[]
+],
+[
+"Are you legally authorized to work in the United States for our Company?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently located in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently based in or willing to relocate to the Bay Area for this position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have active membership in good standing with at least one U.S. state bar?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have in-house experience or secondment experience at a tech company?",
+[]
+],
+[
+"Gender",
+[
+"Male",
+"Female",
+"I don't wish to answer"
+]
+],
+[
+"Race and Ethnicity",
+[
+"American Indian or Alaska Native",
+"I don't wish to answer",
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"Native Hawaiian or Other Pacific Islander",
+"Two or More Races",
+"White"
+]
+],
+[
+"Veteran Status",
+[
+"I am not a protected veteran",
+"I identify as one or more of the classifications of a protected veteran",
+"I don't wish to answer"
+]
+],
+[
+"Disability Status",
+[
+"Yes, I have a disability, or have had one in the past",
+"No, I do not have a disability and have not had one in the past",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity (optional)",
+[
+"Man",
+"Woman",
+"Non-binary or third gender",
+"Genderqueer",
+"I don't wish to answer"
+]
+],
+[
+"Race or Ethnicity (optional)",
+[
+"Black or of African descent",
+"East Asian",
+"Hispanic, Latine or of Spanish Origin",
+"Indigenous, American Indian or Alaska Native",
+"Middle Eastern or North African Native",
+"Hawaiian or Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White or European",
+"I don't wish to answer"
+]
+],
+[
+"I consider myself a member of the LGBTQ+ community. (optional)",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you currently based in or willing to relocate to LA or NY for this position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently based in or willing to relocate to the LA, Chicago, or NY for this position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What's the name you'd prefer us to use throughout the interview process?",
+[]
+],
+[
+"What is your current country of residence?",
+[
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados"
+]
+],
+[
+"Are you located in the UK?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you subject to any employment agreements and/or post-employment restrictions with your current employer or a past employer?",
+[
+"Yes",
+"No"
+]
+],
+[
+"It is important to us to create an accessible and inclusive interview experience. Please let us know if there are any adjustments we can make to assist you during the hiring and interview process.",
+[]
+],
+[
+"Will you now or in the future require sponsorship for a visa to remain in your current location?",
+[
+"No",
+"Yes, Netherlands Highly Skilled Migrant Visa",
+"Yes, Ireland Highly Skilled Worker Visa",
+"Yes, EU Blue Card",
+"Yes, USMCA Professional (TN) Visa (USA)",
+"Yes, F-1 Visa OPT (USA)",
+"Yes, but not one of the visas listed here"
+]
+],
+[
+"Have you previously worked at or consulted for GitLab?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please share links of any open source projects you own or have made contributions to",
+[]
+],
+[
+"What is your primary programming language and/or framework?",
+[]
+],
+[
+"Please choose the country in which you are located.",
+[
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados"
+]
+],
+[
+"Are you currently based in the US or Canada?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Can you commit to working Pacific time hours (about 8 AM to 5 PM PT)?",
+[
+"Yes, I am in Pacific time",
+"Yes, I am outside Pacific time and can commit to these hours",
+"No"
+]
+],
+[
+"What is the highest level of executive you currently or most recently supported?",
+[
+"C-level",
+"SVP or VP",
+"Director",
+"Manager or team level",
+"Other"
+]
+],
+[
+"Which of the following have you owned end to end, not only supported?",
+[
+"Leadership offsite",
+"All-hands or ask-me-anything session",
+"Event or summit for 200 or more attendees",
+"Event or summit for 1,000 or more attendees",
+"International executive travel, including recovering from disruptions",
+"None of these"
+]
+],
+[
+"Which of these tools have you used regularly?",
+[
+"Google Workspace",
+"Slack",
+"Zoom",
+"Navan",
+"Okta",
+"Claude or another AI assistant",
+"GitLab or Jira",
+"None of these"
+]
+],
+[
+"Describe a time you took ownership of something for an executive without being asked. What did you do and what happened?",
+[]
+],
+[
+"How do you use AI tools in your administrative work, and how do you check the results?",
+[]
+],
+[
+"What is the highest level of executive you have supported?",
+[
+"Director",
+"Vice President",
+"Senior Vice President or C-level",
+"I have not supported an executive"
+]
+],
+[
+"How many executives have you supported at the same time?",
+[
+"One",
+"Two",
+"Three",
+"Four or more",
+"None"
+]
+],
+[
+"Which of these tools have you used in an executive support role?",
+[
+"Google Workspace",
+"Slack",
+"Zoom",
+"Navan",
+"An AI assistant such as Claude",
+"None of these"
+]
+],
+[
+"Have you supported executives at a software, SaaS or AI company?",
+[
+"Yes, currently",
+"Yes, in the past",
+"No"
+]
+],
+[
+"What is the largest event or offsite you have planned end to end?",
+[
+"I have not planned one",
+"Fewer than 25 people",
+"25 to 100 people",
+"100 to 300 people",
+"More than 300 people"
+]
+],
+[
+"Describe one way you have used AI tools to make your work or your executive's work more efficient.",
+[]
+],
+[
+"Why have you chosen to apply to Airbnb?",
+[]
+],
+[
+"Are you based in Japan?",
+[
+"Yes, I am based in Tokyo.",
+"Yes, I am based in Kanto region.",
+"Yes, I am based in Japan outside of Tokyo/Kanto region",
+"No, I am based outside of Japan"
+]
+],
+[
+"Are you legally authorized to work in the country where the job is located?",
+[
+"Yes, I am currently legally authorized to work in the country where the job is located.",
+"No, I am not currently legally authorized to work in the country where the job is located."
+]
+],
+[
+"Consent to Privacy Notice (Japan)",
+[
+"I have read and consent to the Privacy Notice."
+]
+],
+[
+"Gender:",
+[
+"Male",
+"Female",
+"Other",
+"Decline to Self Identify"
+]
+],
+[
+"Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
+[
+"Yes, I will require immigration sponsorship now to legally work in the country where the job is located.",
+"Yes, I will require immigration sponsorship in the future to legally work in the country where the job is located.",
+"No, I do not and will not require immigration sponsorship to legally work in the country where the job is located."
+]
+],
+[
+"Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Why are you interested in joining Airbnb and specifically this internship? How does your educational background and work experience align with the role?",
+[]
+],
+[
+"What is your fluency in French?",
+[
+"A1 (Beginner): Can understand and use familiar everyday expressions and very basic phrases.",
+"A2 (Elementary): Can communicate in simple tasks and routine situations requiring a simple and direct exchange of information.",
+"B1 (Intermediate): Can understand the main points of clear standard input on familiar matters encountered in work, school, and leisure.",
+"B2 (Upper Intermediate): Can understand the main ideas of complex texts and interact with a degree of fluency and spontaneity with native speakers.",
+"C1 (Advanced): Can understand a wide range of demanding, longer texts, and express ideas fluently and spontaneously without much obvious searching for expressions.",
+"C2 (Proficient): Can comprehend virtually everything heard or read and summarize information from different spoken and written sources."
+]
+],
+[
+"What is your fluency in English?",
+[
+"A1 (Beginner): Can understand and use familiar everyday expressions and very basic phrases.",
+"A2 (Elementary): Can communicate in simple tasks and routine situations requiring a simple and direct exchange of information.",
+"B1 (Intermediate): Can understand the main points of clear standard input on familiar matters encountered in work, school, and leisure.",
+"B2 (Upper Intermediate): Can understand the main ideas of complex texts and interact with a degree of fluency and spontaneity with native speakers.",
+"C1 (Advanced): Can understand a wide range of demanding, longer texts, and express ideas fluently and spontaneously without much obvious searching for expressions.",
+"C2 (Proficient): Can comprehend virtually everything heard or read and summarize information from different spoken and written sources."
+]
+],
+[
+"Are you able to commit to a 6-month internship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Confirm you will provide Airbnb an Internship Agreement from your university.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Before submitting your application please review the note below:",
+[
+"I acknowledge receipt of the Airbnb Candidate Data Privacy Notice."
+]
+],
+[
+"Candidate AI Usage Attestation:",
+[
+"I agree"
+]
+],
+[
+"Please enter your relevant employment and military service above using the + Add Another Employment link.",
+[
+"Thank you"
+]
+],
+[
+"May we contact your current employer?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Can you perform these essential functions of the job with reasonable accommodation?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please describe any need for a reasonable accommodation for this hiring process (no documentation required).",
+[]
+],
+[
+"Work Authorization",
+[
+"I am authorized to work for any employer in the country in which this position is based.",
+"I require/will require Lyft's sponsorship to obtain work authorization in the country in which this position is based (e.g. H-1B, TN, etc.)",
+"My status to work in the country in which this position is based is unknown."
+]
+],
+[
+"Please review the linked document:",
+[
+"I acknowledge that I have read and understood the terms of the Lyft Candidate Privacy Notice."
+]
+],
+[
+"Please share your gender pronouns.",
+[
+"She / Her",
+"He / Him",
+"They / Them",
+"Ae / Aer",
+"Ey / Em",
+"Fae / Faer",
+"Ne / Nem",
+"Per / Per",
+"Ve / Vir",
+"Xe / Xem",
+"Xie / Hir",
+"Yo / Yo",
+"Ze / Hir",
+"Ze / Zir",
+"Other"
+]
+],
+[
+"Have you been employed by Lyft, or any subsidiary, affiliate, or business unit of Lyft, in the past (whether on a full-time or part-time basis)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Zip / postal code",
+[]
+],
+[
+"I certify that the facts set forth in this Application for Employment are true and complete to the best of my knowledge. I understand that if I am employed, false statements, omissions or misrepresentations may result in my dismissal. I authorize the Employer to make an investigation of any of the facts set forth in this application and release the Employer from any liability. The employer may contact any provided references.",
+[]
+],
+[
+"This position is based in the United States. Do you currently reside in commutable proximity to a Lyft Office located in Nashville (to be established) or are you open to relocating?",
+[
+"I am willing to relocate before starting employment.",
+"I am not willing to relocate before starting employment.",
+"I already reside near a Lyft office and I am able to work at a Lyft On-site Office."
+]
+],
+[
+"Please select your country of residence from the list below. Pinterest typically requires employees to work and reside in the country of their employment. Certain geographies may also have provincial requirements.",
+[
+"Australia",
+"Brazil",
+"Canada",
+"France",
+"Germany",
+"Ireland",
+"Italy",
+"Japan",
+"Mexico",
+"Netherlands",
+"Singapore",
+"Spain",
+"Sweden",
+"Switzerland",
+"United Kingdom"
+]
+],
+[
+"Are you legally authorized to work in the country in which you are applying for a position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require employer sponsorship or other employer assistance to obtain, extend, or maintain authorization to work in the country in which you are applying for a position?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you do require employee sponsorship or assistance for work authorization, please list the type of support you may require.",
+[]
+],
+[
+"This role applies only to students currently enrolled in a school or education program. Are you currently enrolled in a school or education program?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This role is hybrid and requires some in-office attendance. Are you able to commute to our office for in-person work?",
+[
+"Yes",
+"No"
+]
+],
+[
+"In 1–2 sentences, please describe your MS or PhD program, including your research focus, specialization, or primary area of study.",
+[]
+],
+[
+"Please confirm your availability for the internship program. Are you able to work full time for one of the following program periods without coursework, examinations, or other academic commitments?",
+[
+"I am available for May 17–August 6, 2027",
+"I am available for June 14–September 3, 2027",
+"I am available for either program period",
+"I am not available for either program period"
+]
+],
+[
+"Are you currently pursuing a Bachelor's, Master's or PhD degree?",
+[
+"Bachelor's",
+"Master's",
+"PhD"
+]
+],
+[
+"In 1–2 sentences, please describe your Masters or PhD program, including your research focus, specialization, or primary area of study.",
+[]
+],
+[
+"What U.S State do you currently reside in?",
+[
+"Alaska",
+"Arizona",
+"Arkansas",
+"California",
+"Colorado",
+"Connecticut",
+"Delaware",
+"District of Columbia",
+"Florida",
+"Georgia",
+"Hawaii",
+"Idaho",
+"Illinois",
+"Indiana",
+"Iowa"
+]
+],
+[
+"Are you currently pursuing a Masters degree?",
+[
+"Yes",
+"No"
+]
+],
+[
+"By June 2030, will you have your Masters Degree in Data Science or a related field at an accredited four year institution?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Race/Ethnicity",
+[
+"American Indian or Alaskan Native",
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"White",
+"Native American or Other Pacific Islander",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status",
+[
+"I am not a protected veteran",
+"I identify as one or more of the classifications of protected veteran listed above",
+"I don't wish to answer"
+]
+],
+[
+"Please provide the name of your current (or most recent) company",
+[]
+],
+[
+"Are you currently authorized to work in the U.S.?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you in the future, require immigration sponsorship to work at Reddit?",
+[
+"Yes",
+"No"
+]
+],
+[
+"By selecting \"I agree,\" I understand that the information I have provided as part of this job application will be processed in accordance with Reddit's Candidate Privacy Policy.",
+[
+"I agree"
+]
+],
+[
+"What gender identity do you most closely identify with?",
+[
+"Agender",
+"Genderfluid",
+"Gender non-conforming",
+"Genderqueer",
+"Female",
+"Male",
+"Non-binary",
+"Not listed",
+"I don't wish to answer"
+]
+],
+[
+"Are you a person of transgender experience?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"What sexual orientation do you most closely identify with?",
+[
+"Asexual",
+"Bisexual",
+"Gay",
+"Heterosexual",
+"Lesbian",
+"Pansexual",
+"Queer",
+"Not listed",
+"I don't wish to answer"
+]
+],
+[
+"Do you live with a disability (as outlined by the ADA)?",
+[
+"Yes, I have a disability, or have a history/record of having a disability",
+"No, I do not have a disability, or have a history/record of having a disability",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran/have you served in the military?",
+[
+"Active Reserve",
+"Inactive Reserve",
+"Other Protected Veteran",
+"Retired",
+"Unspecified Veteran",
+"Vietnam Era Veteran",
+"Vietnam Veteran and Other Protected Veteran",
+"No military service",
+"I don't wish to answer"
+]
+],
+[
+"Please select up to 2 ethnicities that you most closely identify with.",
+[
+"American Indian or Alaska Native",
+"Black or African American",
+"East Asian",
+"South Asian",
+"Hispanic or Latinx",
+"Middle Eastern or North African",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"I don't wish to answer"
+]
+],
+[
+"The person in this role is required to live within 50 miles (80 km) commuting distance of the London office where the role is listed. Are you currently based within 50 miles of the job location, or able to relocate there before your start date?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If not, tell us a bit more about your location or relocation plans",
+[]
+],
+[
+"Are you currently authorized to work in this country?",
+[
+"Yes",
+"No"
+]
+],
+[
+"The person in this role is required to live within 50 miles commuting distance of the NY office. Are you currently based within 50 miles of the job location, or able to relocate there before your start date?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is your legal first name?",
+[]
+],
+[
+"What are your personal pronouns?",
+[
+"She / Her / Hers",
+"He / Him / His",
+"They / Them / Their",
+"Zie / Ze / Zir / Hir / Zir",
+"Please use my name",
+"Multiple pronouns - Please ask me",
+"Other - Please ask me"
+]
+],
+[
+"Current Location",
+[
+"Australia",
+"Canada - Alberta",
+"Canada - British Columbia",
+"Canada - Ontario",
+"Canada - Quebec",
+"Canada - Saskatchewan",
+"Canada - New Brunswick",
+"Canada - Newfoundland and Labrador",
+"Canada - Northwest Territories",
+"Canada - Nova Scotia",
+"Canada - Nunavut",
+"Canada - Manitoba",
+"Canada - Prince Edward Island",
+"Canada - Yukon",
+"United Kingdom"
+]
+],
+[
+"Will you now or in the future require sponsorship for work authorization?",
+[
+"No, I can work for any employer in the offer location without sponsorship",
+"Yes, I require sponsorship for work authorization in the offer location"
+]
+],
+[
+"How did you hear about this role? (Please select all that apply)",
+[
+"BuiltIn",
+"Contacted by Recruiter",
+"Dropbox Career Site",
+"Dropbox Talent Community",
+"Facebook",
+"Glassdoor",
+"Google Search",
+"In Person Event",
+"Indeed",
+"InHerSight",
+"Instagram",
+"LinkedIn",
+"Referral from Dropboxer",
+"The Muse"
+]
+],
+[
+"Have you previously worked for Dropbox?",
+[
+"Yes, former employee",
+"Yes, former contingent worker or vendor",
+"No, I have not previously worked for Dropbox"
+]
+],
+[
+"Please email me about future job openings",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have at least 8 years of experience independently leading projects or workstreams in FP&A, Record to Report, Internal Audit, or a related Finance area, turning an unclear business problem into an initiative with a measurable outcome?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Location Cost Tier",
+[
+"High Cost",
+"Mid Cost",
+"Low Cost",
+"Unknown"
+]
+],
+[
+"Fingerprint",
+[]
+],
+[
+"Have you owned a roadmap spanning multiple teams or workstreams and presented tradeoffs to senior Finance and technical stakeholders when dependencies, risks, or resource constraints required a change in priorities?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you personally designed and built a reusable workflow, automation, or AI solution that connected data sources or supported multiple business teams?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you led business acceptance for a Finance solution by agreeing on reconciliation and control requirements with process owners, resolving exceptions, and confirming readiness for rollout and ongoing support?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you owned delivery of an AI use case for a business team, including assessing its feasibility and value, selecting an approved tool, and defining how outputs would be validated and when human review was needed?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please provide the zip code of your primary residence.",
+[]
+],
+[
+"Will you now or in the future require sponsorship or a visa transfer for employment visa status (ie: H-1B visa)?",
+[
+"No, I can work for any US employer without sponsorship (eg: US citizen, permanent resident, EAD, etc.)",
+"Yes, I require sponsorship or a visa transfer (eg: J-1, F-1 CPT/OPT, H-1B, TN, etc.)"
+]
+],
+[
+"Please select your anticipated graduation date",
+[
+"Spring 2027",
+"Winter 2027",
+"Spring 2028",
+"Winter 2028",
+"Spring 2029",
+"Winter 2029"
+]
+],
+[
+"What timezone do you anticipate working in during your employment at Dropbox?",
+[
+"Eastern",
+"Central",
+"Mountain",
+"Pacific",
+"Hawaii-Aleutian",
+"Greenwich Mean Time",
+"Central European Time",
+"Australian Eastern Daylight Time",
+"Unsure"
+]
+],
+[
+"Linkedin Profile URL",
+[]
+],
+[
+"I am available to begin a potential full-time role before September 2028",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you at least 18 years of age?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you previously been employed by Coinbase in any capacity?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about this job?",
+[
+"Career Page",
+"LinkedIn",
+"Indeed",
+"BuiltIn",
+"Job Board",
+"PompCryptoJobs",
+"Glassdoor",
+"Coinbase Event",
+"On Campus Recruiting",
+"Conference",
+"Referral",
+"Family/Friend",
+"Coinbase Blog",
+"Twitter Ad",
+"Farcaster"
+]
+],
+[
+"Please confirm receipt of the above linked Global Data Privacy Notice and US Arbitration Agreement.",
+[
+"Confirmed"
+]
+],
+[
+"I understand that Coinbase may use AI tools to assist in the application and interview process.",
+[
+"Yes"
+]
+],
+[
+"Which of the following best describes how you use AI tools today?",
+[
+"I am opposed to using AI tools in my workflow and prefer traditional/manual workflows.",
+"I do not use AI tools for my work but I am not against it.",
+"I have experimented with AI tools (professionally and/or personally).",
+"I regularly use AI tools to speed up existing tasks (e.g., drafting, summarizing, debugging, basic analysis).",
+"I design or automate workflows with AI tools (e.g., building agents, integrating AI into team processes)."
+]
+],
+[
+"Are you legally authorized to work in the country where this position is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you require sponsorship for employment visa status now or in the future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you a current government official or were you a government official in the last five years (e.g., employee of a government agency or a government owned/controlled company, holder of public office or a civil service position)?",
+[
+"No, I am not a current or former Government Official",
+"Yes, I am a current Government Official",
+"Yes, I am a former Government Official"
+]
+],
+[
+"Are you a close relative of a government official (i.e., child/step-child, spouse/partner, parent/guardian, aunt/uncle, first cousin, in-law)?",
+[
+"Yes, I am a relative of a government official.",
+"No, I am not a relative of a government official."
+]
+],
+[
+"To your knowledge, do you or a close relative currently hold a role, have a significant financial interest in, or maintain a close personal relationship with a senior leader at a company connected to Coinbase that could create an actual or perceived conflict of interest?",
+[
+"Yes",
+"No"
+]
+],
+[
+"To your knowledge, were you referred to this position by a senior leader or decision‑maker at a current or prospective institutional client, business partner, or vendor of Coinbase?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please upload proof of certification or licensure:",
+[]
+],
+[
+"Do you have a Juris Doctor degree (or foreign equivalent)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you a member of at least 1 US state bar?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you answered \"Yes\" to the above question, which state(s)?",
+[]
+],
+[
+"Have you used Robinhood?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you ever worked for Robinhood as an employee, intern or contractor? Note that providing false or misleading information may result in disqualification from the hiring process.",
+[
+"I currently work at Robinhood as a full-time employee or intern",
+"I have previously worked at Robinhood as a full-time employee or intern (Hoodie Alumni)",
+"I currently work at Robinhood in a contractor role",
+"I have previously worked at Robinhood in a contractor role",
+"I have never worked at Robinhood"
+]
+],
+[
+"Are you legally work authorized to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now (or in the future) require visa sponsorship in order to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you willing to work from the office(s) listed on the job description?",
+[
+"Yes - willing to work in an approved office location (Menlo Park, CA; New York, NY; Washington, DC), and currently within a commutable distance",
+"No - unwilling to work in an approved office location (Menlo Park, CA; New York, NY; Washington, DC), and not willing to relocate",
+"Willing to relocate, but not currently near an approved office location (Menlo Park, CA; New York, NY; Washington, DC)"
+]
+],
+[
+"Do you have: a) any Personal/Familial Relationships (current Robinhood employees or employees of Robinhood’s vendors); b) any Outside Business Activities that you wish to continue; c) any investment that is greater than 5% of the outstanding shares of a publicly-traded company; d) any investment in a private company that has a business relationship or that is a current competitor of Robinhood; or e) any Intellectual Property Ownership (patents, trademarks, copyrights) that you wish to retain and/or create/develop while at Robinhood?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you answered \"Yes\" to the above question, please provide additional information here:",
+[]
+],
+[
+"Robinhood adheres to applicable laws and regulations in relation to government officials given inherent bribery and/or corruption risk. A government official is any person that performs a public function on any level or acts in any official capacity on behalf of a government or government owned entity. a) Do you currently hold or have you held, within the last 5 years, a position as a government official? b) Have you been referred or recommended for this position by a government official? c) Are you related to or have a close personal relationship with a government official?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is your race or ethnicity?",
+[
+"American Indian or Alaskan Native",
+"Black or African American",
+"East Asian",
+"Hispanic or Latino",
+"Middle Eastern or North African",
+"Native Hawaiian or Other Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White",
+"Two or More Races",
+"I don't wish to answer"
+]
+],
+[
+"What is your military status?",
+[
+"I am on active duty",
+"I am part of the national guard or on reserve",
+"I have never served in the military",
+"I identify as a protected veteran",
+"I identify as a non-protected veteran",
+"I identify in multiple military status categories",
+"I don't wish to answer"
+]
+],
+[
+"What is your disability status?",
+[
+"Yes, I have a disability",
+"No, I don't have a disability",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as part of the LGBTQ+ community?",
+[
+"Yes",
+"No",
+"Questioning",
+"I don't wish to answer"
+]
+],
+[
+"Are you willing to work from the office(s) listed on the job description?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please indicate the job code number in the job posting here.",
+[]
+],
+[
+"Are you legally authorized to work in the country in which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now or will you in the future need sponsorship for employment visa status in the country in which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Which of the following core Spark and production engineering concepts do you have hands-on experience implementing for external clients or internal stakeholders?",
+[
+"Production ETL/ELT pipelines (Batch & Streaming)",
+"Spark runtime internals optimization & performance tuning (e.g., data skew, spill)",
+"Deploying Spark within cloud ecosystems (AWS, Azure, or GCP)",
+"Implementing CI/CD and MLOps workflows alongside Spark pipelines"
+]
+],
+[
+"Describe a software system you built and shipped to production for real users, ideally one that started as a vague request from a customer or business stakeholder. Cover: - how you turned that request into a working prototype, how long it took, and what happened next; - your role, the design trade-offs you made and why; - how you used AI coding tools, including one time you rejected or rewrote what the AI produced; - what broke after launch and how you fixed it.",
+[]
+],
+[
+"Share a link to something you built (repo, live app, demo video or technical write-up) and one sentence on what you’d change today.",
+[]
+],
+[
+"Please confirm whether any of the below applies to you. Select all that apply. Note: This information will only be used to ensure compliance with U.S. sanctions and export controls.",
+[
+"Citizen or permanent resident of Cuba, Iran, North Korea, or Syria",
+"Ordinarily a resident of Cuba, Iran, North Korea, Syria or the Crimea, Donetsk, Luhansk, Zaporizhzhia, or Kherson regions of Ukraine",
+"Ordinarily a resident of Russia or Belarus and not willing to relocate for a Databricks role",
+"None of the above"
+]
+],
+[
+"If you selected a response to the prior question other than “none of the above,” please confirm whether any of the following also applies to you. Select all that apply.",
+[
+"U.S. citizen",
+"U.S. non-citizen national",
+"U.S. permanent resident (Green Card holder)",
+"Individual granted asylum in the U.S.",
+"Individual granted refugee status in the U.S.",
+"Individual granted citizenship in a country other than Cuba, Iran, North Korea, or Syria",
+"Individual granted permanent residency in a country other than Cuba, Iran, North Korea, or Syria",
+"None of these apply to me",
+"Not applicable (i.e., I selected “none of the above” for the prior question)"
+]
+],
+[
+"Do you currently or have you previously worked for Databricks in the past?",
+[
+"No",
+"Yes - I currently work at Databricks",
+"Yes - Previous Full-Time Employee",
+"Yes - Previous Contractor",
+"Yes - Previous Intern"
+]
+],
+[
+"Please provide a transcript of your undergraduate studies",
+[]
+],
+[
+"Please provide a recent transcript of your graduate studies",
+[]
+],
+[
+"Please provide a recent transcript of your PhD studies (if applicable)",
+[]
+],
+[
+"Are you currently enrolled in an accredited program pursuing one of the following degrees?",
+[
+"Master's Degree (e.g., MA, MS, MBA)",
+"Doctoral Degree (e.g., PhD, EdD, Professional Doctorate)",
+"I am not currently enrolled in a Master's or Doctoral program",
+"Other"
+]
+],
+[
+"What is your graduation date?",
+[
+"Earlier than Fall 2027",
+"Fall 2027",
+"Spring 2028",
+"Later than Summer 2028"
+]
+],
+[
+"What is your GPA",
+[
+"2.4 or below",
+"2.5 - 2.7 (out of 4.0)",
+"2.8 - 3.0 (out of 4.0)",
+"3.1 - 3.3 (out of 4.0)",
+"3.4 - 3.5 (out of 4.0)",
+"3.6 or above (out of 4.0)",
+"80% or above (Canadian Institutions)",
+"70-79% (Canadian Institutions)",
+"60-69% (Canadian Institutions)",
+"59% or below (Canadian Institutions)"
+]
+],
+[
+"Please choose the single location that you're the most interested in, and we will discuss more with you as you move through the process.",
+[
+"Mountain View, CA",
+"San Francisco, CA",
+"Bellevue, WA",
+"Vancouver, Canada"
+]
+],
+[
+"Legal Name (if different than above)",
+[]
+],
+[
+"Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Would you like to include your LinkedIn profile, personal website or blog?",
+[]
+],
+[
+"Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/).",
+[
+"Acknowledge/Confirm"
+]
+],
+[
+"Are you (native) fluent in Dutch?",
+[
+"Yes",
+"No"
+]
+],
+[
+"名",
+[]
+],
+[
+"姓",
+[]
+],
+[
+"希望名",
+[]
+],
+[
+"電子メール",
+[]
+],
+[
+"電話",
+[]
+],
+[
+"履歴書/CV",
+[]
+],
+[
+"I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions may result in disqualification from employment consideration or, if employed, in termination.",
+[
+"Yes",
+"No"
+]
+],
+[
+"I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you legally authorised to work full-time in the country where this job is based?",
+[
+"Yes, no restriction.",
+"Yes, but I will need sponsorship in the future.",
+"No, I need sponsorship now."
+]
+],
+[
+"In what cities are you available to work?",
+[
+"Amsterdam",
+"Atlanta",
+"Bangalore",
+"Barcelona",
+"Barueri São Paulo",
+"Bordeaux",
+"Boston",
+"Chicago",
+"Copenhagen",
+"Denver",
+"Dubai",
+"Dublin",
+"Grenoble",
+"Hamburg",
+"Jakarta"
+]
+],
+[
+"Please select all the languages you speak fluently.",
+[
+"Arabic",
+"Bahasa Indonesia",
+"Bulgarian",
+"Cantonese",
+"Croatian",
+"Czech",
+"Danish",
+"Dutch",
+"English",
+"Estonian",
+"Finnish",
+"French",
+"German",
+"Greek",
+"Hebrew"
+]
+],
+[
+"How did you hear about this opportunity?",
+[
+"Advisor or Faculty referral",
+"AfroTech",
+"Angelist",
+"Attended a talk or conference",
+"Blind App",
+"Break Through Tech",
+"BuiltIn Boston",
+"BuiltIn NYC",
+"ColorStack",
+"Campus Event",
+"Carnegie Mellon University department or mailing list",
+"Datadog Employee",
+"Datadog's Careers Page",
+"Event",
+"Flexjobs"
+]
+],
+[
+"性自認を1つ選んでください",
+[
+"女性",
+"男性",
+"ノンバイナリー / 第3の性",
+"自分で記述する",
+"答えたくありません"
+]
+],
+[
+"Voluntary Self-Identification of Gender:",
+[
+"Female",
+"Male",
+"Non-binary/third gender",
+"Prefer to self describe as",
+"I don't wish to answer"
+]
+],
+[
+"[Optional] Preferred Full Name (The name that you would like to be referred to as. Please input your legal name in the first and last name fields above.)",
+[]
+],
+[
+"Current Company",
+[]
+],
+[
+"Current Title",
+[]
+],
+[
+"Personal Website",
+[]
+],
+[
+"[Optional] Pronouns - how should we refer to you in the third person?",
+[
+"she/her/hers",
+"he/him/his",
+"they/them/theirs",
+"other (my preference is not reflected by the options above)"
+]
+],
+[
+"[Optional, if \"other\" is selected above] My pronouns are",
+[]
+],
+[
+"Do you now, or will you in the future, require immigration sponsorship for work authorization to work in this location?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you been employed, or otherwise engaged, by an Asana entity in the past? (Previous independent contractors, select \"Yes.\")",
+[
+"Yes",
+"No"
+]
+],
+[
+"Asana is seeking the below information for the exclusive and limited purpose of complying with U.S. export control laws given that the position for which you are applying may require access to technology subject to those laws. We will not use the information that you provide for any other purpose. Are you a citizen or legal permanent resident of Cuba, Iran, North Korea, Syria or Ukraine (Crimea region)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you currently work for or have you ever worked for a U.S. government entity, either as a contractor or employee?",
+[
+"Yes, I do work/have worked for a U.S. government entity.",
+"No, I have never."
+]
+],
+[
+"If you answered “Yes,” please list the U.S. government entity you worked for. If not applicable, type 'N/A.'",
+[]
+],
+[
+"By agreeing here: (1) I certify that the information I provided to Asana in connection with my application for employment is accurate and truthful; and (2) I acknowledge and agree that I have carefully read the mutual Applicant Arbitration Agreement set out below and agree to be bound by it",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please identify your sex.",
+[
+"Female",
+"Male",
+"Other",
+"I don't wish to answer"
+]
+],
+[
+"Please identify your race.",
+[
+"Native American or Alaska Native",
+"Asian",
+"Black or African American",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Two or More Races",
+"I don't wish to answer"
+]
+],
+[
+"Please identify your ethnicity.",
+[
+"Hispanic or Latino",
+"Not Hispanic or Latino",
+"I don't wish to answer"
+]
+],
+[
+"Please identify your veteran status.",
+[
+"I am not a veteran (I did not serve in the military)",
+"I am a veteran and I belong to a classification of protected veterans",
+"I am a veteran and I do NOT belong to a classification of protected veterans",
+"I don't wish to answer"
+]
+],
+[
+"Github Profile",
+[]
+],
+[
+"When is your anticipated Graduation Year?",
+[
+"2024",
+"2025",
+"2026",
+"2027",
+"2028",
+"2029",
+"2030"
+]
+],
+[
+"When is your anticipated Graduation Month?",
+[
+"January",
+"February",
+"March",
+"April",
+"May",
+"June",
+"July",
+"August",
+"September",
+"October",
+"November",
+"December"
+]
+],
+[
+"Gender Identity Options",
+[
+"Female",
+"Male",
+"Other",
+"I don't wish to answer"
+]
+],
+[
+"Preferred Name",
+[]
+],
+[
+"Name Pronunciation",
+[]
+],
+[
+"Pronouns",
+[
+"He/him/his",
+"She/her/hers",
+"They/them/theirs",
+"My pronouns are not listed",
+"I prefer not to say",
+"I prefer to self describe"
+]
+],
+[
+"Do you require immigration sponsorship to work for Affirm in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you require immigration sponsorship at any point in the future to maintain authorization to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Which U.S. State or Canadian Province do you reside in?",
+[
+"Alabama",
+"Alaska",
+"Arizona",
+"Arkansas",
+"California",
+"Colorado",
+"Connecticut",
+"District of Columbia",
+"Delaware",
+"Florida",
+"Georgia",
+"Hawaii",
+"Idaho",
+"Illinois",
+"Indiana"
+]
+],
+[
+"How did you first learn about Affirm as an employer?",
+[
+"Affirm blog",
+"Affirm Recruiting Team reached out",
+"Affirm’s Career Site",
+"AfroTech",
+"Alumni Forum",
+"Built In",
+"Facebook",
+"Glassdoor",
+"I have used Affirm as a product",
+"I know someone that works at Affirm",
+"Include.io",
+"Indeed",
+"Infoshare",
+"Instagram",
+"LinkedIn"
+]
+],
+[
+"GitHub",
+[]
+],
+[
+"Twitter",
+[]
+],
+[
+"Portfolio",
+[]
+],
+[
+"Other Links",
+[]
+],
+[
+"Have you previously been employed at Affirm for any length of time?",
+[
+"I have not previously been employed at Affirm",
+"I have been employed at Affirm as a full-time employee",
+"I have been employed at Affirm as a part-time employee",
+"I have been employed at Affirm as an intern",
+"I have been employed at Affirm as a contractor"
+]
+],
+[
+"Are you graduating in Spring 2027?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How do you identify? (gender identity)",
+[
+"Female",
+"Male",
+"Non-binary",
+"I prefer not to say",
+"I prefer to self describe"
+]
+],
+[
+"How do you identify? (race/ethnicity)",
+[
+"Black/African American",
+"East Asian",
+"Latinx",
+"Middle Eastern",
+"Multiracial/Multiethnic",
+"Indigenous/Aboriginal (First Nations, Native American, Alaska Native, North American Indian, Metis, Inuit)",
+"Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White",
+"I prefer not to say",
+"I prefer to self describe"
+]
+],
+[
+"Do you now or in the future require sponsorship for employment visa status in Poland?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you an EU citizen (a citizen of European Union Member State)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Website or GitHub",
+[]
+],
+[
+"What are your preferred gender pronouns? (She/Her/Hers; He/Him/His; They/Them/Theirs, etc.)",
+[]
+],
+[
+"How did you hear about us?",
+[
+"Career Page",
+"Referral",
+"LinkedIn",
+"Social Media (Instagram, X)",
+"Glassdoor",
+"RepVue",
+"Brex Blog / Employee Stories",
+"Brex Video / Ad",
+"Event / Conference",
+"News / Media / Podcast",
+"Other"
+]
+],
+[
+"If you heard about us through a referral, please state the Brex employee's name.",
+[]
+],
+[
+"What country are you based in?",
+[
+"Brazil",
+"Canada",
+"USA",
+"Netherlands",
+"United Kingdom",
+"Other"
+]
+],
+[
+"Are you authorized to work in the stated location of this role?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you're not authorized to work at the stated location, what sponsorship would you require for the role?",
+[]
+],
+[
+"Do you currently live in, or plan to relocate to, the specified location to meet this in-office requirement?",
+[
+"Yes, I live here",
+"Yes, I plan to relocate",
+"No"
+]
+],
+[
+"Do you consent to Brex processing your personal information for the purpose of assessing your candidacy for this position in accordance with Brex’s Applicant Privacy Policy?",
+[
+"Consent"
+]
+],
+[
+"This role requires in-office work three days per week (Mon, Wed, Thurs). Do you acknowledge and agree to this requirement?",
+[
+"Yes, I’m currently located here",
+"Yes, I’d relocate prior to the start of the role",
+"No, I’m not located nearby"
+]
+],
+[
+"Do you currently, or have you previously, worked at Capital One or a company acquired by Capital One as an employee, contractor, consultant, or temp? (For example Capital One Bank, N.A., Capital One Services, Inc., Chevy Chase Bank, Discover, Hibernia, ING Direct, North Fork Bank)",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you currently work, or have previously worked, at Capital One or a company acquired by Capital One, please provide your Employee ID (EID). This information is required for former/current employees.",
+[]
+],
+[
+"Have you previously worked at Brex?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Zip Code / Postal Code (Non-U.S. based candidates, please enter \"00000\")",
+[]
+],
+[
+"How did you hear about this opportunity? (select all that apply)",
+[
+"LinkedIn",
+"Glassdoor",
+"Indeed",
+"Facebook",
+"Built In Colorado",
+"News Article",
+"Conference or Meetup",
+"Company Blog",
+"Company Employee",
+"Company Website",
+"Billboard/Outdoor Ads"
+]
+],
+[
+"Are you legally authorized to work in the country where you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require visa sponsorship for employment?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you ever, or are you currently working at Gusto or Symmetry in any capacity (ie: employee or contingent worker)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How would you describe your gender identity (please select one)?",
+[
+"Female",
+"Male",
+"Non-binary / third gender (Inclusive of bigender, agender, androgynous, gender fluid, gender non-conforming, two-spirit)",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify as transgender (please select one):",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my sexual orientation as (please select one):",
+[
+"Asexual",
+"Bisexual, pansexual and/or queer",
+"Gay and/or lesbian",
+"Heterosexual",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my race/ethnicity as (mark all that apply):",
+[
+"Alaskan Native / American Indian / Indigenous American / Native American",
+"Black / of African or African-American descent",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"Latino/a/x/Hispanic (inclusive of the United States of America, South America, Central America, and the Caribbean)",
+"Latino/a/x/Hispanic (inclusive of Canada, South America, Central America, and the Caribbean)",
+"Middle Eastern",
+"Pacific Islander or Native Hawaiian",
+"South Asian (inclusive of Afghani, Bangladeshi, Bhutanese, Indian, Nepali, Pakistani, and Sri Lankan)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"White",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status (please select one):",
+[
+"Yes, I am a veteran",
+"No, I am not a veteran",
+"I don't wish to answer"
+]
+],
+[
+"I have a disability (please select one):",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify as a first-generation professional (please select one):",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"How did you hear about this opportunity? (select all that apply)",
+[
+"LinkedIn",
+"Glassdoor",
+"Indeed",
+"Facebook",
+"Built In Colorado",
+"News Article",
+"Conference or Meetup",
+"Gusto Blog",
+"Gusto Employee",
+"Gusto Website",
+"Billboard/Outdoor Ads"
+]
+],
+[
+"Are you currently located in either Denver, CO or San Francisco, CA area and able to work in office two days a week?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require visa sponsorship for employment at Gusto?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently, or have you previously, worked for Instacart?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you authorized to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Which state or province do you currently live in?",
+[
+"(US) Alabama",
+"(US) Alaska",
+"(US) Arizona",
+"(US) Arkansas",
+"(US) California",
+"(US) Colorado",
+"(US) Connecticut",
+"(US) Delaware",
+"(US) Florida",
+"(US) Georgia",
+"(US) Hawaii",
+"(US) Idaho",
+"(US) Illinois",
+"(US) Indiana",
+"(US) Iowa"
+]
+],
+[
+"Will you now or in the future require immigration sponsorship to work for Instacart?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently enrolled in a PhD program in Computer Science, Economics, Statistics, Operations Research, or a related quantitative field?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is your expected graduation date?",
+[]
+],
+[
+"What is your core research focus?",
+[]
+],
+[
+"Which area of Instacart interests you most?",
+[
+"Ads",
+"Consumer Growth and Marketing",
+"Ecosystem (informing high-level company strategy)",
+"Experimentation Platform",
+"Fraud & Payments",
+"Logistics",
+"Marketplace & Fulfillment",
+"Shopper Experience & Engagement"
+]
+],
+[
+"What is your gender or gender identity?",
+[
+"Woman",
+"Man",
+"Non-Conforming/Non Binary",
+"Not Listed",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as a member of the LGBT2QIA+ community?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"What is your race and/or ethnicity? Please check all that apply.",
+[
+"White / Caucasian (A person having origins in any of the original peoples of Europe, the Middle East, or North Africa)",
+"Hispanic or Latinx (A person of Cuban, Mexican, Puerto Rican, South or Central American or other Spanish culture or origin regardless of race)",
+"Black or African-American (A person of African, Caribbean, West Indian descent)",
+"Asian or Asian-American (A person having origins in any of the original peoples of Asia and the Indian subcontinent including all 48 Asian countries - ie. Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, Vietnam)",
+"Native Hawaiian or other Pacific Islander (A person having origins in any of the original peoples of Hawaii, Guam, Samoa, or other Pacific Islands)",
+"Indigenous Peoples (A person having origins in any of the original peoples including Aboriginal People, American Indian, Alaska Native, First Nations, Native American, or Alaska Native, Indigenous peoples from non-US countries)",
+"A race, ethnicity, or origin not shown",
+"I don't wish to answer"
+]
+],
+[
+"Military Veteran Status",
+[
+"I am not a Protected Veteran",
+"I am a Protected Veteran",
+"I am an Active Military Person",
+"I identify as One or More of the Classifications of a Protected Veteran",
+"I don't wish to answer"
+]
+],
+[
+"Disability Status",
+[
+"Yes, I have a disability, or have a history/record of having a disability",
+"No, I don't have a disability, or a history/record of having a disability",
+"I am unsure of my disability status",
+"I don't wish to answer"
+]
+],
+[
+"Are you currently enrolled as a student?",
+[
+"Yes",
+"No"
+]
+],
+[
+"When are you available to begin a full time remote internship? (3 month minimum)",
+[]
+],
+[
+"Website(s)",
+[]
+],
+[
+"Are you currently enrolled in a Master's or PhD program in computer science, mathematics, statistics, economics, or a related field?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you, now or in the future, require sponsorship to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently, or have you previously, worked at Instacart?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently enrolled in, or have you completed, a PhD program in economics or a related field (e.g., marketing, finance, operations research)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How would you describe your experience with Twitch? (Select one)",
+[
+"Viewer - I primarily watch content with minimal chat participation",
+"Chatter - I actively participate in stream chats and/or communities",
+"Affiliate - I'm a creator who has achieved Affiliate status",
+"Partner - I'm a creator who has achieved Partner status",
+"Non-User - I do not have any personal Twitch experience"
+]
+],
+[
+"Do you have experience in the Creator Economy beyond Twitch?",
+[
+"TikTok",
+"Meta / Instagram / Facebook",
+"WhatNot",
+"YouTube",
+"Other",
+"None"
+]
+],
+[
+"How many years have you been active on the platform?",
+[
+"Less than 6 months",
+"6 months - 1 year",
+"1-2 years",
+"3-5 years",
+"5+ years",
+"Not applicable"
+]
+],
+[
+"What is your anticipated graduation date?",
+[
+"Winter 2027",
+"Spring/Summer 2028",
+"Flexible between Winter 2027 and Spring/Summer 2028",
+"Other"
+]
+],
+[
+"Why Twitch? From a customer POV, what can we be doing better? If you aren’t familiar with Twitch as a product, spend a few minutes navigating the application, and speak from the perspective of a new viewer. (500-word limit)",
+[]
+],
+[
+"Tell us about an interesting project that you have driven, be it from course work, a previous internship, or passion project. Please address the following points below. (500-word limit)",
+[]
+],
+[
+"Are you currently a student at an accredited college or university based in North America?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you open to relocation?",
+[
+"No",
+"No, but I'm open to a remote position",
+"San Francisco, CA",
+"Irvine, CA",
+"Los Angeles, CA",
+"Seattle, WA",
+"New York, NY",
+"Salt Lake City, UT",
+"Chicago, IL",
+"London, UK",
+"Seoul, Korea",
+"Tokyo, Japan",
+"Taipei, Taiwan",
+"Berlin, Germany",
+"Hamburg, Germany"
+]
+],
+[
+"Are you a current employee with Amazon or any Amazon subsidiary (outside of Twitch)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you previously applied to Amazon or any Amazon subsidiary?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you previously been employed by Amazon or any Amazon subsidiary?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Your response is mandatory when applying for a U.S.-based position. Do you need, or will you need in the future, any immigration related support or sponsorship from Amazon in order to begin or continue employment with Amazon?",
+[
+"Yes",
+"No"
+]
+],
+[
+"In which country/region do you have citizenship?",
+[
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados"
+]
+],
+[
+"Since obtaining your most recent citizenship, did you afterwards become a permanent resident in any other country/region? This does not include temporary statuses such as student visas or time-limited work permits.",
+[
+"Yes",
+"No"
+]
+],
+[
+"For the sole purpose of determining export licensing requirements, please provide your country of citizenship or legal permanent residence, whichever was obtained last.",
+[
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados"
+]
+],
+[
+"Would you like to be considered for future opportunities at Twitch when you apply?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently a Twitch employee?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you subject to a non-competition agreement or other agreement that would preclude or restrict your employment at Amazon?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If offered employment by Amazon, would you be legally eligible to begin employment immediately?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you held H-1B status, or had an H-1B petition approved on your behalf, within the preceding 6 years for an employer other than a cap exempt institution?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is your expected total base pay compensation for your next role. Please do not disclose current or past compensation.",
+[]
+],
+[
+"Legal Name",
+[]
+],
+[
+"At the time of application, are you 18+ years of age?",
+[
+"Yes",
+"No"
+]
+],
+[
+"When will you be available to work as a full-time, permanent employee? Full-time means working 40 hours per week while being based in our San Mateo, CA headquarters.",
+[
+"Available to Start Immediately",
+"Fall 2026",
+"Winter 2026",
+"Spring 2027",
+"Summer 2027",
+"Fall 2027",
+"Winter 2027",
+"Spring 2028",
+"Summer 2028",
+"Fall 2028",
+"Winter 2028",
+"Spring 2029",
+"Summer 2029",
+"Fall 2029",
+"Winter 2029"
+]
+],
+[
+"Are you legally authorized to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require sponsorship for work authorization?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Roblox Username",
+[]
+],
+[
+"How did you first hear about this role?",
+[
+"Roblox Careers Site",
+"Roblox Early Career Newsletter",
+"Campus Ambassador",
+"Conference",
+"On Campus Event",
+"Virtual Event",
+"LinkedIn",
+"Handshake",
+"Piazza",
+"Word of Mouth",
+"Referred by Roblox Employee",
+"Other"
+]
+],
+[
+"Have you ever worked for or provided services to Roblox, Inc. or any of its subsidiaries as a full-time employee, part-time employee, contractor, intern, or agency worker?",
+[
+"Yes, currently employed or contracted",
+"Yes, formerly employed or contracted",
+"No, I have never worked or contracted for Roblox in any capacity"
+]
+],
+[
+"Please review and acknowledge Roblox's Job Applicant Privacy Notice",
+[
+"I acknowledge that I have read and understood Roblox's Job Applicant Privacy Notice."
+]
+],
+[
+"Please review and acknowledge Roblox's Candidate Arbitration Agreement",
+[
+"I acknowledge that I received and had the opportunity to review Roblox's Candidate Arbitration Agreement, and I agree to be bound by its terms."
+]
+],
+[
+"How would you describe your gender identity?",
+[
+"Man",
+"Non-binary",
+"Woman",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"How would you describe your racial/ethnic background? (mark all that apply)",
+[
+"Black or of African descent",
+"East Asian",
+"Hispanic, Latinx or of Spanish Origin",
+"Indigenous, American Indian or Alaska Native",
+"Middle Eastern or North African",
+"Native Hawaiian or Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White or European",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, other) that substantially limits 1 or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran, active member or reservist of the United States Armed Forces?",
+[
+"Yes, I am a veteran, active member or reservist",
+"No, I am not a veteran, active member or reservist",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you pursuing or have you completed a PhD?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Cumulative GPA",
+[]
+],
+[
+"When will you be available to work full-time? Full-time means working 40 hours per week while being based in our San Mateo, CA headquarters.",
+[
+"Fall 2026",
+"Winter 2026",
+"Spring 2027",
+"Summer 2027",
+"Fall 2027",
+"Winter 2027",
+"Spring 2028",
+"Summer 2028",
+"Fall 2028",
+"Winter 2028",
+"Spring 2029",
+"Summer 2029",
+"Fall 2029",
+"Winter 2029",
+"Spring 2030"
+]
+],
+[
+"Please select the Machine Learning focus area that best aligns with your background or interests. Primary Focus (Most Relevant):",
+[
+"Computer Vision, 3D Gen, Multimodal",
+"NLP, LLM",
+"Recommendation Systems",
+"Infrastructure & Optimization",
+"Other"
+]
+],
+[
+"Please select the Machine Learning focus area that best aligns with your background or interests. Secondary Focus (Second Most Relevant):",
+[
+"Computer Vision, 3D Gen, Multimodal",
+"NLP, LLM",
+"Recommendation Systems",
+"Infrastructure & Optimization",
+"Other"
+]
+],
+[
+"Review the list of Roblox groups below and share your top preferences for potential team match. Primary Interest:",
+[
+"Foundational AI",
+"Growth and Discovery",
+"Ads and Brands",
+"Safety",
+"Economy",
+"Creator",
+"Engine",
+"Infrastructure"
+]
+],
+[
+"Review the list of Roblox groups below and share your top preferences. Secondary Interest:",
+[
+"Foundational AI",
+"Growth and Discovery",
+"Ads and Brands",
+"Safety",
+"Economy",
+"Creator",
+"Engine",
+"Infrastructure"
+]
+],
+[
+"Brief research summary In 2-3 sentences please describe what problems you are solving and why does it matter? For example: My research focuses on...",
+[]
+],
+[
+"Current Job Title",
+[]
+],
+[
+"Current Employer",
+[]
+],
+[
+"Have you previously worked for Epic Games or any of its subsidiaries in any capacity (e.g., full-time employee, contractor, intern, etc.)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about this job posting?",
+[
+"ArtStation",
+"College/Campus Event",
+"Company Website",
+"Employee Referral",
+"Epic Games Alumni / Current Employee",
+"Glassdoor",
+"Indeed",
+"Industry Event/Conference",
+"LinkedIn",
+"None of the Above / Other",
+"Other Job Board Site",
+"Recruiter Outreach",
+"Social Media"
+]
+],
+[
+"Do you now, or will you in the future, require sponsorship for employment authorization in order to legally work in the location associated with this job posting?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have legal authorization to work in the geographic region specified for the internship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you able to work an average of 40 hours per week, Monday through Friday?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have demonstrated experience in the specified discipline either in the form of school, work, or personal projects included in your resume?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you be including a link on your resume to samples of projects you've worked on, where you were either the sole or a direct contributor?",
+[
+"Yes",
+"No"
+]
+],
+[
+"I acknowledge that I have read and understand the Epic Games Candidate Privacy Notice.",
+[
+"I Acknowledge / I Agree"
+]
+],
+[
+"I confirm all answers provided by me within this application are true and correct.",
+[
+"I Acknowledge / I Agree"
+]
+],
+[
+"Gender Identity",
+[
+"Man",
+"Woman",
+"Non-Binary",
+"Intersex",
+"I don't wish to answer"
+]
+],
+[
+"Transgender Status",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Race/Ethnicity",
+[
+"Hispanic or Latino",
+"American Indian or Alaska Native (Not Hispanic or Latino)",
+"Asian (Not Hispanic or Latino)",
+"Black or African American (Not Hispanic or Latino)",
+"Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+"Two or More Races (Not Hispanic or Latino)",
+"White (Not Hispanic or Latino)",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you currently enrolled in, or have you within the last 12 months completed, a PhD in Computer Science, Mathematics, AI or a related field?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If not listed in your CV/Resume, please share your publication record",
+[]
+],
+[
+"From the listed research topics, which are you most interested in and most closely aligned to?",
+[]
+],
+[
+"Race/Ethnicity",
+[
+"Asian - Bangladeshi",
+"Asian - Chinese",
+"Asian - Indian",
+"Asian - Other",
+"Asian - Pakistani",
+"Black - African",
+"Black - Caribbean",
+"Black - Other",
+"Mixed - White and Asian",
+"Mixed - White and Black African",
+"Mixed - White and Black Caribbean",
+"Mixed - Other",
+"Other",
+"White - British",
+"White - Gypsy or Irish Traveller"
+]
+],
+[
+"Please select the year you anticipate graduating from your academic program.",
+[
+"2027",
+"2028",
+"Already graduated"
+]
+],
+[
+"Which product are you most interested in working on?",
+[
+"League of Legends",
+"Teamfight Tactics"
+]
+],
+[
+"In your own words, why are you interested in working at Riot Games?",
+[]
+],
+[
+"In your own words, why do you want to pursue Animation Art professionally?",
+[]
+],
+[
+"By checking this box, I acknowledge that this is a 40 hour/week remote internship program.",
+[
+"Yes"
+]
+],
+[
+"Github Repository URL",
+[]
+],
+[
+"Please attach your unofficial or official school transcript in English (PDF format preferred).",
+[]
+],
+[
+"Please attach any additional documents here (if you have multiple files please .zip them).",
+[]
+],
+[
+"Do you now, or will you in the future, require sponsorship to work in the US?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about this job?",
+[
+"Riot Games Website",
+"Linkedin",
+"Internet Job Board",
+"Industry Event (eg. GDC)",
+"College/Campus Event",
+"Afrotech 2024",
+"Black Men in Tech 2024",
+"Brilliant Black Minds",
+"Conference - AWS",
+"Employee Referral",
+"Recruiting Event - Worlds",
+"Social Media",
+"Twitter",
+"None of the above / Other"
+]
+],
+[
+"Please list the names of any and all friends, family or significant others who currently (or have in the last year) work at Riot Games:",
+[]
+],
+[
+"What is your current full address?",
+[]
+],
+[
+"At the time of applying, are you 18 years of age or older?",
+[
+"Yes",
+"No"
+]
+],
+[
+"In which language(s) are you business fluent?",
+[
+"Cantonese",
+"Czech",
+"English",
+"French",
+"German",
+"Greek",
+"Hindi",
+"Hungarian",
+"Indonesian",
+"Italian",
+"Japanese",
+"Korean",
+"Malay",
+"Mandarin Chinese",
+"Polish"
+]
+],
+[
+"Please indicate the option that best describes your race or ethnic identity.",
+[
+"Hispanic or Latino",
+"White (not Hispanic or Latino)",
+"Black or African American (not Hispanic or Latino)",
+"Two or More Races (Not Hispanic or Latino)",
+"Asian (not Hispanic or Latino)",
+"Native American or Alaska Native (Not Hispanic or Latino)",
+"Native Hawaiian or Pacific Islander (Not Hispanic or Latino)",
+"Decline to state"
+]
+],
+[
+"Please indicate your gender.",
+[
+"Male",
+"Female",
+"Decline to state"
+]
+],
+[
+"By submitting an application, I acknowledge that I have read and understand the Riot Games Candidate Privacy Notice.",
+[
+"I Accept / I Agree"
+]
+],
+[
+"Have you previously worked for Riot Games as a contractor or Full-Time Rioter?",
+[
+"Yes",
+"No"
+]
+],
+[
+"As we are majority owned by Tencent, we would like to know if you have worked for Tencent or a company owned or otherwise affiliated with Tencent within the last 12 months.",
+[
+"Yes",
+"No"
+]
+],
+[
+"If yes, can you please indicate the last month you worked for Tencent and/or an affiliate company.",
+[
+"n/a",
+"January",
+"February",
+"March",
+"April",
+"May",
+"June",
+"July",
+"August",
+"September",
+"October",
+"November",
+"December"
+]
+],
+[
+"Riot Games participates in E-Verify and will submit your information to the government for confirmation of your work authorization only after a conditional offer of employment has been made, unless doing so is required by federal law or as a condition of Riot Games' receipt of federal funds. After a condition offer of employment has been made, you will be required to present a document with your photo ID in connection when completing the I-9 form. If the government’s system does not immediately verify your work authorization, you will be provided with instructions and an opportunity to contact the government and resolve any issues. Riot Games may rescind any offer of employment if Riot Games does not receive confirmation of your work authorization through the E-Verify system. By submitting an application, I acknowledge that I have read and understand the E-verify notice.",
+[
+"Yes"
+]
+],
+[
+"Please select the year you anticipate graduating from your academic program.",
+[
+"2027",
+"2028",
+"2029+",
+"Already graduated"
+]
+],
+[
+"In your own words, why do you want to pursue Anti-Cheat Engineering professionally?",
+[]
+],
+[
+"In your own words, why do you want to pursue Community Management professionally?",
+[]
+],
+[
+"Are you legally authorized to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you in the future, require sponsorship for employment visa status? (e.g. H1-B, TN, E3, CPT, OPT, or other employment based visa)",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently based in the NYC metro area?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you are NOT currently based in the NYC metro area, do you have plans to relocate in the next 90 days?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Is there anything else we should know about you?",
+[]
+],
+[
+"Please share your pronouns (optional).",
+[]
+],
+[
+"What is your full legal name?",
+[]
+],
+[
+"I certify that the information provided in this application is true, complete, and accurate to the best of my knowledge. I understand that any misrepresentation, falsification, or omission of facts may result in the rejection of my application, withdrawal of an offer, and/or disqualification from future employment opportunities.",
+[
+"Yes"
+]
+],
+[
+"Country",
+[
+"United States of America",
+"Canada",
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahamas",
+"Bahrain"
+]
+],
+[
+"Are you currently eligible to work legally in the United States of America?",
+[
+"No",
+"Yes"
+]
+],
+[
+"Do you now or in the future require immigration support or visa sponsorship to continue working in the United States?",
+[
+"No",
+"Yes"
+]
+],
+[
+"Do you acknowledge that this is a hybrid role based in San Francisco, New York and/or Chicago and you will be required to come into the office four days a week?",
+[
+"No",
+"Yes"
+]
+],
+[
+"Are you currently subject to any agreement with a former employer/third party (such as a non-solicitation or non-compete agreement) that may potentially limit your ability to perform the duties of the position you are applying for? If yes, you may be asked to provide a copy for review. Please note, answering \"yes\" will not disqualify your application from consideration.",
+[
+"No",
+"Yes"
+]
+],
+[
+"I identify my gender as:",
+[
+"Man",
+"Non-binary/third gender (Inclusive of bigender, agender, androgynous, gender fluid, gender non-conforming)",
+"Woman",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify as:",
+[
+"Cisgender",
+"Transgender",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my sexual orientation as:",
+[
+"Asexual",
+"Bisexual",
+"Gay or Lesbian",
+"Queer",
+"Pansexual",
+"Straight/Heterosexual",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status:",
+[
+"Yes, I am a veteran",
+"No, I am not a veteran",
+"I identify as one of more of the classification of protected veterans",
+"I don't wish to answer"
+]
+],
+[
+"I have a disability:",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my race/ethnicity as (please mark all that apply):",
+[
+"Alaskan Native / American Indian / Indigenous American / Native American (A person having origins in any of the original peoples of North and South America (including Central America), and who maintain tribal affiliation or community attachment.)",
+"Black / Of African descent (A person having origins in any of the Black racial groups of Africa.)",
+"Central Asian (inclusive of the peoples of Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, or Uzbekistan)",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"Hispanic, Latino, Latina, or Latinx (inclusive of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race.)",
+"Middle Eastern or North African (inclusive of the peoples of Algeria, Bahrain, Egypt, Iran, Iraq, Israel, Jordan, Kuwait, Lebanon, Libya, Morocco, Oman, Palestine, Qatar, Saudi Arabia, Syria, Tunisia, United Arab Emirates and Yemen)",
+"Native Hawaiian or Pacific Islander (inclusive of the peoples of Hawaii, Guam, Samoa, or other Pacific Islands)",
+"South Asian (inclusive of the peoples of Afghanistan, Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan, and Sri Lanka)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"White (A person having origins in any of the original peoples of Europe)",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Will you now or in the future require SoFi to commence (“sponsor”) an immigration case in order to employ you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you worked at or been a consultant for SoFi or any company subsequently acquired by a SoFi entity (including Galileo Financial Technologies, Technisys, Wyndham Capital Mortgage, Zenbanx, 8 Securities, and/or Golden Pacific Bancorp, Clara Lending)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Would you like to receive marketing communications about careers at SoFi and SoFi Tech Solutions?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Preferred Name (if different from legal name)",
+[]
+],
+[
+"Are you authorized to lawfully work in the country where this role is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"I acknowledge that by providing my phone number, I agree to receive text messages from SoFi Technologies in relation to this job application. Message frequency varies. Reply STOP to opt-out of future messaging. Reply HELP for help. Message and data rates may apply.",
+[
+"Yes"
+]
+],
+[
+"Are you currently employed with or have been employed by Deloitte? Deloitte is our external financial auditor and due diligence may be performed prior to employment to ensure independence requirements are met. If you indicate yes, you agree that certain information may need to be disclosed to Deloitte before employment to confirm independence.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently a SoFi or SoFi Tech Solutions (formerly Galileo) employee?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Today's Date of Application (MM/DD/YY Format)",
+[]
+],
+[
+"Do you currently hold, or intend to hold, any FINRA licenses if employed by SoFi? (i.e., Series 7, Series 24, Series 27, Series 99, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"What FINRA license(s), if any, do you currently hold?",
+[
+"N/A",
+"Series 3 (S3)",
+"Series 4 (S4)",
+"Series 6 (S6)",
+"Series 7 (S7)",
+"Series 9 (S9)",
+"Series 10 (S10)",
+"Series 14 (S14)",
+"Series 16 (S16)",
+"Series 22 (S22)",
+"Series 23 (S23)",
+"Series 24 (S24)",
+"Series 26 (S26)",
+"Series 27 (S27)",
+"Series 28 (S28)"
+]
+],
+[
+"Are you currently located within, or planning to relocate to be within, a reasonable commute of any of this job's listed hiring locations?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Home Address Line 1",
+[]
+],
+[
+"Home Address Line 2",
+[]
+],
+[
+"Home Address City",
+[]
+],
+[
+"Home Address State",
+[]
+],
+[
+"Home Address Zip Code",
+[]
+],
+[
+"Home Address Country",
+[
+"United States of America",
+"Argentina",
+"Mexico",
+"Brazil",
+"Chile",
+"Colombia",
+"Costa Rica",
+"Ecuador",
+"Peru",
+"Uruguay",
+"Canada",
+"Switzerland",
+"Spain"
+]
+],
+[
+"Home Address CEP (Brazil Only)",
+[]
+],
+[
+"To help protect candidates, SoFi, and our members from identity theft, impersonation, and other fraud, SoFi conducts an identity and fraud prevention review. You may opt out of this review at the application stage; however, if you advance to the offer stage, successfully completing a thorough background check is a required part of our onboarding.",
+[
+"I acknowledge",
+"I choose to opt out of a fraud review at application"
+]
+],
+[
+"Gender",
+[
+"Female",
+"Male",
+"Non-Binary",
+"Decline to Self Identify",
+"Prefer to Self Describe as"
+]
+],
+[
+"Race: Please select the racial category with which you most closely identify with.",
+[
+"American Indian or Alaskan Native",
+"Asian",
+"Black or African American",
+"Hispanic or LatinX",
+"White",
+"Native Hawaiian or Other Pacific Islander",
+"Two or more races",
+"Decline to Self Identify"
+]
+],
+[
+"If you selected \"Two or more races\", please check all racial categories with which you identify with.",
+[
+"American Indian or Alaskan Native: A person having origins in any of the original peoples of North and South America (including Central America), and who maintains tribal affiliation or community attachment",
+"Asian: A person having origins in any of the original peoples of the Far East, Southeast Asia, or the Indian subcontinent including, for example, Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, and Vietnam",
+"Black or African American: A person having origins in any of the black racial groups of Africa",
+"Native Hawaiian or Other Pacific Islander: A person having origins in any of the original peoples of Hawaii, Guam, Samoa, or other Pacific Islands",
+"Hispanic or LatinX: A person of Cuban, Mexican, Dominican, Puerto Rican, South or Central American, or other Spanish culture or origin",
+"White: A person having origins in any of the original peoples of Europe, the Middle East, or North Africa"
+]
+],
+[
+"Veteran Status",
+[
+"I am not a veteran",
+"I identify as a veteran",
+"I don't wish to answer"
+]
+],
+[
+"What languages do you speak and how proficient are you?",
+[]
+],
+[
+"When are you available to start with Flexport?",
+[]
+],
+[
+"Which of the following best describes your right to work in Japan?",
+[
+"I am a Japanese citizen",
+"I am on a dependent visa",
+"I need visa sponsorship",
+"None of the above"
+]
+],
+[
+"How did you first hear about Flexport?",
+[
+"Campus",
+"Career Platform (LinkedIn, Glassdoor, BuiltIn, etc.)",
+"I am a current Flexport contractor",
+"Event (Tech Talks at Sea, Conference, Meetup, etc.)",
+"Flexport Blog",
+"Flexport Employee",
+"Media (Article, Ad, Podcast, Youtube, Flexport content, etc.)",
+"Social Media (e.g. Facebook, X, Instagram, etc.)",
+"Other"
+]
+],
+[
+"Let us know which specific channel/event/medium/etc you heard about us:",
+[]
+],
+[
+"Have you previously been employed by Flexport or any of its entities; or by an agency representing Flexport?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How many years of experience do you have in air freight operations?",
+[]
+],
+[
+"What types of air shipments have you handled? (For example: Air export / Air import / Consolidated (LCL) / Dangerous goods / Perishables / Other)",
+[]
+],
+[
+"Are you comfortable communicating in English at a professional proficiency level, both written and spoken?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is your current monthly salary (THB )?",
+[]
+],
+[
+"What is your expected monthly salary (THB)?",
+[]
+],
+[
+"Have you worked in air operation in freight forwarding/logistics?",
+[]
+],
+[
+"Preferred Last Name",
+[]
+],
+[
+"Will you now or in the future require Samsara to commence (“sponsor”) an immigration case in order to employ you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently legally authorized to work in the country in which this job is based (e.g. you are a citizen, you have a visa, etc.)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"At Samsara, we encourage employees to bring their whole selves to work (this includes applicants too!) Feel free to share your preferred name and pronouns (she/her, they/them, he/him, ze/zir etc.).",
+[]
+],
+[
+"Processing of Personal Data",
+[
+"Acknowledge/Confirm"
+]
+],
+[
+"What is the zip code of your primary residence?",
+[]
+],
+[
+"Most Recent Employer",
+[]
+],
+[
+"Have you previously worked at Samsara?",
+[
+"Yes, as a full-time employee",
+"Yes, as a contractor",
+"No"
+]
+],
+[
+"How did you hear about this opportunity?",
+[
+"Samsara Careers Site",
+"LinkedIn Jobs",
+"LinkedIn Post",
+"LinkedIn InMail / Message from a Recruiter or Hiring Manager",
+"Direct Email / Call/ Text from a Recruiter or Hiring Manager",
+"Indeed / Glassdoor",
+"Reddit Ad",
+"BuiltIn",
+"RepVue",
+"Women in Sales Club",
+"Wellfound",
+"Just Join IT",
+"Industry Conference or Event",
+"Samsara Hosted Event",
+"Instahyre"
+]
+],
+[
+"Where have you learned about Samsara? Select all that apply.",
+[
+"LinkedIn",
+"Samsara blog or website",
+"News or press coverage",
+"Podcast",
+"Industry event or conference",
+"Word of mouth (friend, family, or colleague)",
+"A current Samsara employee",
+"Glassdoor or Blind",
+"X / Twitter",
+"Instagram",
+"Facebook",
+"YouTube",
+"Tiktok",
+"Other",
+"I wasn't familiar with Samsara before applying"
+]
+],
+[
+"If you selected 'Other' for where you learned about Samsara, please share additional details.",
+[]
+],
+[
+"AI Policy for Interviewers",
+[
+"Yes",
+"No"
+]
+],
+[
+"How do you identify? (gender identity)",
+[
+"Agender",
+"Cis-man",
+"Cis-woman",
+"Gender Fluid",
+"Genderqueer",
+"Man",
+"Non-Binary",
+"Transgender",
+"Trans non-binary",
+"Woman",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"How do you identify? (race/ethnicity)",
+[
+"Black / of African descent",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"Latinx / Hispanic",
+"Middle Eastern",
+"Native American or Alaska Native",
+"Pacific Islander or Native Hawaiian",
+"South Asian (inclusive of Bangladeshi, Bhutanese, Indian, Nepali, Pakistani, and Sri Lankan)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"Two or more races",
+"White",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"If you are based in the US, what is your veteran status?",
+[
+"I am a protected veteran",
+"I am not a protected veteran",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you have a physical or mental disability, impairment, or condition that substantially limits major life activity?",
+[
+"Yes, I have a disability (or previously had a disability)",
+"No, I don’t have a disability",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you fluent in French and English?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you speak German or Dutch fluently at a C1 or C2 CEFR level?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What was your graduating GPA?",
+[]
+],
+[
+"When are you able to start working full-time, in person, at our San Mateo office?",
+[]
+],
+[
+"Will you now or at any point in the future require employer visa sponsorship (e.g., H-1B, TN, O-1)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you open to working in person in our San Francisco office 3 times a week?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently bound by any agreements with a current or former employer that may restrict your ability to work for Scale AI or perform the duties of the position for which you are applying? This includes, but is not limited to, non-compete agreements, non-solicitation agreements, confidentiality or non-disclosure agreements, or any other contractual obligations that could limit your employment activities.",
+[
+"Yes",
+"No"
+]
+],
+[
+"If yes, please provide further explanation below.",
+[]
+],
+[
+"Are you legally authorized to work in the country where the job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"I confirm my availability for a Summer 2027 (May/June start) Internship",
+[
+"Yes",
+"No"
+]
+],
+[
+"I'm a current student aiming to complete my degree in either Fall 2027 or Spring 2028.",
+[
+"Yes",
+"No"
+]
+],
+[
+"When do you graduate?",
+[
+"Graduated",
+"Before July 2027",
+"December 2027",
+"2028"
+]
+],
+[
+"I confirm my availability for a Summer 2027 (June/July starts) internship",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you located in Qatar?",
+[
+"Yes",
+"No"
+]
+],
+[
+"In a few sentences, what interests you about this BDR role at Airtable? If you’re new to sales, share what excites you about starting a career in sales.",
+[]
+],
+[
+"In 1–2 sentences, share how you’ve used AI in sales or prospecting. If you’re new to sales, how might you use AI to find and connect with potential customers?",
+[]
+],
+[
+"Have you used Airtable before? If so, briefly share how you’ve used it or what you’ve built. (Airtable experience is a plus, but not required!)",
+[]
+],
+[
+"Are you comfortable with the requirement to be in our Austin office three days per week?",
+[]
+],
+[
+"Do you have permanent work authorization to work in the U.S?",
+[]
+],
+[
+"How are you using AI today in your current role? If applicable, show us your last AI experiment.",
+[]
+],
+[
+"Optional: Upload your AI example.",
+[]
+],
+[
+"Do you have a minimum of one to three years of experience closing sales in a SaaS (Software as a Service) environment?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What are your compensation expectations?",
+[]
+],
+[
+"How did you hear about Mixpanel as an Employer?",
+[
+"LinkedIn",
+"Social Media (Twitter, Facebook, etc.)",
+"Glassdoor",
+"Indeed",
+"The Muse",
+"Our Blog: The Signal",
+"Medium",
+"Press",
+"In Person Event",
+"Career Site",
+"Mixpanel Recruiter",
+"Referral from Mixpanel Employee",
+"Other"
+]
+],
+[
+"Are you currently authorized to work in the country outlined for this job (e.g. H-1B status)?",
+[
+"I am authorized to work for any employer in the country outlined in this role (ie: citizen, permanent resident, etc.)",
+"My current work authorization requires a renewal or sponsorship now or in the future (ie: H1-B, OPT, TN, etc.)",
+"My status to work in the country in this role's location is unknown"
+]
+],
+[
+"Name (the name you go by)",
+[]
+],
+[
+"Pronouns (the pronouns you use)",
+[]
+],
+[
+"Please acknowledge that you've read and understand Mixpanel's Recruitment Privacy Policy",
+[
+"Acknowledge/Confirm"
+]
+],
+[
+"Do you consider yourself a member of the Lesbian, Gay, Bisexual, Transgender, Queer/Questioning Community?",
+[
+"Yes",
+"No",
+"No, but I identify as an Ally",
+"Prefer not to say"
+]
+],
+[
+"Chosen Name",
+[]
+],
+[
+"What are your pronouns?",
+[]
+],
+[
+"What college/university do you attend?",
+[]
+],
+[
+"What is your expected graduation date?",
+[
+"December 2026/January 2027",
+"May/June 2027",
+"December 2027/January 2028",
+"May/June 2028",
+"December 2028/January 2029",
+"May/June 2029",
+"December 2029 /January 2030",
+"May/June 2030",
+"December 2030 /January 2031",
+"Other"
+]
+],
+[
+"If you answered \"Other\" above, please note your graduation date.",
+[]
+],
+[
+"Will you now or in the future for a full time role require employment sponsorship? (e.g. H1B, OPT, J1, TN)?",
+[
+"Yes, I will require sponsorship",
+"No, I will not require sponsorship"
+]
+],
+[
+"Are you available to work full-time for 12 weeks in Summer 2027?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you ever worked at MongoDB before?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Why are you interested in this role at MongoDB?",
+[]
+],
+[
+"How did you learn about this job?",
+[
+"AfroTech / Blavity",
+"Black is Tech",
+"Built in Austin",
+"College Careers Page / Event",
+"ColorStack",
+"The Diana Initiative",
+"Glassdoor",
+"Jumpstart",
+"Lesbians Who Tech (LWT)",
+"Life at MongoDB Blog",
+"LinkedIn",
+"Latinas in Tech (LiT)",
+"Mogul",
+"MongoDB Careers Page",
+"MongoDB Employee (Current or Former)"
+]
+],
+[
+"If you answered MongoDB Employee, MongoDB Event, or Other, please specify here:",
+[]
+],
+[
+"Would you like to stay up to date with MongoDB Culture and Careers content?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Receive alerts for similar jobs?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Gender Identity",
+[
+"Woman",
+"Man",
+"Non Binary",
+"I want to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Race",
+[
+"Asian",
+"Black or African American",
+"Latinx or Hispanic",
+"Native American or Alaska Native",
+"Native Hawaiian or Pacific Islander",
+"Two or more races",
+"White",
+"I don't wish to answer"
+]
+],
+[
+"Are you Hispanic/Latino?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"What is your expected graduation date?",
+[
+"Fall 2026",
+"Spring 2027",
+"Summer 2027",
+"Fall 2027",
+"Spring 2028",
+"Summer 2028",
+"Fall 2028",
+"Spring 2029",
+"Summer 2029",
+"Fall 2029",
+"Spring 2030",
+"Summer 2030",
+"Fall 2030",
+"Other"
+]
+],
+[
+"Are you available to work full-time for 10 weeks in Summer 2027?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require employment sponsorship?",
+[
+"Yes, I will require sponsorship",
+"No, I will not require sponsorship"
+]
+],
+[
+"Why do you want to work at MongoDB?",
+[]
+],
+[
+"Gender Identity (Select one)",
+[
+"Female",
+"Male",
+"Non Binary",
+"I want to self describe",
+"I don't wish to answer"
+]
+],
+[
+"What is your expected graduation date?",
+[
+"December 2027/January 2028",
+"May/June 2028",
+"December 2028 /January 2029",
+"May/June 2029",
+"December 2029 /January 2030",
+"Other"
+]
+],
+[
+"Professional Profile (LinkedIn, Github, Website, etc)",
+[]
+],
+[
+"Will you require Elastic's sponsorship to continue or extend your work authorization status?",
+[
+"Yes",
+"No"
+]
+],
+[
+"In what countries do you have the unrestricted right to work?",
+[]
+],
+[
+"Gender Pronouns (She/Her/Hers, He/Him/His, They/Them/Theirs, etc.)",
+[]
+],
+[
+"By selecting 'I acknowledge' and submitting this application, you confirm that you have read Elastic's Candidate Privacy Statement and understand how your data will be processed to evaluate your candidacy. In jurisdictions where consent is legally required, your submission constitutes express consent to the processing of your personal data for recruitment purposes.",
+[
+"I acknowledge"
+]
+],
+[
+"How should we communicate with you?",
+[
+"Email",
+"Phone Call",
+"Text Message",
+"WhatsApp"
+]
+],
+[
+"What is your experience with data intensive systems (like a database, search engine, or data storage system)? Please focus on your experience building a data intensive systems (internals), rather than making use of off-the-shelf services. Please also highlight any experience with analytical query engines in planning and query optimization?",
+[]
+],
+[
+"Are you located in one of the following countries or regions: Belarus, Cuba, Iran, North Korea (DPRK), Syria, or Russia, including the Ukrainian territories annexed by Russia (The Crimea region of Ukraine, The Donetsk People's Republic (DNR), The Luhansk People's Republic (LNR), Kherson or Zaporizhzhia)",
+[
+"Yes",
+"No"
+]
+],
+[
+"Is your most recent country of citizenship one of the following countries: Cuba, Iran, North Korea (DPRK), or Syria?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Is your most recent legal permanent residency in one of the following countries: Cuba, Iran, North Korea (DPRK), or Syria?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you legally authorized to work in Japan?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require Visa Sponsorship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making.",
+[
+"Yes",
+"No"
+]
+],
+[
+"If yes, please identify name of person / vendor and describe relationship / association:",
+[]
+],
+[
+"Do you have any outside business activity(ies) (advisory, consulting, or board roles, or side businesses) that you would continue engaging in or plan to engage in if you joined Okta in this role?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If yes, please describe:",
+[]
+],
+[
+"Have you been employed by Okta, Inc. or any of its subsidiaries in the past?",
+[
+"Yes",
+"No"
+]
+],
+[
+"I acknowledge and agree to the processing of my personal data in accordance with Okta's privacy policy and personnel privacy policy (see below).",
+[
+"I acknowledge"
+]
+],
+[
+"By checking this box, you consent to Okta using your data to evaluate your candidacy for this role and any other current or future roles that may be a fit for your profile. You may request the removal of your data at any time by contacting greenhouse@okta.com.",
+[
+"Yes"
+]
+],
+[
+"Are you legally authorized to work in the country you reside?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about Twilio?",
+[
+"Careers Website",
+"LinkedIn",
+"Twitter",
+"Glassdoor",
+"Indeed",
+"Twilio Blog",
+"Conference or Event",
+"Content (e.g. videos, ads, billboards etc)",
+"Other"
+]
+],
+[
+"Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please indicate whether you are either a citizen or resident of any of the following countries: Cuba, Iran, North Korea, Syria or Crimea Region of Ukraine.",
+[
+"Yes",
+"No"
+]
+],
+[
+"By clicking the \"Acknowledge\" button, you acknowledge that Twilio processes data in accordance with the Twilio Applicant Privacy Policy.",
+[
+"Acknowledge"
+]
+],
+[
+"By checking this box, I confirm I have read, reviewed and understood the guidelines outlined in the Candidate AI Responsible Use Policy. I affirm that all the information and materials I submit throughout my application and candidacy will reflect my own work and experience.",
+[
+"Acknowledge"
+]
+],
+[
+"Voluntary Self-Identification of Gender",
+[
+"Male",
+"Female",
+"Transgender",
+"Gender Nonconforming",
+"I don't wish to answer"
+]
+],
+[
+"Voluntary Self-Identification of Race/Ethnicity",
+[
+"Native American or Alaska Native",
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Two or More Races",
+"I don't wish to answer"
+]
+],
+[
+"Protected Veteran Status",
+[
+"I am not a protected veteran",
+"I identify as one or more of the classifications of a protected veteran",
+"I identify as a veteran but not a protected veteran",
+"I don't wish to answer"
+]
+],
+[
+"Voluntary Self-Identification of Sexual Orientation",
+[
+"Bisexual",
+"Heterosexual",
+"Homosexual",
+"I don't wish to answer"
+]
+],
+[
+"Are you legally authorized to work in the country in which this role is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"What is the source of your right to work where this role is listed?",
+[
+"Citizen or permanent resident where this role is listed",
+"Citizen of a country with an unlimited right to work where this role is listed",
+"Valid visa with permission to work with any employer where this role is listed",
+"I do not currently have an unlimited right to work where this role is listed and will require sponsorship"
+]
+],
+[
+"Voluntary Self-Identification of Gender",
+[
+"Male",
+"Female",
+"Transgender",
+"Gender Nonconforming",
+"I don't wish to answer"
+]
+],
+[
+"Are you legally authorized to work in the country where this job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you ever, require employment sponsorship to work in the country where this job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"By selecting \"I agree\", I understand that the information I have provided as part of this job application will be processed in accordance with Toast's Applicant Privacy Statement.",
+[
+"I agree"
+]
+],
+[
+"What's your postal code?",
+[]
+],
+[
+"Race/Ethnicity (Select all that apply)",
+[
+"American Indian or Alaska Native",
+"Asian",
+"Black or African American",
+"Hispanic, Latinx, or Spanish Origin",
+"Middle Eastern or North African",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Something not listed above",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity",
+[
+"Man",
+"Woman",
+"Non-Binary",
+"Not Listed",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status",
+[
+"Special Disabled Veterans",
+"Vietnam Era Veterans",
+"Newly Separated Veterans",
+"Other Protected Veterans",
+"I am not a protected Veteran",
+"I don't wish to answer"
+]
+],
+[
+"Do you have 3–5 years of professional experience in project coordination, onboarding, implementation, or a detail-oriented customer-facing role?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have hands-on experience working in Salesforce?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you previously worked US-hours or night shifts (e.g., ending after midnight IST)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you comfortable with a role where written communication (Slack, email, documentation) is the primary mode of daily work?",
+[]
+],
+[
+"Are you comfortable with rotational week offs (days off rotate weekly and may include weekends)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you served as an escalation point or subject matter expert for a process or workflow on your team?",
+[
+"Yes",
+"No"
+]
+],
+[
+"PELOTON EEA AND UK RECRUITMENT PRIVACY NOTICE Last updated: 5 November 2020",
+[
+"Acknowledge/Confirm"
+]
+],
+[
+"Have you previously been employed by Peloton?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Can you work 24hrs per week, across Fri, Sat, Sun specifically?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please indicate 'Yes' if you have read and agree to the following statement: As an applicant for employment at Peloton, I acknowledge and agree that I have not, and I will not, use AI tools during the application and interview process for Peloton employment unless specifically asked or approved by Peloton to do so. My violation of this rule on AI tools is grounds for disqualification of my candidacy and/or disciplinary action if discovered after I have been hired.",
+[
+"Yes",
+"No"
+]
+],
+[
+"This position does not offer relocation assistance. By selecting 'Yes,' you confirm that you currently reside in the United Kingdom or are prepared to commute or relocate at your own expense.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you legally authorized to work in the country where this position is located? Note: If hired, a right to work check such as US Form I-9 Employment Eligibility Verification must be completed at the start of employment.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require Peloton to file, sponsor, or support any immigration petition, application, or employer documentation to obtain, transfer, extend, or maintain your authorization to work for Peloton? This includes, for example: H-1B petitions (including H-1B transfers or \"portability\"); TN, E-3, O-1, or L-1 status; STEM OPT extensions (including the employer training plan); and green card sponsorship (PERM/I-140). Answer \"No\" only if your ability to work for Peloton does not depend on any filing, signature, or action by Peloton.",
+[
+"Yes",
+"No"
+]
+],
+[
+"I understand that Peloton relies on my answers about work authorization and sponsorship. If any answer is inaccurate or incomplete, Peloton may stop considering my application, withdraw any offer, or end my employment.",
+[
+"I acknowledge and agree",
+"I do not agree"
+]
+],
+[
+"This is a hybrid role. Are you able to commute and work within the New York HQ office (located at 441 9th Avenue, New York, NY) on Tuesdays, Wednesdays and Thursdays?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This position does not offer relocation assistance. By selecting 'Yes,' you confirm that you currently reside in the New York, NY area or are prepared to commute or relocate at your own expense.",
+[
+"Yes",
+"No"
+]
+],
+[
+"LinkedIn Profile (please write N/A if you do not have one)",
+[]
+],
+[
+"Will you require U.S. work authorization (e.g., visa sponsorship) now or at any point in the future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you previously worked at Glossier in any capacity (i.e. contractor, freelance, retail, corporate)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How would you like to be addressed (e.g. your pronouns)?",
+[]
+],
+[
+"Are you able to commit to a minimum of 8 hours per week, with an average of 20 to 25 hours scheduled per week (based on business needs)? Note: Part time employees are required to have full weekend and holiday availability with the addition of one week day availability.",
+[
+"Yes",
+"N/A"
+]
+],
+[
+"Are you able to work evening shifts (not overnight shifts)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you able to work weekends? Please note, both full-time and part-time employees are required to be able to work weekends.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you able to work holidays? Please note, both full-time and part-time employees are required to be able to work holidays.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are there any days you absolutely cannot work? Please highlight any partial availability (e.g., can work Mondays after 12pm).",
+[]
+],
+[
+"This is a seasonal position with an expected duration of 90 days. Are you aware this is not a permanent role, and are you still interested in being considered? Please note: If permanent opportunities become available at the end of the seasonal period, you are welcome to apply and will be considered at that time.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have a non-compete that is currently in effect?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you open and willing to commute three days per week into our Soho headquarters located in New York, New York?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you are not within a commuting distance to our Soho headquarters, would you be open to relocation?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require visa sponsorship for employment? (e.g., H-1B, TN, E-3, O-1, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"Which racial and/or ethnic category best describes you?",
+[
+"Alaskan Native / American Indian / Indigenous American / Native American",
+"Black / of African Descent",
+"Hispanic or Latinx",
+"Middle Eastern / North African",
+"Native Hawaiian or Pacific Islander",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"South Asian (inclusive of Bangladeshi, Bhutanese, Indian, Nepali, Pakistani, and Sri Lankan)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"White",
+"Two or more ethnicities/races",
+"My race/ethnicity is not listed",
+"I don't wish to answer"
+]
+],
+[
+"With which gender identity do you most identify?",
+[
+"Non-Binary (Inclusive of bigender, agender, androgynous, gender fluid, gender non-conforming)",
+"Man",
+"Woman",
+"My gender is not listed",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as transgender?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as a member of the LGBTQIA+ community (for example, gay, lesbian, bisexual, pansexual, asexual, transgender, questioning)?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you a person living with a disability (defined as physical, sensory, or cognitive differences -- visible or invisible -- that may affect your ability to participate in society equitably)?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you 18 years of age or older?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please share your availability to work from Monday-Sunday and be as detailed as possible (more context the better!).",
+[]
+],
+[
+"How soon are you available to start working?",
+[]
+],
+[
+"Are you currently eligible to work in the United States?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Would you now or in future require visa sponsorship to be eligible to work in the United States?",
+[
+"Yes, now",
+"Yes, in the future",
+"No"
+]
+],
+[
+"Are you currently fully vaccinated against COVID-19?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Website/Links to Samples or Portfolio",
+[]
+],
+[
+"Pronouns (She/Her; He/His; They/Them; etc...)",
+[]
+],
+[
+"What is your desired salary for this position?",
+[]
+],
+[
+"Are you legally authorized to work for any employer in the United States without any restrictions?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require sponsorship to maintain that work authorization (e.g., H-1B status)? Note: Responding “Yes” to this question will not preclude you from consideration for employment.",
+[
+"Yes",
+"No"
+]
+],
+[
+"This is a hybrid role. Are you able to commute and work within the [XXX] office (located at XXX) on Tuesdays and Wednesdays?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Point of Data Transfer",
+[
+"Acknowledge"
+]
+],
+[
+"How would you describe your gender identity? (mark all that apply)",
+[
+"Man",
+"Non-binary",
+"Woman",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"How would you describe your sexual orientation? (mark all that apply)",
+[
+"Asexual",
+"Bisexual and/or pansexual",
+"Gay",
+"Heterosexual",
+"Lesbian",
+"Queer",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as transgender?",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran or active member of the United States Armed Forces?",
+[
+"Yes, I am a veteran or active member",
+"No, I am not a veteran or active member",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you currently employed by Vox Media?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Vox Media does not currently operate in certain states and therefore is unable to consider remote candidates who primarily reside or are physically based in those states (restricted states vary from time to time). Please indicate the state where you intend to perform work for the company.",
+[
+"Alabama",
+"Alaska",
+"Arizona",
+"Arkansas",
+"California",
+"Colorado",
+"Connecticut",
+"Delaware",
+"District of Columbia",
+"Florida",
+"Georgia",
+"Hawaii",
+"Idaho",
+"Illinois",
+"Indiana"
+]
+],
+[
+"Will you now or in the future require sponsorship for employment status (for example, H-1B visa status)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have the present ability to work permanently in the U.S. for any U.S. employer?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Privacy Notice",
+[
+"I agree"
+]
+],
+[
+"What excites you most about this role?",
+[]
+],
+[
+"What interests you most about this role?",
+[]
+],
+[
+"What is your preferred name?",
+[]
+],
+[
+"Share a piece of yours that demonstrates your voice and style.",
+[]
+],
+[
+"I identify my gender identity as:",
+[
+"Female",
+"Male",
+"Non-binary",
+"Other gender",
+"Transgender",
+"I prefer not to disclose"
+]
+],
+[
+"I identify my race or ethnicity as:",
+[
+"Afro Latinx (a/e/o)",
+"Arab, Middle Eastern, or North African",
+"Asian or Asian American",
+"Black or African American",
+"East Asian",
+"Hispanic",
+"Indigenous, Native American, or Alaskan Native",
+"Latinx (a/e/o)",
+"Native Hawaiian or Other Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"Spanish Origin",
+"Two or more races",
+"White",
+"Other race or ethnicity"
+]
+],
+[
+"Do you identify as a member of the LGBTQ+ community?",
+[
+"Yes",
+"No",
+"Unsure",
+"I prefer not to disclose"
+]
+],
+[
+"Do you identify as a veteran?",
+[
+"Yes",
+"No",
+"I prefer not to disclose"
+]
+],
+[
+"Do you identify as a person living with a disability?",
+[
+"Yes",
+"No",
+"I prefer not to disclose"
+]
+],
+[
+"Where do you currently live?",
+[
+"Arizona",
+"California",
+"Colorado",
+"Connecticut",
+"Delaware",
+"Dublin, Ireland",
+"Florida",
+"Georgia",
+"Hawaii",
+"Ireland",
+"Kansas",
+"Maryland",
+"Massachusetts",
+"Michigan",
+"Minnesota"
+]
+],
+[
+"If you’ve selected \"Other - My location is not listed.” Please list the location by entering it below.",
+[]
+],
+[
+"Do you plan to move out of the state/country in which you currently reside within the next 6-12 months?",
+[
+"I have no plans to move at this time",
+"Australia",
+"California",
+"Canada",
+"Colorado",
+"Connecticut",
+"Florida",
+"Georgia",
+"Hawaii",
+"Illinois",
+"Ireland",
+"Kansas",
+"Kentucky",
+"Maryland",
+"Massachusetts"
+]
+],
+[
+"Will you now or in the future require visa sponsorship to obtain work authorization in the country where this job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you previously been employed by or worked directly for Squarespace in any capacity? Please choose all that apply. Answering YES means you have worked at Squarespace before. This does not include owning a site.",
+[
+"No - I have not worked at Squarespace before",
+"Yes - Full Time Employee at Squarespace",
+"Yes - Temporary Hire at Squarespace",
+"Yes - Intern at Squarespace",
+"Yes - Consultant or Vendor for Squarespace"
+]
+],
+[
+"If you answered ‘Yes - Consultant or Vendor for Squarespace', please elaborate below, provide the name of the employer (including if a sole proprietor/freelancer), dates of your engagement with Squarespace, and briefly describe the nature of your work with Squarespace. If you did not answer this way, please put ‘N/A’.",
+[]
+],
+[
+"Are you subject to any contractual obligations or post-employment restrictions that may apply to or would limit your employment at Squarespace? (e.g., non-compete)?",
+[
+"Yes",
+"No",
+"Not Sure"
+]
+],
+[
+"If Yes, or if you are not sure, please elaborate below. If you answered no, please input ‘N/A’.",
+[]
+],
+[
+"School - Please select your most recently attended school from this list or select the option “My School is not listed” or “I did not attend college.” Please note that unless required, not having a degree will not impact your application.",
+[
+"**My school is not listed",
+"**I did not attend college",
+"Aalborg University",
+"Aalto University",
+"Aarhus University",
+"Abertay University",
+"Aberystwyth University",
+"Abilene Christian University",
+"Abo Akademi University",
+"Abraham Baldwin Agricultural College",
+"Abu Dhabi University",
+"Academy of Art University",
+"Acadia University",
+"Acharya Nagarjuna University",
+"Acupuncture and Integrative Medicine College - Berkeley"
+]
+],
+[
+"Please select your most advanced degree from this list or select “I do not have a degree” or “Other.” Please note that unless required, not having a degree will not impact your application.",
+[
+"**I do not have a degree",
+"**Other",
+"High School",
+"Associate's Degree",
+"Bachelor's Degree",
+"Master's Degree",
+"Master of Business Administration (M.B.A.)",
+"Juris Doctor (J.D.)",
+"Doctor of Medicine (M.D.)",
+"Doctor of Philosophy (Ph.D.)",
+"Engineer's Degree"
+]
+],
+[
+"What is your current or most recent job title?",
+[]
+],
+[
+"What is the name of your current or most recent employer?",
+[]
+],
+[
+"Are you currently still employed with this company?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Candidate Privacy Statement (https://www.squarespace.com/s/Candidate-Privacy.pdf)",
+[
+"I acknowledge the above statement."
+]
+],
+[
+"Gender",
+[
+"Female",
+"Male",
+"I prefer not to answer"
+]
+],
+[
+"Race/Ethnicity",
+[
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"Native American or Alaska Native",
+"Native Hawaiian or Other Pacific Islander",
+"Two or more races",
+"White",
+"I prefer not to answer"
+]
+],
+[
+"What are your preferred pronouns?",
+[
+"She/Her/Hers",
+"He/Him/His",
+"They/Them/Theirs"
+]
+],
+[
+"Will you now or in the future require sponsorship for employment visa status?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Export Control Question:",
+[
+"A",
+"B",
+"C"
+]
+],
+[
+"Which discipline are you interested in exploring at Oklo?",
+[
+"Core Thermal Hydraulics Intern",
+"Materials Intern",
+"Mechanical Analyst Intern",
+"Instrumentation and Controls Intern",
+"Neutronics Methodologies Intern",
+"Process Intern",
+"Prototyping/Manufacturing Intern",
+"Business Operations Intern"
+]
+],
+[
+"Please state any other disciplines not listed above that you'd be interested in.",
+[]
+],
+[
+"Are you able to temporarily relocate to the Silicon Valley to be in person at Oklo headquarters Santa Clara, CA or a satellite office for the duration of the internship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you selected \"Other,\" please specify:",
+[]
+],
+[
+"How did you hear about us?",
+[
+"LinkedIn",
+"Wellfound",
+"Social Media",
+"University Career Fair",
+"ANS Annual Conference 2026",
+"U.S. Women in Nuclear Conference 2026",
+"Oklo Employee",
+"Company Website / Careers Page",
+"3Blue1Brown",
+"IdahoWorks",
+"Other"
+]
+],
+[
+"What is your desired base compensation for this role? Note that Oklo also leverages equity as part of its compensation model.",
+[]
+],
+[
+"Oklo requires employees to travel twice a quarter annually to either headquarters or another designated location based on team/company needs or events. Are you willing/able to travel twice a quarter annually?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you open to relocating now or in the near future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Why Relativity?",
+[]
+],
+[
+"If your location differs from the location posted on the job description, are you willing to commute and/or relocate for this role? If not, please explain:",
+[]
+],
+[
+"How did you hear about us?",
+[
+"Company Website",
+"Career Fair / Event",
+"Conference",
+"News Article",
+"Indeed",
+"BuiltIn",
+"ZipRecruiter",
+"LinkedIn",
+"Instagram",
+"Facebook",
+"YouTube",
+"X (formerly Twitter)",
+"Threads",
+"Referral / Friend"
+]
+],
+[
+"EXPORT COMPLIANCE",
+[
+"I am currently a “U.S. Person”",
+"I am not a “U.S. Person\""
+]
+],
+[
+"If answer selection above requires an explanation, please explain below:",
+[]
+],
+[
+"EXPORT COMPLIANCE",
+[
+"I am currently a “U.S. Person”",
+"I am not a “U.S. Person”"
+]
+],
+[
+"Are you able to work onsite at our Cape Canaveral, FL location 5 days a week?",
+[
+"Yes",
+"No"
+]
+],
+[
+"DisabilityStatus",
+[
+"I do not want to answer",
+"No, I do not have a disability and have not had one in the past",
+"Yes, I have a disability, or have had one in the past"
+]
+],
+[
+"How did you hear about us?",
+[
+"Website",
+"Career Fair",
+"Conference",
+"News Article",
+"Job Site (Indeed, Zip, LinkedIn)",
+"Pacific Gateway",
+"Referral/Friend",
+"BuiltIn"
+]
+],
+[
+"Are you available to be onsite at our Long Beach Headquarters 5 days a week?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Portfolio or Cover Letter",
+[]
+],
+[
+"How did you hear about this job?",
+[
+"Campus - SpaceX event (indicate below)",
+"Careers site",
+"Event (indicate below)",
+"Friend or family (non-employee)",
+"Glassdoor",
+"I am a current SpaceX employee",
+"Indeed",
+"LinkedIn",
+"News/Media",
+"Other (indicate below)",
+"Referred by SpaceX employee (name below)",
+"Contacted by SpaceX recruiter (name below)",
+"X/Twitter"
+]
+],
+[
+"Please specify",
+[]
+],
+[
+"GPA (Undergraduate)",
+[
+"Not applicable/Do not recall",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0"
+]
+],
+[
+"GPA (Graduate)",
+[
+"Other/Not Applicable",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0"
+]
+],
+[
+"GPA (Doctorate)",
+[
+"Not applicable/Do not recall",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0"
+]
+],
+[
+"SAT Score",
+[
+"Did not take/Do not recall",
+"1600 out of 1600",
+"1590 out of 1600",
+"1580 out of 1600",
+"1570 out of 1600",
+"1560 out of 1600",
+"1550 out of 1600",
+"1540 out of 1600",
+"1530 out of 1600",
+"1520 out of 1600",
+"1510 out of 1600",
+"1500 out of 1600",
+"1490 out of 1600",
+"1480 out of 1600",
+"1470 out of 1600"
+]
+],
+[
+"ACT Score",
+[
+"Did not take/Do not recall",
+"36 out of 36",
+"35 out of 36",
+"34 out of 36",
+"33 out of 36",
+"32 out of 36",
+"31 out of 36",
+"30 out of 36",
+"29 out of 36",
+"28 out of 36",
+"27 out of 36",
+"26 out of 36",
+"25 out of 36",
+"24 out of 36",
+"23 out of 36"
+]
+],
+[
+"GRE Score",
+[
+"Did not take/Do not recall",
+"340 out of 340",
+"339 out of 340",
+"338 out of 340",
+"337 out of 340",
+"336 out of 340",
+"335 out of 340",
+"334 out of 340",
+"333 out of 340",
+"332 out of 340",
+"331 out of 340",
+"330 out of 340",
+"329 out of 340",
+"328 out of 340",
+"327 out of 340"
+]
+],
+[
+"Active Security Clearance(s)",
+[
+"Top Secret SCI with Polygraph",
+"Top Secret SCI/SAP",
+"Top Secret",
+"DOE Level Q",
+"Secret",
+"Expired Clearance",
+"Never held a clearance",
+"Do not wish to disclose"
+]
+],
+[
+"SpaceX & SpaceXAI Employment History",
+[
+"I have never worked for SpaceX, SpaceXAI/SI, xAI, X, or Twitter",
+"I am a former SpaceX, SpaceXAI/SI, xAI, X, or Twitter employee",
+"I am a current SpaceX employee",
+"I am a current SpaceXAI/SI employee",
+"I am a current or former SpaceX, SpaceXAI/SI, xAI, X, or Twitter Intern",
+"I am currently working or have worked at a SpaceX, SpaceXAI/SI, xAI, X, or Twitter facility for another employer (i.e. contracted by a third-party employer)"
+]
+],
+[
+"Can you perform all of the essential functions of this role with or without reasonable accommodations?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you legally authorized to work in the United States?",
+[
+"I am authorized to work in the United States for any employer",
+"I am authorized to work in the United States for my present employer only",
+"I require sponsorship to work in the United States",
+"I am not authorized to work in the United States",
+"My status to work in the United States is unknown"
+]
+],
+[
+"Citizenship Status",
+[
+"(a) U.S. citizen or national of the United States",
+"(b) U.S. lawful permanent resident",
+"(c) Refugee under 8 U.S.C. 1157",
+"(d) Asylee under 8 U.S.C. 1158",
+"(e) Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program",
+"(f) Other (please explain)"
+]
+],
+[
+"If (f) Other, please explain:",
+[]
+],
+[
+"GRE Score",
+[
+"Did not take/Do not recall",
+"Other - did not take",
+"340 out of 340",
+"339 out of 340",
+"338 out of 340",
+"337 out of 340",
+"336 out of 340",
+"335 out of 340",
+"334 out of 340",
+"333 out of 340",
+"332 out of 340",
+"331 out of 340",
+"330 out of 340",
+"329 out of 340",
+"328 out of 340"
+]
+],
+[
+"SpaceX & SpaceXAI/SI Employment History",
+[
+"I have never worked for SpaceX, SpaceXAI/SI, xAI, X, or Twitter",
+"I am a former SpaceX, SpaceXAI/SI, xAI, X, or Twitter employee",
+"I am a current SpaceX employee",
+"I am a current SpaceXAI/SI employee",
+"I am a current or former SpaceX, SpaceXAI/SI, xAI, X, or Twitter Intern",
+"I am currently working or have worked at a SpaceX, SpaceXAI/SI, xAI, X, or Twitter facility for another employer (i.e. contracted by a third-party employer)"
+]
+],
+[
+"Undergrad GPA: Please convert your GPA to a 4.0 scale.",
+[
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0",
+"--------------",
+"5.0 out of 5.0",
+"4.9 out of 5.0"
+]
+],
+[
+"Masters GPA: Please convert your GPA to a 4.0 scale. Select \"Not Applicable\" if you do not have a Masters GPA",
+[
+"Not Applicable",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0",
+"--------------",
+"5.0 out of 5.0"
+]
+],
+[
+"Doctorate GPA: Please convert your GPA to a 4.0 scale. Select \"Not Applicable\" if you do not have a doctorate GPA",
+[
+"Not Applicable",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0",
+"--------------",
+"5.0 out of 5.0"
+]
+],
+[
+"Select your anticipated bachelor's degree graduation date",
+[
+"01/2025",
+"02/2025",
+"03/2025",
+"04/2025",
+"05/2025",
+"06/2025",
+"07/2025",
+"08/2025",
+"09/2025",
+"10/2025",
+"11/2025",
+"12/2025",
+"01/2026",
+"02/2026",
+"03/2026"
+]
+],
+[
+"Select your anticipated master's degree graduation date",
+[
+"01/2025",
+"02/2025",
+"03/2025",
+"04/2025",
+"05/2025",
+"06/2025",
+"07/2025",
+"08/2025",
+"09/2025",
+"10/2025",
+"11/2025",
+"12/2025",
+"01/2026",
+"02/2026",
+"03/2026"
+]
+],
+[
+"Do you meet all the essential qualifications that are listed under the \"You'll Bring These Qualifications\" section?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Outside of university coursework, what amount of engineering experience do you have? This can include research/ laboratory work, and/or personal/team project experience.",
+[
+"None",
+"Less than 3 months",
+"3-5 months",
+"6-9 months",
+"10+ months"
+]
+],
+[
+"Engineering Organization Involvement: Indicate if you are an active participant in any of the following engineering student groups or competitions listed below:",
+[
+"Aero or Aircraft (AIAA, etc.)",
+"Autonomous Vehicles",
+"Robotics",
+"Rocketry (IREC, etc.)",
+"Satellite Club",
+"Unmanned Aerial Vehicle",
+"Vehicle Competitions (FSAE, Baja SAE, Solar, Electric, etc. )",
+"None of the above",
+"Other"
+]
+],
+[
+"Other Engineering Organization Involvement:",
+[]
+],
+[
+"Preferred Internship/Co-Op Start Date",
+[
+"Monday, May 10, 2027- July 30, 2027",
+"Monday, May 17, 2027- August 6, 2027",
+"Monday, May 31, 2027- August 20, 2027",
+"Monday, June 14, 2027- September 3, 2027"
+]
+],
+[
+"Preferred Internship/Co-Op Duration: Confirm the number of consecutive weeks you are available to work full-time and in-person.",
+[
+"12",
+"13",
+"14",
+"15",
+"16",
+"17+"
+]
+],
+[
+"Are you a participant of the following scholarship, fellowships, or initiatives we support?",
+[
+"No",
+"Yes - Matthew Isakowitz Fellowship Program",
+"Yes - Brooke Owens Fellowships",
+"Yes - Zenith Canada Pathways Foundation"
+]
+],
+[
+"How did you hear about this opportunity?",
+[
+"Campus",
+"Company Website",
+"Company Social Media",
+"Event - Industry",
+"Event - Recruiting",
+"Employee of Rocket Lab (name below)",
+"Facebook",
+"Friend or Family",
+"Glassdoor",
+"I am in the industry",
+"Indeed",
+"LinkedIn",
+"Military Transition Assistance Program",
+"News/Media",
+"Other (name below)"
+]
+],
+[
+"Other: How did you hear about this opportunity?",
+[]
+],
+[
+"Have you previously interviewed at Rocket Lab?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you willing to work onsite?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Citizenship Status",
+[
+"1) U.S. citizen or national of the United States",
+"2) U.S. lawful permanent resident",
+"3) Refugee under 8 U.S.C 1157",
+"4) Asylee under 8 U.S.C 1158",
+"5) Authorized to work in the United States under the Deferred Action For Childhood Arrivals (DACA Program)",
+"6) Other (please explain)"
+]
+],
+[
+"If Citizenship Status Other, please explain:",
+[]
+],
+[
+"Active Security Clearance(s)",
+[
+"Top Secret SCI with Polygraph",
+"Top Secret SCI",
+"Top Secret",
+"Secret",
+"Confidential",
+"Other",
+"Expired Clearance",
+"Not Applicable"
+]
+],
+[
+"Any offer of employment with Rocket Lab is contingent on a successful criminal background check, drug screen, and professional reference check. Please indicate below if you can meet these hiring requirements",
+[
+"Yes",
+"No"
+]
+],
+[
+"Authorization to work in Canada",
+[
+"Yes",
+"No"
+]
+],
+[
+"Undergraduate GPA: Please convert your GPA to a 4.0 scale. Select \"Not Applicable\" if you do not have a graduate GPA",
+[
+"Not Applicable",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0",
+"--------------",
+"5.0 out of 5.0"
+]
+],
+[
+"Graduate GPA: Please convert your GPA to a 4.0 scale. Select \"Not Applicable\" if you do not have a doctorate GPA",
+[
+"Not Applicable",
+"4.0 out of 4.0",
+"3.9 out of 4.0",
+"3.8 out of 4.0",
+"3.7 out of 4.0",
+"3.6 out of 4.0",
+"3.5 out of 4.0",
+"3.4 out of 4.0",
+"3.3 out of 4.0",
+"3.2 out of 4.0",
+"3.1 out of 4.0",
+"3.0 out of 4.0",
+"Below 3.0 out of 4.0",
+"--------------",
+"5.0 out of 5.0"
+]
+],
+[
+"Select your anticipated bachelor's degree graduation date",
+[
+"01/2027",
+"02/2027",
+"03/2027",
+"04/2027",
+"05/2027",
+"06/2027",
+"07/2027",
+"08/2027",
+"09/2027",
+"10/2027",
+"11/2027",
+"12/2027",
+"01/2028",
+"02/2028",
+"03/2028"
+]
+],
+[
+"Select your anticipated master's degree graduation date",
+[
+"01/2027",
+"02/2027",
+"03/2027",
+"04/2027",
+"05/2027",
+"06/2027",
+"07/2027",
+"08/2027",
+"09/2027",
+"10/2027",
+"11/2027",
+"12/2027",
+"01/2028",
+"02/2028",
+"03/2028"
+]
+],
+[
+"Preferred Internship/Co-Op Start Date",
+[
+"Monday, May 3, 2027- August 20, 2027"
+]
+],
+[
+"Preferred Internship/Co-Op Duration: Confirm the number of consecutive weeks you are available to work full-time and in-person.",
+[
+"16",
+"17",
+"18",
+"19",
+"20+"
+]
+],
+[
+"Outside of university coursework, what amount of software engineering experience do you have? This can include research/ laboratory work, and/or personal/team project experience.",
+[
+"None",
+"Less than 3 months",
+"3-5 months",
+"6-9 months",
+"10+ months"
+]
+],
+[
+"Are you willing to work in-person for 12 weeks during the internship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"EXPORT CONTROLS - This position requires access to information and technology that is subject to U.S. export controls. Your responses to the questions below will be used solely to determine your eligibility under U.S. law to receive information and materials subject to U.S. export controls.",
+[
+"A United States citizen or national",
+"A person lawfully admitted for permanent residence of the United States (i.e., “Green Card” holder)",
+"A person admitted as a refugee to the United States under 8 U.S.C. 1157",
+"A person admitted as an asylee to the United States under 8 U.S.C. 1158",
+"None of the above"
+]
+],
+[
+"U.S. WORK AUTHORIZATION",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you require sponsorship from Anduril for employment now or in the future (e.g, H1B visa)?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about Anduril?",
+[
+"Google job search",
+"News coverage of Anduril",
+"Don't Work at Anduril campaign",
+"Friend/know someone at the company",
+"Outreach from an Anduril recruiter",
+"JobsOhio",
+"BuiltIn",
+"Indeed",
+"Anduril social media",
+"Anduril YouTube videos",
+"Podcast featuring an Anduril leader",
+"LinkedIn",
+"GitHub",
+"Handshake",
+"Glassdoor"
+]
+],
+[
+"If other, please specify",
+[]
+],
+[
+"What is your top location preference?",
+[
+"Costa Mesa, CA (HQ)",
+"Ashville, OH"
+]
+],
+[
+"Legal First Name",
+[]
+],
+[
+"Legal Last Name",
+[]
+],
+[
+"What is your top location preference?",
+[
+"Costa Mesa, CA (HQ)",
+"Seattle, WA"
+]
+],
+[
+"Are you authorized to work in the country in which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you in the future, require sponsorship for employment in the country which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This position is hybrid and requires 4 days a week in office, including Thursdays in our Mountain View, CA headquarters and the remaining 3 days in either Mountain View or our San Francisco, CA office. Are you able to meet this requirement?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This position is hybrid and requires 3-4 days a week in office, including Thursdays in our Mountain View, CA headquarters. Are you able to meet this requirement?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you currently eligible to work in the country where this position is located for any employer?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now or in the future require visa sponsorship to continue working in the country where this position is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you worked for Carta at any other time previously?",
+[
+"Yes",
+"No"
+]
+],
+[
+"We work on a hybrid schedule where we come into office 3x/week and work remotely the remaining 2 days. In office schedules are set by location and team. Please confirm you can work in person at the location(s) of the job listed above per this schedule.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now or in the future require visa sponsorship to continue working in the country where this position is located? (e.g., H-1B visa status, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"Which is your preferred office location(s)?",
+[
+"Sydney, Australia",
+"Rio de Janeiro, Brazil",
+"Kitchener-Waterloo, Canada",
+"Copenhagen, Denmark",
+"Remote - Denmark",
+"London, England",
+"Remote - United Kingdom",
+"Remote - Luxembourg",
+"Remote - Singapore",
+"Singapore",
+"Denver, CO",
+"Hamilton, NJ",
+"New York City, NY",
+"Remote - USA",
+"San Francisco, CA"
+]
+],
+[
+"We work on a hybrid schedule where we come into office 3x/week and work remotely the remaining 2 days. In office schedule is Tuesday to Thursday. Please confirm you can work in person in San Francisco per this schedule.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Address Line 1",
+[]
+],
+[
+"Address Line 2 (Optional)",
+[]
+],
+[
+"City",
+[]
+],
+[
+"Province/State",
+[]
+],
+[
+"Postal/Zip Code",
+[]
+],
+[
+"Country",
+[]
+],
+[
+"What is your Preferred Pronoun?",
+[
+"He, Him",
+"She, Her",
+"They, Them",
+"No Preference"
+]
+],
+[
+"How did you hear about Fivetran + dbt Labs?",
+[
+"Afrotech",
+"Built In Colorado",
+"Built In SF",
+"Career fair",
+"Conference",
+"Existing Employee",
+"Facebook advertisement",
+"Glassdoor",
+"Google search",
+"HBCU Connect",
+"Indeed",
+"LinkedIn advertisement",
+"LinkedIn job search",
+"Mentorli",
+"Other"
+]
+],
+[
+"If you were referred for this role, please share the name of the employee that referred you",
+[]
+],
+[
+"Are you currently or have you ever provided services to Fivetran (or any of its global subsidiaries or affiliated entities) as a consultant or independent contractor, or through an employment agency or placement firm of any kind?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require sponsorship for an employment visa in order to work in the country for which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you have the right to work in the country for which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"By submitting this application, I acknowledge that I have read and understand Fivetran's Applicant Privacy Notice regarding the collection, use, and sharing of my personal information for recruitment and hiring purposes.",
+[
+"Acknowledge/Confirm"
+]
+],
+[
+"What gender do you identify as?",
+[
+"Male",
+"Female",
+"I don't wish to answer"
+]
+],
+[
+"To be considered, candidates must reside within the Greater Austin area. Do you meet these requirements?",
+[]
+],
+[
+"Are you currently subject to a non-compete agreement or an agreement not to solicit customers with your current or prior employer which may prevent you from performing the job for which you are applying?",
+[
+"Yes",
+"No"
+]
+],
+[
+"To be considered, candidates must reside within the Greater Denver area. Do you meet these requirements?",
+[]
+],
+[
+"How did you hear about this job opportunity? If someone referred you, please let us know who.",
+[]
+],
+[
+"How many years of professional experience do you have in data science or analytics?",
+[
+"No Experience",
+"Less than 2 years",
+"More than 2 years and less than 5 years",
+"More than 5 years and less than 8 years",
+"More than 8 years and less than 12 years",
+"More than 12 years"
+]
+],
+[
+"How many years of data science experience do you have working with digital consumer products or subscription businesses?",
+[
+"No Experience",
+"Less than 2 years",
+"More than 2 years and less than 5 years",
+"More than 5 years and less than 8 years",
+"More than 8 years and less than 12 years",
+"More than 12 years"
+]
+],
+[
+"How many years of professional experience do you have managing a data science team?",
+[
+"No experience",
+"Less than 1 year of experience",
+"More than 1 year and less than 3 years",
+"More than 3 years and less than 5 years",
+"More than 5 years and less than 8 years",
+"More than 8 years"
+]
+],
+[
+"Are you legally authorized to work in the country in which the job is located?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now, or in the future require sponsorship in order for Calm to employ you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you answered 'Yes' to needing sponsorship now or in the future in order for Calm to employ you, please explain.",
+[]
+],
+[
+"What state do you currently reside in?",
+[
+"Alabama",
+"Alaska",
+"Arizona",
+"Arkansas",
+"California",
+"Colorado",
+"Connecticut",
+"Delaware",
+"District of Columbia",
+"Florida",
+"Georgia",
+"Hawaii",
+"Idaho",
+"Illinois",
+"Indiana"
+]
+],
+[
+"Calm uses a geographic pay model. Please provide your current primary residence ZIP code and city to determine your pay tier.\"",
+[]
+],
+[
+"How many years of professional experience do you have working as a data scientist?",
+[
+"No Experience",
+"Less than 2 years",
+"More than 2 years and less than 5 years",
+"More than 5 years and less than 8 years",
+"More than 8 years"
+]
+],
+[
+"How many years of data science experience do you have working on retention, lifecycle or CRM problems at a consumer or subscription business?",
+[
+"No Experience",
+"Less than 2 years",
+"More than 2 years and less than 5 years",
+"More than 5 years and less than 8 years",
+"More than 8 years"
+]
+],
+[
+"Why do you want to work for One Medical?",
+[]
+],
+[
+"Please describe a specific example of when you provided great customer service.",
+[]
+],
+[
+"This role requires you to be available to work Monday to Friday between the hours of 7:30 AM and 9:00 PM for 8 hour shifts. Are you willing to work 40 hours a week utilizing these operating hours at our Mission Bay location?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about us?",
+[]
+],
+[
+"Are you currently or have you ever been a One Medical Employee?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require sponsorship to work in the US by One Medical?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This role requires you to be available to work Tuesday - Saturday between the hours of 7:30 AM and 9:00 PM for 8 hour shifts. Are you willing to work 40 hours a week utilizing these operating hours at our Sunnyvale location?",
+[
+"Yes",
+"No"
+]
+],
+[
+"As described in the posted job description, this role includes both front desk responsibilities and clinical duties such as phlebotomy and patient care. Are you comfortable with a position that encompasses both?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you possess an active Medical Assistant certification from one of the following entities?",
+[
+"No",
+"Yes, The American Association of Medical Assistants (AAMA)",
+"Yes, The National Health Career Association (NHCA)",
+"Yes, The National Center for Competency Testing (NCCT)",
+"Yes, The American Medical Technologists (AMT)",
+"Yes, The American Medical Certification Association (AMCA),",
+"Yes, The National Association for Health Professionals (NAHP)",
+"Yes, The National Certification Medical Association (NCMA)"
+]
+],
+[
+"Please provide your Medical Assistant certification ID number (must be active with the NHA, AAMA, NCCT, AMCA, NAHP, NCMA, AMT, or any other recognized certifying body approved by the Board):",
+[]
+],
+[
+"Did you complete a post-secondary medical assistant program that is accredited by the Commission on Accreditation of Allied Health Education Programs (CAAHEP), the Accrediting Bureau of Health Education Schools (ABHES), another accrediting organization recognized by the United States Department of Education?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If yes, what is the name of the program you attended and which location did you attend? What month and year did you graduate?",
+[]
+],
+[
+"As a float role, you will be required to float to various offices such as Westport, CT; New Canaan, CT; Darien, CT; and very rarely Mamaroneck, NY. Are you willing and able to commute to these office locations?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you in the future, require sponsorship to work in the United States? (e.g. F-1, OPT-EAD, H-1B, etc.)",
+[
+"Yes",
+"No"
+]
+],
+[
+"If yes you will require sponsorship: Are you willing to answer questions to help the company evaluate potential sponsorship of a work visa?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please note that some positions may not be authorized or eligible for sponsorship by the company. Failure to disclose sponsorship requirements may result in disqualification from the application process or withdrawal of any offer of employment. Please select \"Acknowledge\" below to signify that you have read and understand this notice.",
+[
+"Acknowledge"
+]
+],
+[
+"Where are you currently located?",
+[]
+],
+[
+"Are you willing to relocate to the preferred primary location of the position?",
+[
+"Yes",
+"No",
+"Currently living in preferred primary location"
+]
+],
+[
+"Our office has a 3 day in office expectation. Are you able to meet this requirement?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you ever worked for Flatiron Health before?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now or have you ever worked for Roche or a Roche subsidiary?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Does your current employer have any restrictions on your ability to work as a part time or full time employee at Flatiron Health?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you currently work for an oncology data provider, EMR company, BioPharma company, contract research organization (CRO), or OncoEMR customer?",
+[
+"Yes",
+"No"
+]
+],
+[
+"NOTE TO CALIFORNIA RESIDENTS:",
+[
+"Acknowledge"
+]
+],
+[
+"By submitting your application, you acknowledge and agree that you have read, understand, and agree to the terms of our Candidate Privacy Notice, which can be found below. Please select \"Acknowledge\" below to signify that you have read and understand this notice.",
+[
+"Acknowledge"
+]
+],
+[
+"Legal Name (First and Last)",
+[]
+],
+[
+"Nickname (if available)",
+[]
+],
+[
+"Personal website / Blog / Links to Projects",
+[]
+],
+[
+"How did you hear about this opportunity?",
+[
+"A11yJobs",
+"Blacks in Tech",
+"Blind",
+"Built In",
+"Colleague / Friend",
+"Contacted by Khan Academy Recruiter",
+"EdSkip",
+"EdTech Jobs",
+"Facebook",
+"FlexJobs",
+"Glassdoor",
+"Hiring Cafe",
+"HBCU Conference",
+"Indeed",
+"Internet Search"
+]
+],
+[
+"Have you used Khan Academy or Khan Academy Kids before?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now, or in the future, require sponsorship to work in the U.S.?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you answered 'Yes' above, please provide additional details.",
+[]
+],
+[
+"Tell us about a store listing test you ran, such as Apple Product Page Optimization or a Google Play store listing experiment. What did you change, what was your hypothesis, what happened, and what did you do next?",
+[]
+],
+[
+"Which of the following tools do you have experience with(select all that apply):",
+[
+"AppTweak",
+"Sensor Tower",
+"Mobile Action",
+"App Store Connect",
+"Google Play Console",
+"Apple Ads",
+"Google Ads",
+"Meta Ads",
+"Other similar tool (Please describe below)"
+]
+],
+[
+"If you selected 'Other similar tool' above, please describe the tool.",
+[]
+],
+[
+"Is there anything else you'd like us to know about you?",
+[]
+],
+[
+"Have you used Khan Academy before?",
+[
+"Yes",
+"No"
+]
+],
+[
+"If you answered 'Yes' to the sponsorship question above, please provide additional details.",
+[]
+],
+[
+"This is a one-year contract that compensates at $69/hour. It is 40 hours/week through June 2027, then 30–40 hours/week afterward depending on project needs. Does this work for you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Please note any scheduling constraints or commitments that could affect your availability.",
+[]
+],
+[
+"This role has a product manager title, but much of the work is hands-on. Our learning activities are authored in a structured file format with AI coding tools, so technical comfort matters in the role. Which of these have you used in your work? Select all that apply.",
+[
+"A code or text editor such as VS Code, Cursor, or Sublime",
+"Structured content files such as JSON, XML, or YAML",
+"Git or another version control system",
+"An AI coding assistant such as Claude Code, Cursor, or Copilot, to produce code or files",
+"AI chat assistants such as ChatGPT or Claude, for writing, research or analysis",
+"Spreadsheets with formulas or pivot tables",
+"SQL or another query language",
+"None of these"
+]
+],
+[
+"In 150 words or less, describe something you’ve built in the past 6 months using AI tools, including AI coding assistants. What did you build, which tools did you use, and how did you check that the output was accurate and high quality? Add a link if you can.",
+[]
+],
+[
+"This role involves building interactive learning activities for young children (ages 2–8). Prior experience making learning content for this age group is helpful, though is not required. In 150 words or less, please describe any relevant experience you have creating digital learning experiences for children. If you have none, just say so.",
+[]
+],
+[
+"This is a one-year contract that compensates at $55/hour. It is 40 hours/week through June 2027, then 30–40 hours/week afterward depending on project needs. Does this work for you?",
+[
+"Yes",
+"No"
+]
+],
+[
+"This role does hands-on testing and also directs other testers. You will plan test cycles for our external QA partner, review their findings, and decide what gets escalated. Which best describes your experience?",
+[
+"I’ve done hands-on testing myself.",
+"I’ve planned, led and reviewed test cycles for other testers (for example, a team I led or an outside QA vendor).",
+"Both: I’ve done hands-on testing myself, and I’ve planned, led and reviewed test cycles for other testers.",
+"None of these."
+]
+],
+[
+"How many years have you worked in quality assurance for consumer mobile apps?",
+[
+"4 years or more",
+"2–3 years",
+"Less than 2 years",
+"None"
+]
+],
+[
+"Which of these have you done QA for in the jobs on your resume? Select all that apply.",
+[
+"Products for young children (8 and under)",
+"Learning or education products for any age",
+"None of these"
+]
+],
+[
+"Given the requirements and responsibilities outlined above, what makes you a strong candidate for this role at Khan Academy Kids?",
+[]
+],
+[
+"Middle Name",
+[]
+],
+[
+"Mailing Address",
+[]
+],
+[
+"Mailing Address 2",
+[]
+],
+[
+"State",
+[
+"AZ",
+"CA",
+"CO",
+"CT",
+"DC",
+"FL",
+"GA",
+"ID",
+"IL",
+"IN",
+"KS",
+"MA",
+"MD",
+"ME",
+"MI"
+]
+],
+[
+"Zip",
+[]
+],
+[
+"County",
+[]
+],
+[
+"Country",
+[
+"United States"
+]
+],
+[
+"Are you a current Guild employee? If yes, please apply via our Internal Job Board.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you a former Guild employee?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Do you now, or will you in the future, require immigration sponsorship for work authorization?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Personal Pronouns",
+[
+"She / Her",
+"He / Him",
+"They / Them",
+"Prefer not to disclose"
+]
+],
+[
+"visitorID",
+[]
+],
+[
+"Are you currently located in the U.S. Central Time Zone, or Denver, Colorado?",
+[
+"Yes",
+"No"
+]
+],
+[
+"1A. What is your racial/ethnic identity?",
+[
+"Asian/Asian-American",
+"South Asian/South Asian-American",
+"Black/African-American",
+"Indigenous/Native American",
+"Latinx/Hispanic",
+"Middle Eastern/North African",
+"Native Hawaiian/Pacific Islander",
+"White/Caucasian",
+"Multiracial/Polyethnic",
+"I’m not certain of my racial/ethnic ancestry",
+"Prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"1B. If you selected Multiracial/Polyethnic, please select all that apply.",
+[
+"Asian/Asian-American (Central Asian, East Asian, South Asian, Southeast Asian, Middle Eastern)",
+"South Asian/South Asian-American",
+"Black/African-American",
+"Indigenous/Native American",
+"Latinx/Hispanic",
+"Middle Eastern/North African",
+"Native Hawaiian/Pacific Islander",
+"White/Caucasian",
+"I’m not certain of my racial/ethnic ancestry",
+"I don't wish to answer"
+]
+],
+[
+"1C. If you prefer to self describe your race/ethnicity, please describe. Please leave blank if this does not apply.",
+[
+"I self describe as :"
+]
+],
+[
+"2. If you identify as LGBTQIA+, how do you identify [select all that apply]:",
+[
+"Asexual",
+"Bisexual",
+"Gay",
+"Intersex",
+"Lesbian",
+"Pansexual",
+"Queer",
+"Heterosexual",
+"Transgender",
+"Non-binary/Non-conforming",
+"Two-Spirit",
+"Prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"3. If you prefer to self describe your identity, please describe. Please leave blank if this does not apply.",
+[
+"I self describe as :"
+]
+],
+[
+"4. Are you living with a disability (including but not limited to physical disabilities, neurodiversity, mental illness, learning disabilities, chronic illness)?",
+[
+"Currently living with a disability/disabilities",
+"Have lived with a disability/disabilities in the past",
+"Have not lived with a disability/disabilities",
+"I don't wish to answer"
+]
+],
+[
+"5. Have you now or in the past served in the U.S. Armed Forces (including the Reserves or National Guard)?",
+[
+"Prior Service in the U.S. Armed Forces Service including Reserves, National Guard and/or Veteran",
+"Current Active Duty U.S. Armed Forces",
+"No U.S. Armed Forces Service",
+"I don't wish to answer"
+]
+],
+[
+"6. Do you have caregiver responsibilities (of either children or adults)?",
+[
+"Yes, I am a caregiver for one or more children",
+"Yes, I am a caregiver for one or more adults",
+"Yes, I am a caregiver for both children and adults",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"7. What was your first language?",
+[
+"English",
+"English and another language",
+"A language other than English",
+"I don't wish to answer"
+]
+],
+[
+"8. Which language(s) do you speak fluently?",
+[
+"Arabic",
+"Cantonese",
+"Chinese",
+"English",
+"Farsi",
+"French",
+"German",
+"Gujarati",
+"Haitian-Creole",
+"Hindi",
+"Italian",
+"Korean",
+"Mandarin",
+"Nepali",
+"Portuguese"
+]
+],
+[
+"9. What is your highest level of education?",
+[
+"Middle school (through grade 8)",
+"Some high school",
+"Diploma",
+"High school diploma",
+"Some college",
+"Some college experience, without degree",
+"Undergraduate",
+"Associate",
+"Associate degree",
+"Bachelor's degree",
+"Master's degree or higher",
+"Advanced Degree (Masters, PhD)",
+"Doctorate and above",
+"Other",
+"Not indicated"
+]
+],
+[
+"10. Have you completed any additional continued education?",
+[
+"Yes",
+"Certification or related credential",
+"Bootcamp or code school",
+"Trade school or vocational program",
+"None of the above"
+]
+],
+[
+"11. If you attended college or another comparable program after high school, are you a first generation college student/graduate (i.e. in the first generation of your family to attend?)",
+[
+"First generation",
+"Not first generation",
+"I don't wish to answer"
+]
+],
+[
+"12. While you were in K-12, did you or members of your household qualify for the free or reduced school lunch program or other need-based financial support?",
+[
+"Yes, my household qualified for the free or reduced school lunch program or other need-based financial support",
+"No, my household did not qualify for the free or reduced school lunch program or other need-based financial support",
+"I do not recall if my household qualified for the free or reduced school lunch program or other need-based financial support",
+"I don't wish to answer"
+]
+],
+[
+"13. If you attended a post-high school education program, did you or members of your household qualify for federal need-based financial aid (e.g. Pell Grant, Pell eligible, and/or other financial aid)?",
+[
+"Yes, I received need-based financial aid",
+"No, I did not receive need-based financial aid",
+"I do not recall if I received need-based financial aid",
+"I don't wish to answer"
+]
+],
+[
+"14. If you attended a post-high school education program, did you or members of your household qualify for the G.I. Bill or other military-based aid (e.g. ROTC)?",
+[
+"Yes, my household qualified for the G.I. Bill or other military-based aid",
+"No, my household did not qualify for the G.I. Bill or other military-based aid",
+"I do not recall if my household qualified for the G.I. Bill or other military-based aid",
+"I don't wish to answer"
+]
+],
+[
+"15. Do you identify as being the first generation in your family or household to work in an office setting (First Generation Office Professional)?",
+[
+"Yes, I identify as a First Generation Office Professional",
+"No, I do not identify as a First Generation Office Professional",
+"I am not sure if I identify as a First Generation Office Professional",
+"I don't wish to answer"
+]
+],
+[
+"Describe one ML/LLM-powered system you personally shipped and operated. Who used it (internal or external), what did you own, what baseline or metric did you use, and what measurable result changed after launch?",
+[]
+],
+[
+"Describe a quality failure or tradeoff you encountered in a production ML/LLM system. How did you detect and evaluate it, what decision did you make, and what did you change afterward?",
+[]
+],
+[
+"Who are you building ML/LLM-powered systems for? Internal or External Users?",
+[
+"Internal Users",
+"External Users"
+]
+],
+[
+"What AI tools are you currently using today and how are you using them?",
+[]
+],
+[
+"Do you know anyone currently at Glean?",
+[]
+],
+[
+"Are you willing and able to commit to the hybrid policy if hired?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Will you now or in the future require Glean's sponsorship to work in the United Stats?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about Glean?",
+[
+"Conference",
+"Glean Career Site",
+"Job Board",
+"LinkedIn",
+"On Campus Event",
+"Podcast",
+"Referred by Glean Employee",
+"Social Media",
+"Virtual Event",
+"Word of Mouth",
+"Other"
+]
+],
+[
+"Please input the total years of experience you have that are relevant for this role.",
+[]
+],
+[
+"Do you require sponsorship?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Describe one production ML system relevant to this role that you personally shipped. What did you own, what baseline or metric did you use, what tradeoff or failure did you encounter, and what changed after launch?",
+[]
+],
+[
+"Are you currently based in any of these countries? Please note these are the only countries where we are accepting applications",
+[
+"United States",
+"Germany",
+"United Kingdom",
+"Argentina",
+"Australia",
+"Canada",
+"India",
+"Japan",
+"Other"
+]
+],
+[
+"Will you require Visa Sponsorship now, or in the future?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Your authorization to work in the country where you live. Please choose the option that describes your work authorization.",
+[
+"I am authorized to work in the country due to my nationality",
+"I am authorized to work in the country based on a valid work permit and do not need a company to sponsor my visa",
+"I am authorized to work in the country based on a valid work permit which needs to be sponsored by the company I work for",
+"I am not authorized to work in the country and need visa support",
+"Other"
+]
+],
+[
+"Do you live in one of the following states? Alabama, Alaska, Delaware, Kansas, Maine, Mississippi, Montana, Nebraska, New Mexico, North Dakota, South Dakota, West Virginia, or Wyoming.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Where did you first hear about this role?",
+[
+"Events",
+"Built In",
+"LinkedIn",
+"Google Search",
+"Advertisements",
+"Other job boards",
+"LLMs (ChatGPT, etc.)",
+"I'm a Vercel customer",
+"Referral from a Vercel customer",
+"Referral from a Vercel team member",
+"Social media (X, Instagram, YouTube, etc.)",
+"Other Content (news articles, podcasts, blogs)",
+"Developer communities (GitHub, Hacker News, Reddit, etc.)",
+"Other"
+]
+],
+[
+"By submitting my application, I acknowledge that I have read and understand Vercel’s Job Applicant Privacy Notice - https://vercel.com/legal/job-applicant-privacy-notice",
+[
+"Acknowledge/Confirm"
+]
+],
+[
+"Please double-check all the information provided above. Ensuring accuracy is crucial, as any errors or omissions may impact the review of your application.",
+[
+"I have reviewed and confirmed that all the information provided is accurate and complete."
+]
+],
+[
+"By selecting YES, I consent to receive recruiting SMS messages from Vercel at the phone number provided above.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you able to work out of our San Francisco office 3-days a week?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Have you worked at high-growth, venture backed company in the past?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Are you authorised to work in the country in which this role is located? (Fin sponsors immigration for some roles so we encourage you to still apply if you require sponsorship.)",
+[
+"I am authorised to work in the country which this role is located (citizen, permanent resident etc)",
+"My current work authorisation requires sponsorship or renewal now or in the future.",
+"My authorisation to work in this country is unknown"
+]
+],
+[
+"Current Location",
+[
+"Australia",
+"Brazil",
+"England",
+"Finland",
+"France",
+"Germany",
+"Greece",
+"India",
+"Ireland",
+"Italy",
+"Netherlands",
+"New Zealand",
+"Portugal",
+"Russia",
+"Spain"
+]
+],
+[
+"Current or most recent company?",
+[]
+],
+[
+"Have you previously worked for Fin (formerly Intercom) or Salesforce?",
+[
+"Yes",
+"No"
+]
+],
+[
+"How did you hear about this job?",
+[
+"Job Board",
+"Social Media",
+"Intercom Website",
+"Intercom Event",
+"Industry Event",
+"Employee Referral",
+"Recruiter Outreach",
+"University / Campus",
+"Podcasts / Media",
+"Online Community",
+"Other"
+]
+],
+[
+"What excites you most about this opportunity?",
+[]
+],
+[
+"Do you have 2+ years of experience with recruitment scheduling?",
+[
+"Yes",
+"No"
+]
+],
+[
+"Which Fin value resonates most with you and why? (Our values can be found on our Careers Page)",
+[]
+],
+[
+"We work under a hybrid in-office model. Are you willing to work from our office location 3 days per week?",
+[
+"Yes",
+"No"
+]
+],
+[
+"US Export Control laws 2026: Are you a citizen, national or permanent resident of Iran, Cuba, North Korea or Syria?",
+[
+"Yes",
+"No"
+]
+],
+[
+"US Export Control laws 2026: Do you hold an ADDITIONAL citizenship, nationality, or permanent residency of any other country that is NOT Iran, Cuba, Syria or North Korea?",
+[
+"N/A",
+"Yes",
+"No"
+]
+],
+[
+"US Export Control laws 2026: In which country did you obtain citizenship, nationality, or permanent residency first?",
+[
+"N/A",
+"Iran, Cuba, Syria or North Korea",
+"The additional country (NOT Iran, Cuba, Syria or North Korea"
+]
+],
+[
+"Are you willing to relocate?",
+[
+"Yes",
+"No"
+]
+]
+]

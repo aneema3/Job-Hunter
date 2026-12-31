@@ -1,0 +1,24 @@
+<!doctype html><title>Modern</title><style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}</style><form id="f">
+<div class="ashby-application-form-autofill-input-root"><p>Autofill from resume</p><input id="af" type="file"><button type="submit">Upload file</button></div>
+<div class="input-wrapper"><label id="fn-label" for="fn">First Name<span>*</span></label><input id="fn" aria-required="true"></div>
+<div class="input-wrapper"><label for="stub">City</label><input id="stub"></div>
+<div class="input-wrapper"><label for="phone">Phone</label><input id="phone" type="tel"></div>
+<div class="input-wrapper"><label for="deaf">Middle name</label><input id="deaf"></div>
+<div><label id="m1-label" for="m1">Are you located in the US?*</label><div class="menu" data-id="m1" data-req="1"></div></div>
+<div><label id="m2-label" for="m2">Location (City)*</label><div class="menu" data-id="m2"></div></div>
+<div><label id="m3-label" for="m3">Will you need sponsorship?</label><div class="menu" data-id="m3"></div></div>
+<div><label id="m4-label" for="m4">Race</label><div class="menu" data-id="m4"></div></div>
+<div><label id="m5-label" for="m5">Slow menu</label><div class="menu" data-id="m5"></div></div>
+<div class="field-wrapper"><div role="group" aria-labelledby="ul-r" class="file-upload"><div id="ul-r">Resume/CV*</div><button type="button">Attach</button><label class="vh" for="resume">Attach</label><input id="resume" class="vh" type="file" accept=".pdf,.doc,.docx"><button type="button">Dropbox</button></div></div>
+<div data-field-path="p1"><label class="ashby-application-form-question-title _required_x" for="p1">Phone</label><input id="p1" type="tel"><ul role="radiogroup"><li><label><input type="radio" name="sms">Yes - I consent to receiving SMS text messages</label></li><li><label><input type="radio" name="sms">No - I do not consent to receiving SMS text messages</label></li></ul></div>
+<div data-field-path="p2"><label class="ashby-application-form-question-title _required_x" for="p2">Are you able to work in our London office?</label><div role="group" id="yn"><button type="button" aria-pressed="false" data-option="yes">Yes</button><button type="button" aria-pressed="false" data-option="no">No</button><input type="checkbox" tabindex="-1" name="p2" style="opacity:0;position:absolute"></div></div>
+<div data-field-path="p3"><label class="ashby-application-form-question-title" for="p3">How did you hear about us?</label><div><input type="checkbox" id="c1" name="LinkedIn"><label for="c1">LinkedIn</label></div><div><input type="checkbox" id="c2" name="Friend"><label for="c2">Friend</label></div></div>
+<ul><li class="application-question"><div class="application-label"><div class="text">Are you based in France?<span class="required">✱</span></div></div><div class="application-field"><label><input type="radio" name="cards[0]" value="Yes" required style="opacity:0"><span>Yes</span></label><label><input type="radio" name="cards[0]" value="No" required style="opacity:0"><span>No</span></label></div></li></ul>
+<div id="extra"></div><textarea name="g-recaptcha-response" style="display:none"></textarea><button type="submit">Submit application</button></form>
+<script src="/kit.js"></script><script>
+const $ = s => document.querySelector(s); controlled($('#fn')); controlled($('#stub'), { once: true }); controlled($('#phone'), { format: v => { const d = v.replace(/\D/g, '').slice(-10); return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`; } }); controlled($('#deaf'), { accept: () => false });
+const M = s => $(`[data-id=${s}]`); menu(M('m1'), ['Yes', 'No']); menu(M('m2'), [], { search: q => 'oakland'.startsWith(q.slice(0, 7)) ? ['Oakland, California, United States', 'Oakland, New Jersey, United States', 'Oakland Park, Florida, United States'] : [], toggle: false }); menu(M('m3'), ['Yes, now', 'Yes, in the future', 'No']); menu(M('m4'), ['Asian', 'White', 'Two or More Races'], { multi: true }); menu(M('m5'), ['Alpha', 'Beta'], { slow: 1200 });
+document.querySelectorAll('#yn button').forEach(b => b.onclick = () => document.querySelectorAll('#yn button').forEach(x => x.setAttribute('aria-pressed', x === b)));
+$('[data-id=m1]').addEventListener('click', () => setTimeout(() => { if (M('m1').chosen()[0] === 'Yes' && !$('#zip')) $('#extra').innerHTML = '<label for="zip">Zip code</label><input id="zip">'; }));
+$('#resume').onchange = e => { const n = e.target.files[0]?.name; setTimeout(() => { $('#ul-r').parentElement.insertAdjacentHTML('beforeend', `<p class="file-name">${n}</p>`); e.target.value = ''; }, 30); };
+</script>

@@ -1,0 +1,242 @@
+"""Writes a resume for each job with the person's own AI, and explains it. Reads the shared files profile and jobs. Writes the shared file resumes.
+Stages: brief.py reads the posting, facts.py numbers what is true, writer.py writes, check.py checks every line, match.py compares and explains."""
+import copy, datetime, hashlib, importlib.util, json, os, re, secrets, sys, threading, time
+from base import places
+def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s); sys.modules[s.name] = m; s.loader.exec_module(m); return m
+B, M = _load('brief'), _load('match'); K = M.K; W, F = K.W, K.F
+SHOWN = ('name', 'email', 'phone', 'city', 'state', 'linkedin', 'github', 'website') # what a resume shows; the street stays out
+
+TRIES = 3 # how often a failing job is tried
+PAUSE = dict(limit=3600, offline=300, signin=600, setup=600, missing=600) # the AI itself is unavailable: everything waits this long, unless it says when
+
+class Tailor:
+    def __init__(self, part):
+        self.part, self.lock, self.wake, self.queue, self.now = part, threading.RLock(), threading.Event(), [], None; self.dir = os.path.join(part.data(), 'resumes'); os.makedirs(self.dir, mode=0o700, exist_ok=True); self.file = os.path.join(part.data(), 'added.json'); self.all = {}; self.clock = time.time; self.auto_file = os.path.join(part.data(), 'auto.json')
+        try: self.added = places.read(self.file, [])
+        except ValueError: self.added = []
+        self.state = dict(on=True, queue=[], tried={}, pause=0, wait=None)
+        try: old = places.read(self.auto_file, {})
+        except ValueError: old = {}
+        for k, v in (old if isinstance(old, dict) else {}).items(): # a damaged value is left out
+            if k in self.state and (type(v) is type(self.state[k]) or k == 'pause' and isinstance(v, (int, float)) or k == 'wait' and isinstance(v, dict)): self.state[k] = v
+        self.state['tried'] = {i: x for i, x in self.state['tried'].items() if isinstance(x, list) and len(x) == 2 and all(isinstance(n, (int, float)) for n in x)}; self.queue = [i for i in self.state['queue'] if isinstance(i, str)]
+        for n in os.listdir(self.dir):
+            try: r = places.read(os.path.join(self.dir, n)) if n.endswith('.json') else None
+            except ValueError: continue # damaged; it can be made again
+            if isinstance(r, dict) and r.get('id') and r.get('job'): self.all[r['id']] = r
+    def save(self, r):
+        with self.lock:
+            self.all[r['id']] = r; places.write(os.path.join(self.dir, hashlib.sha256(r['id'].encode()).hexdigest()[:24] + '.json'), r)
+            self.part.write('resumes', {i: dict(title=x['job']['title'], company=x['job']['company'], made=x['done']['made'], resume=W.visible(mine(x)[0])) for i, x in self.all.items() if x.get('done')})
+    def job(self, i):
+        """The job as it is now, or as it was when it closed."""
+        j = next((j for j in self.part.read('jobs') or [] if j['id'] == i), None); return (j, True) if j else ((self.all.get(i) or {}).get('job'), False)
+    def start(self, profile, job, added=None): return F.make(profile, job, self.added if added is None else added)
+
+    # making one
+    def make(self, b):
+        i = b.get('job')
+        if not isinstance(i, str) or not self.job(i)[0]: raise ValueError('This job is no longer in your list.')
+        with self.lock:
+            if b.get('again') and i in self.all: self.all[i].pop('draft', None); self.all[i]['again'] = True
+            if i not in self.queue: self.queue.append(i)
+            if (self.all.get(i) or {}).get('problem'): self.all[i]['problem'] = None
+            self.keep(pause=0, wait=None)
+        self.wake.set(); return self.view(dict(job=i))
+    def work(self):
+        """Makes everything the person asked for, one at a time."""
+        while True:
+            with self.lock:
+                if self.now or not self.queue or self.clock() < self.state['pause']: return
+                i = self.queue.pop(0); self.now = dict(id=i, step=0) # still in the saved queue until it is finished
+            if self.run(i):
+                with self.lock:
+                    if i not in self.queue: self.queue.insert(0, i)
+            self.keep()
+    def run(self, i):
+        """True when the AI is unavailable, so this one has to wait."""
+        try: self.one(i)
+        except Exception as e: # it couldn't be saved, for example on a full disk
+            print('tailor:', type(e).__name__, flush=True)
+            if i in self.all: self.all[i]['problem'] = dict(message='This resume could not be saved. Check that your disk has space.', kind='failed', until=None)
+        finally: self.now = None
+        p = (self.all.get(i) or {}).get('problem')
+        if not p or p['kind'] not in PAUSE: return False
+        t = self.clock(); u = p['until'] if isinstance(p['until'], (int, float)) and p['until'] > t else t + PAUSE[p['kind']]; self.keep(pause=min(u + 5, t + 7 * 86400), wait=dict(message=p['message'], kind=p['kind'], until=u if u < t + 7 * 86400 else None)); return True
+
+    # by itself
+    def keep(self, **change):
+        with self.lock: self.state.update(change); self.state['queue'] = ([self.now['id']] if self.now and self.now.get('asked', True) else []) + self.queue; places.write(self.auto_file, self.state)
+    def left(self):
+        """Every job in the list that still needs a resume, best match first. The switch is all or nothing."""
+        if not self.state['on'] or not self.part.read('profile'): return []
+        return [j['id'] for j in sorted(self.part.read('jobs') or [], key=lambda j: -(j.get('score') or 0)) if not j.get('hidden') and not ((self.all.get(j['id']) or {}).get('done') or {}).get('match') and self.state['tried'].get(j['id'], (0, 0))[0] < TRIES]
+    def pick(self):
+        t = self.clock(); return None if t < self.state['pause'] else next((i for i in self.left() for n, last in [self.state['tried'].get(i, (0, 0))] if not n or t - last >= 3600), None)
+    def automatic(self): return self.state['on']
+    def tick(self):
+        while True:
+            self.work()
+            with self.lock:
+                i = None if self.now or self.queue else self.pick()
+                if not i: return
+                self.now = dict(id=i, step=0, asked=False)
+                self.keep()
+            if self.run(i): continue
+            p = (self.all.get(i) or {}).get('problem')
+            if p: self.state['tried'][i] = (TRIES if p['kind'] in ('thin', 'empty') else self.state['tried'].get(i, (0, 0))[0] + 1, self.clock())
+            else: self.state['tried'].pop(i, None)
+            self.keep()
+    def auto(self, b):
+        if isinstance(b.get('on'), bool): self.keep(on=b['on'])
+        self.wake.set(); return self.view({})
+    def one(self, i):
+        j, _ = self.job(i)
+        if not j: return # it closed before anything was made
+        r = self.all.get(i) or dict(id=i); r['job'] = {k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places', 'type', 'text')}; r['problem'] = None; ask = lambda *a: self.part.call('ai.ask', *a)
+        def step(n): self.now = {**self.now, 'step': n}
+        try:
+            p = self.part.read('profile')
+            if not p: r['problem'] = dict(message='Finish your profile first.', kind='profile', until=None); return
+            c = p.get('contact') or {}; step(1)
+            if (r.get('brief') or {}).get('key') != B.key(j): r['brief'] = B.make(ask, j); self.save(r)
+            again = r.get('again'); s = self.start(p, j); key = f"{s['key']} {s['pages']} {r['brief']['key']}"; done = r.get('done')
+            if not again and done and done['key'] == key and done['match'] and not r.get('recheck'): return
+            if again or not (r.get('draft') or {}).get('key') == key:
+                step(2); d = W.write(ask, r['brief'], s, c); step(3); d, fixes = K.check(ask, d, s, c)
+                r['draft'] = dict(key=key, content=d, fixes=fixes, facts={f['id']: f['text'] for f in s['facts']}, posting=r['brief']['key'], given=s['original']['given'], profile=self.start(p, j, [])['key']); r.pop('again', None); self.save(r)
+            step(4); same = done if done and done['content'] == r['draft']['content'] and done['key'] == key else None; m, seen = (same or {}).get('match'), (same or {}).get('seen', '') # an older explanation stays until there is a new one
+            try: now = said(r); m, seen = M.make(ask, r['brief'], s, mine(r, 'draft')[0], c, r['draft']['fixes']), now; r.pop('recheck', None)
+            finally: r['done'] = {**r['draft'], 'match': m, 'seen': seen, 'made': same['made'] if same else time.time()} # the resume doesn't depend on its explanation
+        except self.part.Unavailable as e: r['problem'] = dict(message=str(e), kind=e.kind, until=e.until)
+        except (B.Trouble, W.Trouble, M.Trouble) as e: r['problem'] = dict(message=str(e), kind=e.kind, until=None)
+        except Exception as e: print('tailor:', type(e).__name__, flush=True); r['problem'] = dict(message='Something went wrong while making this resume. Try again.', kind='failed', until=None)
+        finally: self.save(r)
+    def loop(self):
+        while True:
+            self.wake.wait(30); self.wake.clear() # clock time, so what was due while the computer slept runs soon after it wakes
+            try: self.tick()
+            except Exception as e: print('tailor:', type(e).__name__, flush=True)
+
+    # I have this
+    def add(self, b):
+        t = F.tidy(b.get('text')) if isinstance(b.get('text'), str) else ''
+        if not 10 <= len(t) <= 600: raise ValueError('Write what you did in a sentence or two.' if len(t) < 10 else 'Keep it under 600 characters.')
+        if not isinstance(b.get('job'), str) or not self.job(b['job'])[0]: raise ValueError('This job is no longer in your list.')
+        with self.lock:
+            if t.casefold() not in {x['text'].casefold() for x in self.added}: self.added.append(dict(id=hashlib.sha256(t.casefold().encode()).hexdigest()[:12], text=t, about=F.tidy(b.get('about')))); places.write(self.file, self.added)
+        return self.make(dict(job=b.get('job')))
+    def remove(self, b):
+        with self.lock: self.added = [x for x in self.added if x['id'] != b.get('id')]; places.write(self.file, self.added)
+        return self.make(dict(job=b['job'])) if b.get('job') else self.view({})
+
+    # changing a line by hand
+    def of(self, b):
+        r = self.all.get(b.get('job')) if isinstance(b.get('job'), str) else None
+        if not r or not r.get('done'): raise ValueError('There is no resume for this job yet.')
+        return r
+    def edit(self, b):
+        t = b.get('text')
+        if not isinstance(t, str): raise ValueError('Nothing was typed.')
+        with self.lock:
+            r = self.of(b); c, _ = mine(r); L = [x for x in spots(c, r['done']['facts']) if x['id'] == b.get('line')]; t = F.tidy(t); most = 450 if L and L[0]['kind'] in ('summary', 'skill') else W.LONG
+            if not L or L[0]['text'] != b.get('was'): raise ValueError('This line has changed since you opened it. Try again.')
+            if len(t) > most: raise ValueError(f'Keep it under {most} characters.')
+            x = L[0]
+            if x['kind'] == 'skill': t = ', '.join(i for i in map(str.strip, t.split(',')) if i)
+            old = next((e for e in r.get('edits') or [] if e['id'] == x['q'].get('edit')), None); was = old['was'] if old else x['text']; E = [e for e in r.get('edits') or [] if e is not old]
+            if t != was: E.append(dict(id=old['id'] if old else secrets.token_hex(6), kind=x['kind'], at=x['at'], facts=old['facts'] if old else x['facts'], was=was, text=t))
+            r['edits'] = E; self.save(r)
+        return self.view(b)
+    def undo(self, b):
+        with self.lock: r = self.of(b); r['edits'] = [e for e in r.get('edits') or [] if e['id'] != b.get('id')]; self.save(r)
+        return self.view(b)
+    def compare(self, b):
+        with self.lock: self.of(b)['recheck'] = True
+        return self.make(dict(job=b['job']))
+
+    # for the cover letter
+    def ground(self, i):
+        """Everything a letter for this job may rest on, with name and contact details hidden."""
+        r = self.of(dict(job=i)); p = self.part.read('profile')
+        if not p: raise ValueError('Finish your profile first.')
+        j = self.job(i)[0]; s = self.start(p, j); return dict(title=j['title'], company=j['company'], brief=W.about(r['brief']), told=F.tell(s, p.get('contact') or {}), posting=posting(j), key=f"{s['key']} {r['brief']['key']}")
+    def hide(self, text):
+        """The person's own words without their name and contact details."""
+        p = self.part.read('profile') or {}; return F.hide(text, p.get('contact') or {})
+    def prove(self, i, paragraphs, reason=''):
+        """The fact check for a letter. A sentence is about the employer or about the person, never both, so a posting can't prove what the person did. -> paragraphs that may stay, how many sentences went"""
+        p = self.part.read('profile') or {}; c = p.get('contact') or {}; j = self.job(i)[0]; s = self.start(p, j); C = {k: 'The posting says: ' + v for k, v in posting(j).items()}; own = {f['id']: f['text'] for f in s['facts']}; s_of = {f['id']: f['of'] for f in s['facts'] if f['of']} # a fact brings the job or project it belongs to
+        if reason: own['Y1'] = reason
+        T = {**own, **C}; E, n, total = [], 0, 0
+        for x in paragraphs:
+            P = []
+            for q in x:
+                total += 1; f = [k for k in dict.fromkeys(str(k).strip(' []') for k in q['facts']) if k in T]; f += [k for k in dict.fromkeys(y for k in f if k in s_of for y in (s_of[k], s_of[k] + '.t')) if k in T and k not in f]; t = F.show(W.neat(q['text'], T, True), c); about = {k in C for k in f}
+                t += '' if t[-1:] in '.!?' else '.'
+                if len(t) < 9 or len(t) > 400 or len(about) != 1 or about == {True} and ME.search(t): continue
+                n += 1; P.append(dict(id=f'Q{n}', text=t, facts=f))
+            if P: E.append(dict(id=f'L{len(E) + 1}', points=P))
+        head = [dict(id=e['id'], of=e['id'], text=f"A cover letter for {j['title']} at {j['company']}") for e in E]; more = [dict(id=k, of='', text=v) for k, v in T.items() if k not in {f['id'] for f in s['facts']}]
+        d, fixes = K.check(lambda *a: self.part.call('ai.ask', *a), dict(pages=9, order=['projects'], summary=None, education=[], work=[], skills=[], extras=[], projects=E), {**s, 'facts': s['facts'] + more + head}, c, True); raw = {t for f in fixes if f['how'] == 'original' for t in f['now'].split(' / ')} # a bare fact is no sentence
+        fixed = {f['now'] for f in fixes if f['how'] == 'reworded'}; right = lambda q: q['text'] not in fixed or bool(ME.search(q['text'])) != any(k in C for k in q['facts']) # a corrected sentence about the person still says I
+        out = [[{'text': q['text'] + ('' if q['text'][-1:] in '.!?' else '.'), 'from': [T[k] for k in q['facts'] if k in T]} for q in e['points'] if re.fullmatch(r'Q\d+', q['id']) and q['text'] not in raw and right(q)] for e in d['projects']]; out = [x for x in out if x]; return out, total - sum(map(len, out))
+
+    # what the page shows
+    def status(self, i):
+        if self.now and self.now['id'] == i: return 'working'
+        r = self.all.get(i) or {}
+        if i in self.queue and not r.get('problem'): return 'waiting'
+        return 'ready' if r.get('done') else 'failed' if r.get('problem') else 'none'
+    def later(self, i): return i in self.queue and self.status(i) != 'waiting'
+    def list(self): return {i: dict(status='waiting' if self.later(i) and self.status(i) == 'failed' else self.status(i), **((((x or {}).get('done') or {}).get('match') or {}).get('score') or dict(before=None, after=None))) for i in {*self.all, *self.queue} for x in [self.all.get(i)]}
+    def view(self, b):
+        i = b.get('job')
+        if not i: return dict(auto=dict(on=self.state['on'], left=len(self.left()), wait=self.state['wait'] if self.clock() < self.state['pause'] else None), all=[dict(id=k, title=x['job']['title'], company=x['job']['company'], made=(x.get('done') or {}).get('made'), **self.list()[k]) for k, x in sorted(self.all.items(), key=lambda x: -((x[1].get('done') or {}).get('made') or 0))])
+        j, open_ = self.job(i); r = self.all.get(i) or {}
+        if not j: return dict(status='gone')
+        p = self.part.read('profile') or {}; c = p.get('contact') or {}; d = r.get('done'); stale = ''
+        if d and p: stale = 'posting' if B.key(j) != d['posting'] else 'profile' if self.start(p, j, [])['key'] != d['profile'] else ''
+        s = self.start(p, j, []) if p else None; places_ = [n for e in s['original']['work'] for n in [F.joined(e['title'], e['org'])] if n] + [e['name'] for e in s['original']['projects'] if e['name']] if s else []
+        return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
+                    sheet=sheet(d, mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
+ME = re.compile(r'(?i)\b(I|my|me|mine|myself)\b')
+def posting(j): L = [x for x in (F.tidy(x) for x in re.split(r'\n+', str(j.get('text') or ''))) if len(x) > 3]; return {f'C{n}': x[:400] for n, x in enumerate(L[:120], 1)}
+def spots(c, T):
+    """Every line that can be changed by hand, and what it can be recognized by after the resume is written again."""
+    out = []; add = lambda q, kind, at, text, facts: out.append(dict(q=q, id=q['id'], kind=kind, at=at, text=text, facts=sorted(T[i] for i in facts if i in T)))
+    if c['summary']: add(c['summary'], 'summary', '', c['summary']['text'], [])
+    for k in ('work', 'projects'):
+        for e in c[k]: [add(q, 'point', F.joined(e.get('title') or e.get('name'), e.get('org')), q['text'], q['facts']) for q in e['points']]
+    for x in c['extras']: add(x, 'extra', '', x['text'], x.get('facts') or [x['id']])
+    for n, g in enumerate(c['skills'], 1): g['id'] = f'S{n}'; add(g, 'skill', g['group'], ', '.join(g['items']), [])
+    return out
+def mine(r, which='done'):
+    """The AI's resume with the person's own changes put in. -> content, ids of the changes that found their place"""
+    d = r[which]; c = copy.deepcopy(d['content']); L = spots(c, d['facts']); used, gone = {}, set()
+    for exact in (True, False):
+        for e in r.get('edits') or []:
+            if e['id'] in used.values(): continue
+            fits = [x for x in L if id(x['q']) not in used and x['kind'] == e['kind'] and x['at'] == e['at'] and (x['facts'] == e['facts'] if exact else set(x['facts']) & set(e['facts']))]
+            if not fits: continue
+            x = max(fits, key=lambda x: (x['text'] == e['was'], len(set(x['facts']) & set(e['facts'])))); q = x['q']; used[id(q)] = e['id']; q.update(own=True, edit=e['id'])
+            if not e['text']: gone.add(id(q))
+            elif e['kind'] == 'skill': q['items'] = e['text'].split(', ')
+            else: q['text'] = e['text']
+    if c['summary'] and id(c['summary']) in gone: c['summary'] = None
+    for e in c['work'] + c['projects']: e['points'] = [q for q in e['points'] if id(q) not in gone]
+    for k in ('extras', 'skills'): c[k] = [x for x in c[k] if id(x) not in gone]
+    c['order'] = [k for k in c['order'] if c[k]]; return c, set(used.values())
+def said(r): return hashlib.sha256(json.dumps(sorted((e['was'], e['text']) for e in r['edits'])).encode()).hexdigest()[:16] if r.get('edits') else ''
+def told(r):
+    """The explanation, where the person's own lines are called theirs."""
+    m = r['done']['match']; own = {x['id'] for x in spots(*(mine(r)[0], {})) if x['q'].get('own')}; return m and {**m, 'changed': [{**x, 'what': 'yours', 'reason': ''} if x['line'] in own else x for x in m['changed']]}
+def sheet(d, c):
+    """The resume with an id on every part, and under each line the person's own words it rests on."""
+    T = d['facts']; spots(c, T); q = lambda x: dict(id=x['id'], text=x['text'], own=bool(x.get('own')), **{'from': [T[i] for i in x.get('facts') or [] if i in T]}); e = lambda x: {**x, 'points': [q(y) for y in x['points']]}
+    return dict(order=c['order'], pages=c['pages'], summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']])
+
+def start(part):
+    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.offer('list', t.list)
+    part.route('POST', 'edit', t.edit); part.route('POST', 'undo', t.undo); part.route('POST', 'compare', t.compare); part.offer('ground', t.ground); part.offer('prove', t.prove); part.offer('hide', t.hide); part.offer('auto', t.automatic)
+    threading.Thread(target=t.loop, daemon=True).start()

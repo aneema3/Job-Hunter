@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="version" content="0.9.0"><title>Start Job Hunter</title><link rel="stylesheet" href="base/web/style.css"></head><body class="setup framed"><aside class="strip stage install"><div class="name"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><g fill="none" stroke="var(--logo)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="14.5" r="7"/><path d="m19.8 19.8 4.7 4.7M11.7 14.7l2 2 3.7-4"/></g></svg>Job Hunter</div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 360 360"><g class="float"><path class="glass" d="M66 262V128a20 20 0 0 1 20-20h188a20 20 0 0 1 20 20v134z"/><path class="solid" d="M38 262h284l-11 22a15 15 0 0 1-13 8H62a15 15 0 0 1-13-8z"/></g><g class="pop"><rect x="126" y="84" width="108" height="108" rx="30" class="solid"/><g fill="none" stroke="#0071e3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="174" cy="132" r="24"/><path d="m192 150 15 15M164 133l7 7 13-14"/></g></g></svg></div><span></span></aside><main id="main" hidden>
+<h1 id="title">Set up Job Hunter</h1><p class="mute" id="sub">One command. You only do this once.</p>
+<div class="note" id="zip" role="alert" hidden>This page is still inside the ZIP file. Right-click the ZIP, choose <b>Extract All</b>, then open START HERE from the new folder.</div>
+<div class="note" id="web" role="alert" hidden>Open this page from the folder you downloaded, not from a website. The command needs to know where that folder is.</div>
+<div id="todo"><div class="pick os" role="group" aria-label="Your computer"><button class="btn" type="button" id="mac">Mac</button><button class="btn" type="button" id="win">Windows</button></div>
+<ol class="steps"><li><h2>Copy this command</h2><pre id="cmd" tabindex="0"></pre><button class="btn pri" type="button" id="copy">Copy</button> <span class="ok" id="ok" role="status"></span></li>
+<li><h2>Paste it into <span id="app"></span> and run it</h2><p class="mute">Job Hunter opens in your browser when it’s ready.</p></li></ol>
+<details><summary>If your computer asks for something</summary><ul id="asks"></ul></details>
+<p class="mute"><span id="already">Already done this?</span> <a id="open" href="http://localhost:4747">Open Job Hunter</a></p></div>
+<div id="done" hidden><a class="btn pri big" id="go" href="http://localhost:4747">Continue</a></div>
+</main><script>
+const $ = i => document.getElementById(i), path = decodeURIComponent(location.pathname), here = path.slice(0, path.lastIndexOf('/')), mine = document.querySelector('meta[name=version]').content;
+function show(win) {
+  $('mac').setAttribute('aria-pressed', !win); $('win').setAttribute('aria-pressed', win);
+  $('cmd').textContent = win ? `powershell -ExecutionPolicy Bypass -File "${here.replace(/^\//, '').replace(/\//g, '\\')}\\install.ps1"` : `sh '${here.replace(/'/g, `'\\''`)}/install.sh'`;
+  $('app').textContent = win ? 'PowerShell' : 'Terminal';
+  $('asks').innerHTML = (win ? ['<b>Install Python:</b> say yes.'] : ['<b>Access to your Downloads folder:</b> allow it.', '<b>Install developer tools:</b> install them, then run the command again.']).map(x => `<li>${x}</li>`).join('');
+}
+$('mac').onclick = () => show(false); $('win').onclick = () => show(true); show(/Win/.test(navigator.userAgent));
+$('zip').hidden = !/\/Temp\/.*\.zip|\/Temp\d*_/i.test(path); $('web').hidden = location.protocol === 'file:'; const wrong = !$('zip').hidden || !$('web').hidden; $('todo').hidden = wrong;
+$('copy').onclick = async () => { const t = $('cmd').textContent; let ok = true; try { await navigator.clipboard.writeText(t); } catch { getSelection().selectAllChildren($('cmd')); ok = document.execCommand('copy'); } $('ok').textContent = ok ? 'Copied' : 'Select the text above and copy it.'; };
+// Is Job Hunter already on this computer? It normally answers at 4747, or just after that if another program had it.
+const find = () => Promise.any([...Array(10).keys()].map(async n => { const at = 'http://localhost:' + (4747 + n), j = await (await fetch(at + '/ping', { signal: AbortSignal.timeout(1500) })).json(); if (j.app !== 'job-hunter') throw 0; return { at, version: j.version }; })).catch(() => null);
+const older = (a, b) => { a = a.split('.').map(Number); b = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
+(async () => {
+  let f = wrong ? null : await find();
+  if (f && !older(f.version, mine)) return location.replace(f.at); // done already: go to the next step
+  if (f) { $('title').textContent = 'Update Job Hunter'; $('sub').textContent = `This folder has a newer version (${mine}) than the one installed (${f.version}). Run this once to update. Your setup and data stay.`; $('open').href = f.at; $('open').textContent = 'Keep using ' + f.version; $('already').textContent = 'Not now?'; }
+  $('main').hidden = false; if (wrong) return;
+  while (!f || older(f.version, mine)) { await new Promise(r => setTimeout(r, 2000)); f = await find(); }
+  $('title').textContent = 'Job Hunter is installed'; $('sub').textContent = ''; $('todo').hidden = true; $('done').hidden = false; $('go').href = f.at;
+})();
+</script></body></html>

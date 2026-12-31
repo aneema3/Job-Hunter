@@ -1,0 +1,14 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Update } from '../../parts/autofill/extension/update.js';
+function world({ version = '1', store = {}, tabs = {} } = {}) { const log = []; // tabs: {id: answer to 'busy'}
+  return { store, log, u: new Update({ version, get: async k => store[k], set: async o => { for (const [k, v] of Object.entries(o)) if (v == null) delete store[k]; else store[k] = v; }, reload: () => log.push('reload'), tabs: async () => Object.keys(tabs).map(Number), busy: async id => { if (tabs[id] === 'none') throw new Error('no page'); return tabs[id]; }, open: async id => { if (id === 404) throw new Error('No tab'); log.push('open ' + id); } }) }; }
+test('up to date: nothing happens', async () => { const w = world(); assert.equal(await w.u.check('1', 7), 'fine'); assert.deepEqual(w.log, []); });
+test('old: reloads, and remembers the page', async () => { const w = world(); assert.equal(await w.u.check('2', 7), 'reloading'); assert.deepEqual(w.log, ['reload']); assert.deepEqual(w.store, { tried: '2', back: 7 }); });
+test('after the reload the page is opened again, once', async () => { const w = world({ version: '2', store: { tried: '2', back: 7 } }); await w.u.begin(); await w.u.begin(); assert.deepEqual(w.log, ['open 7']); assert.equal(await w.u.check('2'), 'fine'); assert.deepEqual(w.store, {}); });
+test('still old after a reload: never again for this version', async () => { const w = world({ store: { tried: '2' } }); assert.equal(await w.u.check('2', 7), 'stuck'); assert.equal(await w.u.check('2'), 'stuck'); assert.deepEqual(w.log, []); assert.equal(await w.u.stuck(), true); assert.equal(await w.u.check('3', 7), 'reloading'); });
+test('waits while another application is being filled in', async () => { const w = world({ tabs: { 7: true, 8: 'none', 9: true } }); assert.equal(await w.u.check('2', 7), 'later'); assert.deepEqual(w.log, []); assert.deepEqual(w.store, {}); });
+test('the page that asks does not hold it up', async () => { const w = world({ tabs: { 7: true, 8: 'none', 9: false } }); assert.equal(await w.u.check('2', 7), 'reloading'); });
+test('the page was closed meanwhile', async () => { const w = world({ store: { tried: '2', back: 404 }, version: '2' }); await w.u.begin(); assert.equal(w.store.back, undefined); });
+test('no version, or a strange one, changes nothing', async () => { const w = world(); for (const v of [undefined, null, '', 5, {}]) assert.equal(await w.u.check(v, 1), 'fine'); assert.deepEqual(w.log, []); });
+test('two questions at once reload once', async () => { const w = world(); await Promise.all([w.u.check('2', 1), w.u.check('2', 2)]); assert.deepEqual(w.log, ['reload']); });
+test('never without a page that asked: a page opened during the restart would get no extension', async () => { const w = world(); for (const tab of [undefined, null]) assert.equal(await w.u.check('2', tab), 'later'); assert.deepEqual([w.log, w.store], [[], {}]); });

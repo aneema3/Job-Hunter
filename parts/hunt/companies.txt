@@ -1,0 +1,397 @@
+# The companies checked by default: board, its name there, and what to call it. Every line was checked against the live board.
+ashby abridge Abridge
+ashby airbyte Airbyte
+ashby airwallex Airwallex
+ashby alchemy Alchemy
+ashby alma Alma
+ashby ambiencehealthcare Ambience Healthcare
+ashby ashby Ashby
+ashby astronomer Astronomer
+ashby attio Attio
+ashby baseten Baseten
+ashby benchling Benchling
+ashby brimstone Brimstone
+ashby campus Campus
+ashby chaidiscovery Chai Discovery
+ashby clerk Clerk
+ashby cognition Cognition
+ashby cohere Cohere
+ashby column Column
+ashby commure Commure
+ashby compa Compa
+ashby cribl Cribl
+ashby decagon Decagon
+ashby deepgram Deepgram
+ashby drata Drata
+ashby dune Dune
+ashby eightsleep Eight Sleep
+ashby elevenlabs ElevenLabs
+ashby ello Ello
+ashby factory Factory
+ashby freed Freed
+ashby gamma Gamma
+ashby handshake Handshake
+ashby harvey Harvey
+ashby headway Headway
+ashby hex Hex
+ashby inertia Inertia
+ashby infinitus Infinitus Systems
+ashby january January
+ashby langchain LangChain
+ashby lightdash Lightdash
+ashby linear Linear
+ashby magic Magic
+ashby magiceden Magic Eden
+ashby magicschool MagicSchool AI
+ashby materialsecurity Material Security
+ashby mercor Mercor
+ashby modal Modal
+ashby moderntreasury Modern Treasury
+ashby motherduck MotherDuck
+ashby nabla Nabla
+ashby neon Neon
+ashby northwoodspace Northwood Space
+ashby notion Notion
+ashby omni Omni
+ashby openai OpenAI
+ashby opensea OpenSea
+ashby oyster Oyster
+ashby perplexity Perplexity
+ashby phantom Phantom
+ashby physicalintelligence Physical Intelligence
+ashby pika Pika
+ashby pinecone Pinecone
+ashby plain Plain
+ashby plenful Plenful
+ashby poolside Poolside
+ashby posthog PostHog
+ashby prefect Prefect
+ashby primer Primer
+ashby pylon Pylon
+ashby quora Quora
+ashby radiant Radiant
+ashby railway Railway
+ashby ramp Ramp
+ashby render Render
+ashby replit Replit
+ashby rula Rula
+ashby runway cfo.ai
+ashby saronic Saronic
+ashby secureframe Secureframe
+ashby semgrep Semgrep
+ashby sierra Sierra
+ashby skydio Skydio
+ashby snyk Snyk
+ashby socket Socket
+ashby solace Solace
+ashby speak Speak
+ashby suno Suno
+ashby supabase Supabase
+ashby superpower Superpower
+ashby synthesia Synthesia
+ashby twelve Twelve
+ashby unify Unify
+ashby uniswap Uniswap Labs
+ashby unit Unit
+ashby vanta Vanta
+ashby warp Warp
+ashby watershed Watershed
+ashby weaviate Weaviate
+ashby whoop Whoop
+ashby workos WorkOS
+ashby writer WRITER
+ashby zip Zip
+greenhouse 2k 2K
+greenhouse 2u 2U
+greenhouse a24 A24
+greenhouse achievementfirst Achievement First
+greenhouse aclu ACLU
+greenhouse acumen Acumen
+greenhouse affirm Affirm
+greenhouse airbnb Airbnb
+greenhouse airtable Airtable
+greenhouse akunacapital Akuna Capital
+greenhouse andurilindustries Anduril Industries
+greenhouse anthropic Anthropic
+greenhouse appsflyer AppsFlyer
+greenhouse aqr AQR
+greenhouse asana Asana
+greenhouse astranis Astranis
+greenhouse attentive Attentive
+greenhouse axios Axios
+greenhouse axs AXS
+greenhouse barkleyokrp BarkleyOKRP
+greenhouse betterment Betterment
+greenhouse bicyclehealth Bicycle Health
+greenhouse blacksky BlackSky
+greenhouse block Block
+greenhouse branch Branch
+greenhouse braze Braze
+greenhouse brex Brex
+greenhouse buzzfeed BuzzFeed
+greenhouse calm Calm
+greenhouse carrotfertility Carrot
+greenhouse carta Carta
+greenhouse checkr Checkr
+greenhouse chime Chime Financial
+greenhouse clearstreet Clear Street
+greenhouse cloudflare Cloudflare
+greenhouse coalition Coalition
+greenhouse cockroachlabs Cockroach Labs
+greenhouse codeorg CodeAI
+greenhouse coinbase Coinbase
+greenhouse collectivehealth Collective Health
+greenhouse contentful Contentful
+greenhouse convene Convene Hospitality Group
+greenhouse coreweave CoreWeave
+greenhouse crunchyroll Crunchyroll
+greenhouse cultureamp Culture Amp
+greenhouse databricks Databricks
+greenhouse datadog Datadog
+greenhouse dept DEPT®
+greenhouse discord Discord
+greenhouse donorschoose DonorsChoose
+greenhouse doordashusa DoorDash
+greenhouse dropbox Dropbox
+greenhouse drweng DRW
+greenhouse duolingo Duolingo
+greenhouse elastic Elastic
+greenhouse epicgames Epic Games
+greenhouse esri Esri
+greenhouse ethos Ethos
+greenhouse everlane Everlane
+greenhouse faire Faire
+greenhouse fastly Fastly
+greenhouse figma Figma
+greenhouse firsthand firsthand Health
+greenhouse five9 Five9
+greenhouse fivetran Fivetran
+greenhouse flatironhealth Flatiron Health
+greenhouse flexport Flexport
+greenhouse formlabs Formlabs
+greenhouse fubotv Fubo
+greenhouse galileo Galileo
+greenhouse generalassembly General Assembly
+greenhouse ginkgobioworks Ginkgo Bioworks
+greenhouse gitlab GitLab
+greenhouse glossier Glossier
+greenhouse gofundme GoFundMe
+greenhouse grafanalabs Grafana Labs
+greenhouse graphcore Graphcore
+greenhouse greenhouse Greenhouse
+greenhouse guidepostmontessori Guidepost Montessori
+greenhouse gusto Gusto
+greenhouse hawkeye360 HawkEye 360
+greenhouse hellofresh HelloFresh
+greenhouse honeycomb Honeycomb.io
+greenhouse hootsuite Hootsuite
+greenhouse humaninterest Human Interest
+greenhouse imc IMC
+greenhouse instacart Instacart
+greenhouse intercom Intercom (Fin)
+greenhouse janestreet Jane Street
+greenhouse jumptrading Jump Trading
+greenhouse justworks Justworks
+greenhouse kairospower Kairos Power
+greenhouse khanacademy Khan Academy
+greenhouse kickstarter Kickstarter PBC
+greenhouse klaviyo Klaviyo
+greenhouse knock Knock
+greenhouse lattice Lattice
+greenhouse launchdarkly LaunchDarkly
+greenhouse lightmatter Lightmatter
+greenhouse lucidsoftware Lucid Software
+greenhouse lyft Lyft
+greenhouse markforged Markforged
+greenhouse mercury Mercury
+greenhouse misfitsmarket Misfits Market
+greenhouse mixpanel Mixpanel
+greenhouse mongodb MongoDB
+greenhouse motional Motional
+greenhouse mozilla Mozilla
+greenhouse natera Natera
+greenhouse netlify Netlify
+greenhouse newrelic New Relic
+greenhouse newsela Newsela
+greenhouse nextdoor Nextdoor
+greenhouse nuro Nuro
+greenhouse oklo Oklo
+greenhouse okta Okta
+greenhouse omadahealth Omada Health
+greenhouse onemedical One Medical
+greenhouse opentable OpenTable
+greenhouse oscar Oscar Health
+greenhouse pagerduty PagerDuty
+greenhouse parsleyhealth Parsley Health
+greenhouse pdtpartners PDT Partners
+greenhouse peloton Peloton
+greenhouse pendo Pendo
+greenhouse pinterest Pinterest
+greenhouse planetlabs Planet
+greenhouse point72 Point72
+greenhouse propublica ProPublica
+greenhouse recursionpharmaceuticals Recursion
+greenhouse reddit Reddit
+greenhouse relativity Relativity Space
+greenhouse rga R/GA
+greenhouse riotgames Riot Games
+greenhouse robinhood Robinhood
+greenhouse roblox Roblox
+greenhouse rocketlab Rocket Lab
+greenhouse rockstargames Rockstar Games
+greenhouse roku Roku
+greenhouse rubrik Rubrik
+greenhouse salesloft Salesloft
+greenhouse samsara Samsara
+greenhouse scaleai Scale AI
+greenhouse scopely Scopely
+greenhouse seatgeek SeatGeek
+greenhouse showpad Showpad
+greenhouse singlestore SingleStore
+greenhouse slice Slice
+greenhouse sofi SoFi
+greenhouse spacex SpaceX
+greenhouse spire Spire
+greenhouse sproutsocial Sprout Social
+greenhouse squarespace Squarespace
+greenhouse stabilityai Stability AI
+greenhouse starburst Starburst
+greenhouse stepstone StepStone Group
+greenhouse stitchfix Stitch Fix
+greenhouse stripe Stripe
+greenhouse sumologic Sumo Logic
+greenhouse sunnova Sunnova Energy
+greenhouse sweetgreen sweetgreen
+greenhouse taboola Taboola
+greenhouse talkspace Talkspace
+greenhouse taskrabbit Taskrabbit
+greenhouse tenstorrent Tenstorrent
+greenhouse thenewyorktimes The New York Times
+greenhouse thetradedesk The Trade Desk
+greenhouse thrivemarket Thrive Market
+greenhouse toast Toast
+greenhouse togetherai Together AI
+greenhouse towerresearchcapital Tower Research Capital
+greenhouse tripadvisor Tripadvisor
+greenhouse twilio Twilio
+greenhouse twitch Twitch
+greenhouse vaynermedia VaynerMedia
+greenhouse vercel Vercel
+greenhouse verkada Verkada
+greenhouse vestwell Vestwell
+greenhouse via Via
+greenhouse virtu Virtu Financial
+greenhouse voxmedia Vox Media Group
+greenhouse waymo Waymo
+greenhouse wikimedia Wikimedia Foundation
+greenhouse wonderschool Wonderschool
+greenhouse wpp WPP
+greenhouse yext Yext
+greenhouse zocdoc Zocdoc
+greenhouse zoominfo ZoomInfo Technologies
+greenhouse zscaler Zscaler
+lever aeratechnology Aera Technology
+lever anchorage Anchorage Digital
+lever angellist AngelList
+lever arcadia Arcadia
+lever articulate Articulate
+lever belvederetrading Belvedere Trading
+lever binance Binance
+lever brooksrunning Brooks Running
+lever cents Cents
+lever finix Finix
+lever fullscript Fullscript
+lever gopuff Gopuff
+lever greenlight Greenlight Financial Technology
+lever hive Deploy
+lever houzz Houzz
+lever includedhealth Included Health
+lever jamcity Jam City
+lever jumpcloud JumpCloud
+lever kabam Kabam
+lever lyrahealth Lyra Health
+lever matchgroup Match Group
+lever metabase Metabase
+lever nium Nium
+lever octoenergy Octopus Energy Group
+lever outreach Outreach
+lever palantir Palantir Technologies
+lever pattern Pattern
+lever pointb Point B
+lever prosper Prosper
+lever ro Ro
+lever rws RWS TrainAI
+lever swile Swile
+lever theathletic The Athletic Media
+lever toptal Toptal
+lever veeva Veeva
+lever voltus Voltus
+lever vrchat VRChat
+lever weride WeRide.ai
+lever zoox Zoox
+rippling anaconda Anaconda
+rippling rippling Rippling
+smartrecruiters AbbVie AbbVie
+smartrecruiters Accor Accor
+smartrecruiters AECOM2 AECOM
+smartrecruiters AveryDennison Avery Dennison
+smartrecruiters BoschGroup Bosch Group
+smartrecruiters Canva Canva
+smartrecruiters cityofnewyork City of New York
+smartrecruiters CityOfPhiladelphia City of Philadelphia
+smartrecruiters CrunchFitness Crunch Fitness
+smartrecruiters Dominos Domino's
+smartrecruiters Endava Endava
+smartrecruiters Eurofins Eurofins
+smartrecruiters Experian Experian
+smartrecruiters Freshworks Freshworks
+smartrecruiters HMGroup H&M Group
+smartrecruiters Intuitive Intuitive
+smartrecruiters LinkedIn3 LinkedIn
+smartrecruiters NBCUniversal3 NBCUniversal
+smartrecruiters NielsenIQ NielsenIQ
+smartrecruiters Primark Primark
+smartrecruiters Sodexo1 Sodexo
+smartrecruiters Sutherland Sutherland
+smartrecruiters TTEC TTEC
+smartrecruiters Wabtec Wabtec
+smartrecruiters WesternDigital Western Digital
+workable aretum Aretum
+workable blueground Blueground
+workable huggingface Hugging Face
+workable nuvei Nuvei
+workable qodeworld Qode
+workable remofirst RemoFirst
+workable rokt Rokt
+workable skroutz Skroutz S.A
+workday abbott.wd5/abbottcareers Abbott
+workday accenture.wd103/AccentureCareers Accenture
+workday adobe.wd5/external_experienced Adobe
+workday astrazeneca.wd3/Careers AstraZeneca
+workday bannerhealth.wd108/Careers Banner Health
+workday biibhr.wd3/external Biogen
+workday bristolmyerssquibb.wd5/BMS Bristol Myers Squibb
+workday brown.wd5/staff-careers-brown Brown University
+workday capitalone.wd12/Capital_One Capital One
+workday ccf.wd1/ClevelandClinicCareers Cleveland Clinic
+workday citi.wd5/2 Citi
+workday dentsuaegis.wd3/DAN_GLOBAL Dentsu
+workday expedia.wd108/search Expedia
+workday factset.wd108/FactSetCareers FactSet
+workday hpe.wd5/Jobsathpe HPE
+workday jj.wd5/JJ Johnson & Johnson
+workday mars.wd3/External Mars
+workday ms.wd5/External Morgan Stanley
+workday nordstrom.wd501/nordstrom_careers Nordstrom
+workday novartis.wd3/Novartis_Careers Novartis
+workday pwc.wd3/Global_Campus_Careers PwC
+workday relx.wd3/relx RELX
+workday roche.wd3/roche-ext Roche
+workday rochester.wd5/UR_Staff University of Rochester
+workday salesforce.wd12/External_Career_Site Salesforce
+workday sanofi.wd3/SanofiCareers Sanofi
+workday shell.wd3/ShellCareers Shell
+workday thermofisher.wd5/ThermoFisherCareers Thermo Fisher
+workday uchicago.wd5/External University of Chicago
+workday verizon.wd12/verizon-careers Verizon
+workday vrtx.wd501/Vertex_Careers Vertex

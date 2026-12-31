@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# your own data, when it runs from this folder
+/data/
+/logs/
+/.new/
+/.old/

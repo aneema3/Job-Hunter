@@ -1,0 +1,19 @@
+<!doctype html><title>Plain</title><h1>Software Intern</h1>
+<form role="search" action="/s"><input name="q" placeholder="Search jobs"><button>Go</button></form>
+<form id="f" action="/send" method="post">
+<label for="a">First name *</label><input id="a" required>
+<label>Last name <input name="last"></label>
+<label for="em">Email</label><input id="em" type="email" value="mine@example.com">
+<div><span id="pl">Phone number</span><input type="tel" aria-labelledby="pl" name="ph"></div>
+<div class="q"><p>Why do you want this job?</p><textarea name="why" maxlength="60"></textarea></div>
+<label for="st">State</label><select id="st"><option value="">Choose</option><option value="CA">California</option><option value="NY">New York</option></select>
+<label for="dsel">Degree</label><select id="dsel"><option value="0">Select one</option><option value="1">Bachelor's Degree</option><option value="2">Master's Degree</option></select>
+<fieldset><legend>Are you legally authorized to work in the US?*</legend><label><input type="radio" name="auth" value="1">Yes</label><label><input type="radio" name="auth" value="0">No</label></fieldset>
+<fieldset><legend>Which languages do you speak?</legend><label><input type="checkbox" name="l1">English</label><label><input type="checkbox" name="l2">Spanish</label><label><input type="checkbox" name="l3">French</label></fieldset>
+<label for="sd">Start date</label><input id="sd" type="date"><label for="mo">Graduation month</label><input id="mo" type="month"><label for="td">Available from</label><input id="td" placeholder="MM/DD/YYYY">
+<label><input type="checkbox" id="agree" required> I agree to the terms and conditions</label>
+<label for="sig">Signature</label><input id="sig"><label for="ssn">Social Security Number</label><input id="ssn"><label for="pw">Create a password</label><input id="pw" type="password"><label for="cc">Credit card number</label><input id="cc" autocomplete="cc-number"><label for="cd">Verification code</label><input id="cd" autocomplete="one-time-code">
+<label for="hp" style="position:absolute;left:-9999px">Website</label><input id="hp" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off"><input id="hid" style="display:none" aria-label="Middle name"><input aria-hidden="true" aria-label="Ghost"><input id="ro" readonly aria-label="Job number" value=""><input id="dis" disabled aria-label="Nickname">
+<label for="res">Resume</label><input id="res" type="file" accept=".pdf,.docx"><label for="pic">Photo</label><input id="pic" type="file" accept="image/*">
+<button>Submit application</button><button type="button" id="fake" onclick="sentForm++">Submit application</button></form>
+<script src="/kit.js"></script>

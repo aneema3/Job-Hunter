@@ -1,0 +1,1352 @@
+[
+[
+"VeteranStatus",
+[
+"I don't wish to answer",
+"I identify as one or more of the classifications of a protected veteran",
+"I am not a protected veteran"
+]
+],
+[
+"Race",
+[
+"Decline To Self Identify",
+"Two or More Races",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Hispanic or Latino",
+"Black or African American",
+"Asian",
+"American Indian or Alaskan Native"
+]
+],
+[
+"Gender",
+[
+"Decline To Self Identify",
+"Female",
+"Male"
+]
+],
+[
+"Pronouns",
+[
+"she/her/hers",
+"he/him/his",
+"they/them/theirs",
+"self-describe"
+]
+],
+[
+"How do you pronounce your name? (e.g., 'An-na' or 'Ah-na')",
+[]
+],
+[
+"How would you describe your gender identity? (mark all that apply)",
+[
+"Man",
+"Non-binary",
+"Woman",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"How would you describe your racial/ethnic background? (mark all that apply)",
+[
+"Black or of African descent",
+"East Asian",
+"Hispanic, Latinx or of Spanish Origin",
+"Indigenous, American Indian or Alaska Native",
+"Middle Eastern or North African Native",
+"Hawaiian or Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White or European",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"How would you describe your sexual orientation? (mark all that apply)",
+[
+"Asexual",
+"Bisexual and/or pansexual",
+"Gay",
+"Heterosexual",
+"Lesbian",
+"Queer",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Do you identify as transgender?",
+[
+"Yes",
+"No",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), & learning",
+[
+"Yes",
+"No",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Are you a veteran or active member of the United States Armed Forces?",
+[
+"I am a veteran or active member",
+"No, I am not a veteran or active member",
+"I don't wish to answer",
+"I prefer to self-describe"
+]
+],
+[
+"Gender",
+[
+"Male",
+"Female",
+"I don't wish to answer"
+]
+],
+[
+"Race and Ethnicity",
+[
+"American Indian or Alaska Native",
+"I don't wish to answer",
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"Native Hawaiian or Other Pacific Islander",
+"Two or More Races",
+"White"
+]
+],
+[
+"Veteran Status",
+[
+"I am not a protected veteran",
+"I identify as one or more of the classifications of a protected veteran",
+"I don't wish to answer"
+]
+],
+[
+"Disability Status",
+[
+"Yes, I have a disability, or have had one in the past",
+"No, I do not have a disability and have not had one in the past",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity (optional)",
+[
+"Man",
+"Woman",
+"Non-binary or third gender",
+"Genderqueer",
+"I don't wish to answer"
+]
+],
+[
+"Race or Ethnicity (optional)",
+[
+"Black or of African descent",
+"East Asian",
+"Hispanic, Latine or of Spanish Origin",
+"Indigenous, American Indian or Alaska Native",
+"Middle Eastern or North African Native",
+"Hawaiian or Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White or European",
+"I don't wish to answer"
+]
+],
+[
+"I consider myself a member of the LGBTQ+ community. (optional)",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Gender:",
+[
+"Male",
+"Female",
+"Other",
+"Decline to Self Identify"
+]
+],
+[
+"Please enter your relevant employment and military service above using the + Add Another Employment link.",
+[
+"Thank you"
+]
+],
+[
+"Please share your gender pronouns.",
+[
+"She / Her",
+"He / Him",
+"They / Them",
+"Ae / Aer",
+"Ey / Em",
+"Fae / Faer",
+"Ne / Nem",
+"Per / Per",
+"Ve / Vir",
+"Xe / Xem",
+"Xie / Hir",
+"Yo / Yo",
+"Ze / Hir",
+"Ze / Zir",
+"Other"
+]
+],
+[
+"Race/Ethnicity",
+[
+"American Indian or Alaskan Native",
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"White",
+"Native American or Other Pacific Islander",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status",
+[
+"I am not a protected veteran",
+"I identify as one or more of the classifications of protected veteran listed above",
+"I don't wish to answer"
+]
+],
+[
+"What gender identity do you most closely identify with?",
+[
+"Agender",
+"Genderfluid",
+"Gender non-conforming",
+"Genderqueer",
+"Female",
+"Male",
+"Non-binary",
+"Not listed",
+"I don't wish to answer"
+]
+],
+[
+"Are you a person of transgender experience?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"What sexual orientation do you most closely identify with?",
+[
+"Asexual",
+"Bisexual",
+"Gay",
+"Heterosexual",
+"Lesbian",
+"Pansexual",
+"Queer",
+"Not listed",
+"I don't wish to answer"
+]
+],
+[
+"Do you live with a disability (as outlined by the ADA)?",
+[
+"Yes, I have a disability, or have a history/record of having a disability",
+"No, I do not have a disability, or have a history/record of having a disability",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran/have you served in the military?",
+[
+"Active Reserve",
+"Inactive Reserve",
+"Other Protected Veteran",
+"Retired",
+"Unspecified Veteran",
+"Vietnam Era Veteran",
+"Vietnam Veteran and Other Protected Veteran",
+"No military service",
+"I don't wish to answer"
+]
+],
+[
+"Please select up to 2 ethnicities that you most closely identify with.",
+[
+"American Indian or Alaska Native",
+"Black or African American",
+"East Asian",
+"South Asian",
+"Hispanic or Latinx",
+"Middle Eastern or North African",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"I don't wish to answer"
+]
+],
+[
+"What are your personal pronouns?",
+[
+"She / Her / Hers",
+"He / Him / His",
+"They / Them / Their",
+"Zie / Ze / Zir / Hir / Zir",
+"Please use my name",
+"Multiple pronouns - Please ask me",
+"Other - Please ask me"
+]
+],
+[
+"What is your race or ethnicity?",
+[
+"American Indian or Alaskan Native",
+"Black or African American",
+"East Asian",
+"Hispanic or Latino",
+"Middle Eastern or North African",
+"Native Hawaiian or Other Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White",
+"Two or More Races",
+"I don't wish to answer"
+]
+],
+[
+"What is your military status?",
+[
+"I am on active duty",
+"I am part of the national guard or on reserve",
+"I have never served in the military",
+"I identify as a protected veteran",
+"I identify as a non-protected veteran",
+"I identify in multiple military status categories",
+"I don't wish to answer"
+]
+],
+[
+"What is your disability status?",
+[
+"Yes, I have a disability",
+"No, I don't have a disability",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as part of the LGBTQ+ community?",
+[
+"Yes",
+"No",
+"Questioning",
+"I don't wish to answer"
+]
+],
+[
+"Voluntary Self-Identification of Gender:",
+[
+"Female",
+"Male",
+"Non-binary/third gender",
+"Prefer to self describe as",
+"I don't wish to answer"
+]
+],
+[
+"[Optional] Pronouns - how should we refer to you in the third person?",
+[
+"she/her/hers",
+"he/him/his",
+"they/them/theirs",
+"other (my preference is not reflected by the options above)"
+]
+],
+[
+"[Optional, if \"other\" is selected above] My pronouns are",
+[]
+],
+[
+"Please identify your sex.",
+[
+"Female",
+"Male",
+"Other",
+"I don't wish to answer"
+]
+],
+[
+"Please identify your race.",
+[
+"Native American or Alaska Native",
+"Asian",
+"Black or African American",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Two or More Races",
+"I don't wish to answer"
+]
+],
+[
+"Please identify your ethnicity.",
+[
+"Hispanic or Latino",
+"Not Hispanic or Latino",
+"I don't wish to answer"
+]
+],
+[
+"Please identify your veteran status.",
+[
+"I am not a veteran (I did not serve in the military)",
+"I am a veteran and I belong to a classification of protected veterans",
+"I am a veteran and I do NOT belong to a classification of protected veterans",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity Options",
+[
+"Female",
+"Male",
+"Other",
+"I don't wish to answer"
+]
+],
+[
+"Pronouns",
+[
+"He/him/his",
+"She/her/hers",
+"They/them/theirs",
+"My pronouns are not listed",
+"I prefer not to say",
+"I prefer to self describe"
+]
+],
+[
+"How do you identify? (gender identity)",
+[
+"Female",
+"Male",
+"Non-binary",
+"I prefer not to say",
+"I prefer to self describe"
+]
+],
+[
+"How do you identify? (race/ethnicity)",
+[
+"Black/African American",
+"East Asian",
+"Latinx",
+"Middle Eastern",
+"Multiracial/Multiethnic",
+"Indigenous/Aboriginal (First Nations, Native American, Alaska Native, North American Indian, Metis, Inuit)",
+"Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White",
+"I prefer not to say",
+"I prefer to self describe"
+]
+],
+[
+"What are your preferred gender pronouns? (She/Her/Hers; He/Him/His; They/Them/Theirs, etc.)",
+[]
+],
+[
+"How would you describe your gender identity (please select one)?",
+[
+"Female",
+"Male",
+"Non-binary / third gender (Inclusive of bigender, agender, androgynous, gender fluid, gender non-conforming, two-spirit)",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify as transgender (please select one):",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my sexual orientation as (please select one):",
+[
+"Asexual",
+"Bisexual, pansexual and/or queer",
+"Gay and/or lesbian",
+"Heterosexual",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my race/ethnicity as (mark all that apply):",
+[
+"Alaskan Native / American Indian / Indigenous American / Native American",
+"Black / of African or African-American descent",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"Latino/a/x/Hispanic (inclusive of the United States of America, South America, Central America, and the Caribbean)",
+"Latino/a/x/Hispanic (inclusive of Canada, South America, Central America, and the Caribbean)",
+"Middle Eastern",
+"Pacific Islander or Native Hawaiian",
+"South Asian (inclusive of Afghani, Bangladeshi, Bhutanese, Indian, Nepali, Pakistani, and Sri Lankan)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"White",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status (please select one):",
+[
+"Yes, I am a veteran",
+"No, I am not a veteran",
+"I don't wish to answer"
+]
+],
+[
+"I have a disability (please select one):",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"What is your gender or gender identity?",
+[
+"Woman",
+"Man",
+"Non-Conforming/Non Binary",
+"Not Listed",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as a member of the LGBT2QIA+ community?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"What is your race and/or ethnicity? Please check all that apply.",
+[
+"White / Caucasian (A person having origins in any of the original peoples of Europe, the Middle East, or North Africa)",
+"Hispanic or Latinx (A person of Cuban, Mexican, Puerto Rican, South or Central American or other Spanish culture or origin regardless of race)",
+"Black or African-American (A person of African, Caribbean, West Indian descent)",
+"Asian or Asian-American (A person having origins in any of the original peoples of Asia and the Indian subcontinent including all 48 Asian countries - ie. Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, Vietnam)",
+"Native Hawaiian or other Pacific Islander (A person having origins in any of the original peoples of Hawaii, Guam, Samoa, or other Pacific Islands)",
+"Indigenous Peoples (A person having origins in any of the original peoples including Aboriginal People, American Indian, Alaska Native, First Nations, Native American, or Alaska Native, Indigenous peoples from non-US countries)",
+"A race, ethnicity, or origin not shown",
+"I don't wish to answer"
+]
+],
+[
+"Military Veteran Status",
+[
+"I am not a Protected Veteran",
+"I am a Protected Veteran",
+"I am an Active Military Person",
+"I identify as One or More of the Classifications of a Protected Veteran",
+"I don't wish to answer"
+]
+],
+[
+"Disability Status",
+[
+"Yes, I have a disability, or have a history/record of having a disability",
+"No, I don't have a disability, or a history/record of having a disability",
+"I am unsure of my disability status",
+"I don't wish to answer"
+]
+],
+[
+"How would you describe your gender identity?",
+[
+"Man",
+"Non-binary",
+"Woman",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"How would you describe your racial/ethnic background? (mark all that apply)",
+[
+"Black or of African descent",
+"East Asian",
+"Hispanic, Latinx or of Spanish Origin",
+"Indigenous, American Indian or Alaska Native",
+"Middle Eastern or North African",
+"Native Hawaiian or Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"White or European",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, other) that substantially limits 1 or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran, active member or reservist of the United States Armed Forces?",
+[
+"Yes, I am a veteran, active member or reservist",
+"No, I am not a veteran, active member or reservist",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity",
+[
+"Man",
+"Woman",
+"Non-Binary",
+"Intersex",
+"I don't wish to answer"
+]
+],
+[
+"Transgender Status",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Race/Ethnicity",
+[
+"Hispanic or Latino",
+"American Indian or Alaska Native (Not Hispanic or Latino)",
+"Asian (Not Hispanic or Latino)",
+"Black or African American (Not Hispanic or Latino)",
+"Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+"Two or More Races (Not Hispanic or Latino)",
+"White (Not Hispanic or Latino)",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Race/Ethnicity",
+[
+"Asian - Bangladeshi",
+"Asian - Chinese",
+"Asian - Indian",
+"Asian - Other",
+"Asian - Pakistani",
+"Black - African",
+"Black - Caribbean",
+"Black - Other",
+"Mixed - White and Asian",
+"Mixed - White and Black African",
+"Mixed - White and Black Caribbean",
+"Mixed - Other",
+"Other",
+"White - British",
+"White - Gypsy or Irish Traveller",
+"White - Other",
+"White - Other European",
+"I don't wish to answer"
+]
+],
+[
+"Please indicate the option that best describes your race or ethnic identity.",
+[
+"Hispanic or Latino",
+"White (not Hispanic or Latino)",
+"Black or African American (not Hispanic or Latino)",
+"Two or More Races (Not Hispanic or Latino)",
+"Asian (not Hispanic or Latino)",
+"Native American or Alaska Native (Not Hispanic or Latino)",
+"Native Hawaiian or Pacific Islander (Not Hispanic or Latino)",
+"Decline to state"
+]
+],
+[
+"Please indicate your gender.",
+[
+"Male",
+"Female",
+"Decline to state"
+]
+],
+[
+"Please share your pronouns (optional).",
+[]
+],
+[
+"I identify my gender as:",
+[
+"Man",
+"Non-binary/third gender (Inclusive of bigender, agender, androgynous, gender fluid, gender non-conforming)",
+"Woman",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my sexual orientation as:",
+[
+"Asexual",
+"Bisexual",
+"Gay or Lesbian",
+"Queer",
+"Pansexual",
+"Straight/Heterosexual",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status:",
+[
+"Yes, I am a veteran",
+"No, I am not a veteran",
+"I identify as one of more of the classification of protected veterans",
+"I don't wish to answer"
+]
+],
+[
+"I have a disability:",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my race/ethnicity as (please mark all that apply):",
+[
+"Alaskan Native / American Indian / Indigenous American / Native American (A person having origins in any of the original peoples of North and South America (including Central America), and who maintain tribal affiliation or community attachment.)",
+"Black / Of African descent (A person having origins in any of the Black racial groups of Africa.)",
+"Central Asian (inclusive of the peoples of Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, or Uzbekistan)",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"Hispanic, Latino, Latina, or Latinx (inclusive of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race.)",
+"Middle Eastern or North African (inclusive of the peoples of Algeria, Bahrain, Egypt, Iran, Iraq, Israel, Jordan, Kuwait, Lebanon, Libya, Morocco, Oman, Palestine, Qatar, Saudi Arabia, Syria, Tunisia, United Arab Emirates and Yemen)",
+"Native Hawaiian or Pacific Islander (inclusive of the peoples of Hawaii, Guam, Samoa, or other Pacific Islands)",
+"South Asian (inclusive of the peoples of Afghanistan, Bangladesh, Bhutan, India, Maldives, Nepal, Pakistan, and Sri Lanka)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"White (A person having origins in any of the original peoples of Europe)",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Gender",
+[
+"Female",
+"Male",
+"Non-Binary",
+"Decline to Self Identify",
+"Prefer to Self Describe as"
+]
+],
+[
+"Race: Please select the racial category with which you most closely identify with.",
+[
+"American Indian or Alaskan Native",
+"Asian",
+"Black or African American",
+"Hispanic or LatinX",
+"White",
+"Native Hawaiian or Other Pacific Islander",
+"Two or more races",
+"Decline to Self Identify"
+]
+],
+[
+"If you selected \"Two or more races\", please check all racial categories with which you identify with.",
+[
+"American Indian or Alaskan Native: A person having origins in any of the original peoples of North and South America (including Central America), and who maintains tribal affiliation or community attachment",
+"Asian: A person having origins in any of the original peoples of the Far East, Southeast Asia, or the Indian subcontinent including, for example, Cambodia, China, India, Japan, Korea, Malaysia, Pakistan, the Philippine Islands, Thailand, and Vietnam",
+"Black or African American: A person having origins in any of the black racial groups of Africa",
+"Native Hawaiian or Other Pacific Islander: A person having origins in any of the original peoples of Hawaii, Guam, Samoa, or other Pacific Islands",
+"Hispanic or LatinX: A person of Cuban, Mexican, Dominican, Puerto Rican, South or Central American, or other Spanish culture or origin",
+"White: A person having origins in any of the original peoples of Europe, the Middle East, or North Africa"
+]
+],
+[
+"Veteran Status",
+[
+"I am not a veteran",
+"I identify as a veteran",
+"I don't wish to answer"
+]
+],
+[
+"At Samsara, we encourage employees to bring their whole selves to work (this includes applicants too!) Feel free to share your preferred name and pronouns (she/her, they/them, he/him, ze/zir etc.).",
+[]
+],
+[
+"How do you identify? (gender identity)",
+[
+"Agender",
+"Cis-man",
+"Cis-woman",
+"Gender Fluid",
+"Genderqueer",
+"Man",
+"Non-Binary",
+"Transgender",
+"Trans non-binary",
+"Woman",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"How do you identify? (race/ethnicity)",
+[
+"Black / of African descent",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"Latinx / Hispanic",
+"Middle Eastern",
+"Native American or Alaska Native",
+"Pacific Islander or Native Hawaiian",
+"South Asian (inclusive of Bangladeshi, Bhutanese, Indian, Nepali, Pakistani, and Sri Lankan)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"Two or more races",
+"White",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"If you are based in the US, what is your veteran status?",
+[
+"I am a protected veteran",
+"I am not a protected veteran",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you have a physical or mental disability, impairment, or condition that substantially limits major life activity?",
+[
+"Yes, I have a disability (or previously had a disability)",
+"No, I don’t have a disability",
+"I prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Pronouns (the pronouns you use)",
+[]
+],
+[
+"Do you consider yourself a member of the Lesbian, Gay, Bisexual, Transgender, Queer/Questioning Community?",
+[
+"Yes",
+"No",
+"No, but I identify as an Ally",
+"Prefer not to say"
+]
+],
+[
+"What are your pronouns?",
+[]
+],
+[
+"Gender Identity",
+[
+"Woman",
+"Man",
+"Non Binary",
+"I want to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Race",
+[
+"Asian",
+"Black or African American",
+"Latinx or Hispanic",
+"Native American or Alaska Native",
+"Native Hawaiian or Pacific Islander",
+"Two or more races",
+"White",
+"I don't wish to answer"
+]
+],
+[
+"Are you Hispanic/Latino?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity (Select one)",
+[
+"Female",
+"Male",
+"Non Binary",
+"I want to self describe",
+"I don't wish to answer"
+]
+],
+[
+"Gender Pronouns (She/Her/Hers, He/Him/His, They/Them/Theirs, etc.)",
+[]
+],
+[
+"To the best of your knowledge, do you have any family members / relatives or personal relationships at Okta or at any suppliers, partners, or vendors that have a business relationship with Okta? (For purposes of this question, a “family member / relative or personal relationship” is defined as close personal friends (including sexual and/or romantic relationships), close relatives (spouse, partner, children, cousins, aunts, uncles, nieces, nephews, grandparents or grandchildren), someone who lives in your household, or anyone else with whom you have a close enough personal relationship or connection that it could improperly bias your conduct or decision making or be perceived to be capable of impacting your conduct or decision making.",
+[
+"Yes",
+"No"
+]
+],
+[
+"Voluntary Self-Identification of Gender",
+[
+"Male",
+"Female",
+"Transgender",
+"Gender Nonconforming",
+"I don't wish to answer"
+]
+],
+[
+"Voluntary Self-Identification of Race/Ethnicity",
+[
+"Native American or Alaska Native",
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Two or More Races",
+"I don't wish to answer"
+]
+],
+[
+"Protected Veteran Status",
+[
+"I am not a protected veteran",
+"I identify as one or more of the classifications of a protected veteran",
+"I identify as a veteran but not a protected veteran",
+"I don't wish to answer"
+]
+],
+[
+"Voluntary Self-Identification of Sexual Orientation",
+[
+"Bisexual",
+"Heterosexual",
+"Homosexual",
+"I don't wish to answer"
+]
+],
+[
+"Voluntary Self-Identification of Gender",
+[
+"Male",
+"Female",
+"Transgender",
+"Gender Nonconforming",
+"I don't wish to answer"
+]
+],
+[
+"Race/Ethnicity (Select all that apply)",
+[
+"American Indian or Alaska Native",
+"Asian",
+"Black or African American",
+"Hispanic, Latinx, or Spanish Origin",
+"Middle Eastern or North African",
+"Native Hawaiian or Other Pacific Islander",
+"White",
+"Something not listed above",
+"I don't wish to answer"
+]
+],
+[
+"Gender Identity",
+[
+"Man",
+"Woman",
+"Non-Binary",
+"Not Listed",
+"I don't wish to answer"
+]
+],
+[
+"Veteran Status",
+[
+"Special Disabled Veterans",
+"Vietnam Era Veterans",
+"Newly Separated Veterans",
+"Other Protected Veterans",
+"I am not a protected Veteran",
+"I don't wish to answer"
+]
+],
+[
+"How would you like to be addressed (e.g. your pronouns)?",
+[]
+],
+[
+"Which racial and/or ethnic category best describes you?",
+[
+"Alaskan Native / American Indian / Indigenous American / Native American",
+"Black / of African Descent",
+"Hispanic or Latinx",
+"Middle Eastern / North African",
+"Native Hawaiian or Pacific Islander",
+"East Asian (inclusive of Chinese, Japanese, Korean, Mongolian, Tibetan, and Taiwanese)",
+"South Asian (inclusive of Bangladeshi, Bhutanese, Indian, Nepali, Pakistani, and Sri Lankan)",
+"Southeast Asian (inclusive of Burmese, Cambodian, Filipino, Hmong, Indonesian, Laotian, Malaysian, Mien, Singaporean, Thai, and Vietnamese)",
+"White",
+"Two or more ethnicities/races",
+"My race/ethnicity is not listed",
+"I don't wish to answer"
+]
+],
+[
+"With which gender identity do you most identify?",
+[
+"Non-Binary (Inclusive of bigender, agender, androgynous, gender fluid, gender non-conforming)",
+"Man",
+"Woman",
+"My gender is not listed",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as transgender?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as a member of the LGBTQIA+ community (for example, gay, lesbian, bisexual, pansexual, asexual, transgender, questioning)?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Are you a person living with a disability (defined as physical, sensory, or cognitive differences -- visible or invisible -- that may affect your ability to participate in society equitably)?",
+[
+"Yes",
+"No",
+"I don't wish to answer"
+]
+],
+[
+"Pronouns (She/Her; He/His; They/Them; etc...)",
+[]
+],
+[
+"How would you describe your gender identity? (mark all that apply)",
+[
+"Man",
+"Non-binary",
+"Woman",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"How would you describe your sexual orientation? (mark all that apply)",
+[
+"Asexual",
+"Bisexual and/or pansexual",
+"Gay",
+"Heterosexual",
+"Lesbian",
+"Queer",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you identify as transgender?",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+[
+"Yes",
+"No",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"Are you a veteran or active member of the United States Armed Forces?",
+[
+"Yes, I am a veteran or active member",
+"No, I am not a veteran or active member",
+"I prefer to self-describe",
+"I don't wish to answer"
+]
+],
+[
+"I identify my gender identity as:",
+[
+"Female",
+"Male",
+"Non-binary",
+"Other gender",
+"Transgender",
+"I prefer not to disclose"
+]
+],
+[
+"I identify my race or ethnicity as:",
+[
+"Afro Latinx (a/e/o)",
+"Arab, Middle Eastern, or North African",
+"Asian or Asian American",
+"Black or African American",
+"East Asian",
+"Hispanic",
+"Indigenous, Native American, or Alaskan Native",
+"Latinx (a/e/o)",
+"Native Hawaiian or Other Pacific Islander",
+"South Asian",
+"Southeast Asian",
+"Spanish Origin",
+"Two or more races",
+"White",
+"Other race or ethnicity",
+"I prefer not to disclose"
+]
+],
+[
+"Do you identify as a member of the LGBTQ+ community?",
+[
+"Yes",
+"No",
+"Unsure",
+"I prefer not to disclose"
+]
+],
+[
+"Do you identify as a veteran?",
+[
+"Yes",
+"No",
+"I prefer not to disclose"
+]
+],
+[
+"Do you identify as a person living with a disability?",
+[
+"Yes",
+"No",
+"I prefer not to disclose"
+]
+],
+[
+"Gender",
+[
+"Female",
+"Male",
+"I prefer not to answer"
+]
+],
+[
+"Race/Ethnicity",
+[
+"Asian",
+"Black or African American",
+"Hispanic or Latino",
+"Native American or Alaska Native",
+"Native Hawaiian or Other Pacific Islander",
+"Two or more races",
+"White",
+"I prefer not to answer"
+]
+],
+[
+"What are your preferred pronouns?",
+[
+"She/Her/Hers",
+"He/Him/His",
+"They/Them/Theirs"
+]
+],
+[
+"DisabilityStatus",
+[
+"I do not want to answer",
+"No, I do not have a disability and have not had one in the past",
+"Yes, I have a disability, or have had one in the past"
+]
+],
+[
+"What is your Preferred Pronoun?",
+[
+"He, Him",
+"She, Her",
+"They, Them",
+"No Preference"
+]
+],
+[
+"What gender do you identify as?",
+[
+"Male",
+"Female",
+"I don't wish to answer"
+]
+],
+[
+"Personal Pronouns",
+[
+"She / Her",
+"He / Him",
+"They / Them",
+"Prefer not to disclose"
+]
+],
+[
+"1A. What is your racial/ethnic identity?",
+[
+"Asian/Asian-American",
+"South Asian/South Asian-American",
+"Black/African-American",
+"Indigenous/Native American",
+"Latinx/Hispanic",
+"Middle Eastern/North African",
+"Native Hawaiian/Pacific Islander",
+"White/Caucasian",
+"Multiracial/Polyethnic",
+"I’m not certain of my racial/ethnic ancestry",
+"Prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"1B. If you selected Multiracial/Polyethnic, please select all that apply.",
+[
+"Asian/Asian-American (Central Asian, East Asian, South Asian, Southeast Asian, Middle Eastern)",
+"South Asian/South Asian-American",
+"Black/African-American",
+"Indigenous/Native American",
+"Latinx/Hispanic",
+"Middle Eastern/North African",
+"Native Hawaiian/Pacific Islander",
+"White/Caucasian",
+"I’m not certain of my racial/ethnic ancestry",
+"I don't wish to answer"
+]
+],
+[
+"1C. If you prefer to self describe your race/ethnicity, please describe. Please leave blank if this does not apply.",
+[
+"I self describe as :"
+]
+],
+[
+"2. If you identify as LGBTQIA+, how do you identify [select all that apply]:",
+[
+"Asexual",
+"Bisexual",
+"Gay",
+"Intersex",
+"Lesbian",
+"Pansexual",
+"Queer",
+"Heterosexual",
+"Transgender",
+"Non-binary/Non-conforming",
+"Two-Spirit",
+"Prefer to self describe",
+"I don't wish to answer"
+]
+],
+[
+"4. Are you living with a disability (including but not limited to physical disabilities, neurodiversity, mental illness, learning disabilities, chronic illness)?",
+[
+"Currently living with a disability/disabilities",
+"Have lived with a disability/disabilities in the past",
+"Have not lived with a disability/disabilities",
+"I don't wish to answer"
+]
+],
+[
+"5. Have you now or in the past served in the U.S. Armed Forces (including the Reserves or National Guard)?",
+[
+"Prior Service in the U.S. Armed Forces Service including Reserves, National Guard and/or Veteran",
+"Current Active Duty U.S. Armed Forces",
+"No U.S. Armed Forces Service",
+"I don't wish to answer"
+]
+],
+[
+"14. If you attended a post-high school education program, did you or members of your household qualify for the G.I. Bill or other military-based aid (e.g. ROTC)?",
+[
+"Yes, my household qualified for the G.I. Bill or other military-based aid",
+"No, my household did not qualify for the G.I. Bill or other military-based aid",
+"I do not recall if my household qualified for the G.I. Bill or other military-based aid",
+"I don't wish to answer"
+]
+]
+]
