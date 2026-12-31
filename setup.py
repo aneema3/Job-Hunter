@@ -3,7 +3,7 @@ import json, os, shutil, socket, subprocess, sys, time, urllib.request, webbrows
 SRC = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, SRC); sys.dont_write_bytecode = True
 from base import places, service
 KEEP = ('base', 'parts', 'docs', 'run.py', 'setup.py', 'install.sh', 'install.ps1', 'START HERE.html', 'README.md', 'SETUP.md', 'PRIVACY.md', 'LICENSE', 'CONTRIBUTING.md')
-REST = ('tests', '.gitignore', '.github', '.DS_Store', '__pycache__', 'tools', 'store') # also in a download, but not needed to run
+REST = ('tests', '.gitignore', '.gitattributes', '.github', '.DS_Store', '__pycache__', 'tools', 'store') # also in a download, but not needed to run
 def ping(port):
     try:
         with urllib.request.urlopen(f'http://127.0.0.1:{port}/ping', timeout=2) as r: return json.load(r)

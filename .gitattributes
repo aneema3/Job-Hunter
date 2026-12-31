@@ -1,0 +1,3 @@
+# the same line endings everywhere: install.sh and the tests need them
+* text=auto eol=lf
+*.png binary

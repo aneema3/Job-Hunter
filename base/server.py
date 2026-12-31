@@ -1,5 +1,5 @@
 """The private page on this computer. Loads each part separately, so a broken part can't take the others down."""
-import html, importlib.util, json, os, re, secrets, shlex, sys, traceback
+import errno, html, importlib.util, json, os, re, secrets, shlex, socket, sys, threading, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 from . import places, service, terminal, update
@@ -131,6 +131,15 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e: traceback.print_exc(); self.reply(500, {'error': str(e) or type(e).__name__})
 
 class Server(ThreadingHTTPServer): request_queue_size = 128; daemon_threads = True; allow_reuse_address = os.name != 'nt'
+class Server6(Server): address_family = socket.AF_INET6
+def listen(p):
+    """Both of this computer's own addresses. Browsers try the second one first for localhost, and Windows makes them wait when nobody answers there."""
+    s = Server(('127.0.0.1', p), Handler)
+    try: t = Server6(('::1', p), Handler)
+    except OSError as e:
+        if e.errno in (errno.EADDRINUSE, 10048): s.server_close(); raise # another program has it, and localhost would lead there
+        return s # no IPv6 on this computer
+    threading.Thread(target=t.serve_forever, daemon=True).start(); return s
 def only_one():
     """Held until this process ends, so a second copy steps aside."""
     f = open(os.path.join(places.RUN, 'lock'), 'a+')
@@ -146,7 +155,7 @@ def main():
     ROUTES.update({('GET', '/api/status'): status, ('POST', '/api/autostart'): autostart, ('POST', '/api/run'): run, ('GET', '/api/ran'): lambda q: dict(code=terminal.result(q['name']), leaving=q['name'] == 'uninstall' and places.leaving())})
     update.start(ROUTES); load_parts(); port = places.settings().get('port', places.PORT)
     for p in [port] + [x for x in range(places.PORT, places.PORT + 30) if x != port]:
-        try: s = Server(('127.0.0.1', p), Handler); break
+        try: s = listen(p); break
         except OSError: continue # another program has this address; use the next one
     else: sys.exit('No free address was found.')
     if p != port: port = p; places.settings(port=p)

@@ -47,6 +47,10 @@ class Base(unittest.TestCase):
     def test_3c_steps(self): s = json.loads(req('GET', '/api/status', X_Job_Hunter=token())[1])['steps']; self.assertEqual([(x['title'], x['done']) for x in s], [('Connect your AI', False), ('Your profile', False), ('Job hunt', False), ('Add the extension', False), ('Good', True)])
     def test_4_docs(self):
         for p, w in (('/setup', 'Set up Job Hunter'), ('/privacy', 'What is stored')): self.assertIn(w, req('GET', p)[1]); self.assertNotIn('**', req('GET', p)[1])
+    def test_4b_both_addresses_of_this_computer(self):
+        import urllib.request; port = data('settings')['port']
+        for h in ('127.0.0.1', '[::1]'): self.assertEqual(json.load(urllib.request.urlopen(urllib.request.Request(f'http://{h}:{port}/ping', headers={'Host': f'localhost:{port}'}), timeout=5))['app'], 'job-hunter')
+        c = http.client.HTTPConnection('::1', port, timeout=5); c.request('GET', '/', headers={'Host': 'evil.example'}); self.assertEqual(c.getresponse().status, 403)
     def test_5_comes_back_after_a_crash(self):
         a = data('run/server')['pid']; os.kill(a, signal.SIGKILL); self.assertTrue(wait(lambda: data('run/server')['pid'] != a and req('GET', '/ping')[0] == 200))
     def test_5b_moves_when_its_address_is_taken(self):
