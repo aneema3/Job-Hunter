@@ -504,3 +504,5 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Live AI requests:** 79 of the 80 allowed.
 
 **Not proven:** real students, Codex for these sub-parts, and whether employers' own software counts the same way.
+
+**Found by the tests on GitHub:** in light mode the unselected "Cover letter" tab was slightly too faint (4.4, needs 4.5). It is darker now, and the page is checked in light and dark whatever the computer is set to. Three faults were in the tests, not the app: a page test on a Mac without a test browser, a letter test that relied on waiting times, and a script that left a file in the folder Job Hunter installs from.

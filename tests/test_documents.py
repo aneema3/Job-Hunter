@@ -222,7 +222,7 @@ class Files(unittest.TestCase):
         for n in (2, 3, 3, 3): self.a.tick(); self.t += 3700; self.a.tick(); self.assertEqual(len(bad), n)
     def test_a_letter_of_their_own_is_never_replaced(self): self.many(1); self.a.tick(); self.a.letteredit(dict(job='j0', text='Mine.')); server.OFFERS['tailor.ground'] = lambda i: dict(GROUND, key='k9'); self.a.tick(); self.assertEqual(self.a.kept('j0')['mine'], 'Mine.')
     def test_clicking_while_it_is_written(self):
-        self.many(1); real = self.ai; self.ai = lambda *a: time.sleep(.1) or real(*a); t = threading.Thread(target=self.a.tick); t.start(); time.sleep(.05); self.a.letter(dict(job='j0')); t.join(); self.settle(dict(job='j0')); time.sleep(.3); self.assertEqual(len(real.sent), 1)
+        self.many(1); real = self.ai; begun, clicked = threading.Event(), threading.Event(); self.ai = lambda *a: (begun.set(), clicked.wait(9)) and real(*a); t = threading.Thread(target=self.a.tick); t.start(); self.assertTrue(begun.wait(9)); self.a.letter(dict(job='j0')); clicked.set(); t.join(); self.settle(dict(job='j0')); time.sleep(.3); self.assertEqual(len(real.sent), 1)
     def test_damaged_or_missing_things(self):
         self.many(1); open_write(places.DATA + '/documents/auto.json', b'{"pause": "x", "tried": [1]}'); self.a = R.Documents(self.p); self.a.tick(); self.assertEqual(self.lettered(), ['j0']); server.OFFERS.pop('tailor.auto'); self.p.write('jobs', None); self.p.write('resumes', None); self.a.tick()
     # the student's own folder
