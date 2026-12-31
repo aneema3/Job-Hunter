@@ -40,6 +40,7 @@ chrome.runtime.onMessage.addListener((m, from, reply) => {
   })(), reply); return true;
 });
 chrome.runtime.onMessage.addListener((m, from) => { if (from?.id === chrome.runtime.id && from.tab && m?.ask === 'saved' && valid(link.port)) chrome.tabs.create({ url: `http://localhost:${link.port}/autofill#answers` }); }); // the panel's link to the remembered answers
+chrome.runtime.onMessage.addListener((m, from) => { if (from?.id === chrome.runtime.id && from.tab && m?.ask === 'once' && valid(link.port)) chrome.tabs.create({ url: `http://localhost:${link.port}/profile#answers.${/^[a-z]{1,20}$/.test(m.at) ? m.at : 'status'}` }); }); // and to the questions answered once
 chrome.runtime.onMessage.addListener((m, from, reply) => { // the small window under the button
   if (from?.id !== chrome.runtime.id || from.tab || m?.ask !== 'page' || from.url !== chrome.runtime.getURL('popup.html')) return;
   link.ask('page', { url: m.url }).then(reply, e => reply({ error: { message: e.message, kind: e.kind || 'failed' } })); return true;

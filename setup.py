@@ -1,5 +1,5 @@
 """Installs, updates or removes Job Hunter. Started by install.sh (Mac) or install.ps1 (Windows)."""
-import json, os, shutil, socket, sys, time, urllib.request, webbrowser
+import json, os, shutil, socket, subprocess, sys, time, urllib.request, webbrowser
 SRC = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, SRC); sys.dont_write_bytecode = True
 from base import places, service
 KEEP = ('base', 'parts', 'docs', 'run.py', 'setup.py', 'install.sh', 'install.ps1', 'START HERE.html', 'README.md', 'SETUP.md', 'PRIVACY.md', 'LICENSE')
@@ -63,12 +63,31 @@ def install():
     port = begin(); print('  2 of 3  Job Hunter started')
     url = f'http://localhost:{port}'; print(f'  3 of 3  Ready at {url}\n\nBookmark that page. You can close this window.')
     if not os.environ.get('JOBHUNTER_QUIET'): webbrowser.open(url)
+def unsaved(d):
+    """What a git project holds that is nowhere else, in plain words. Empty when everything is on its remote."""
+    def git(*a):
+        r = subprocess.run(['git', '-C', d, *a], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL); r.check_returncode(); return r.stdout.strip()
+    try:
+        if os.path.realpath(git('rev-parse', '--show-toplevel')) != os.path.realpath(d): raise OSError
+        out = ['changes that are not committed'] if git('status', '--porcelain') else []
+        if git('log', '--oneline', '-1', 'HEAD', '--branches', '--tags', '--not', '--remotes'): out.append('commits that are not pushed')
+        return out + (['stashed changes'] if git('stash', 'list') else [])
+    except (OSError, subprocess.SubprocessError): return ['a git history that could not be checked']
+def wipe(p):
+    def again(f, q, _): # git keeps read-only files, which Windows refuses to delete
+        try: os.chmod(q, 0o700); f(q)
+        except OSError: pass
+    try: shutil.rmtree(p, onerror=again) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
+    except OSError: pass
 def uninstall():
     H, note = places.HOME, lambda n, t='': os.path.isdir(places.RUN) and open(os.path.join(places.RUN, n), 'w').write(t)
-    source = os.path.exists(os.path.join(H, '.git')); saved = places.settings().get('saved')
-    print(f'This deletes the whole Job Hunter folder, with your profile, jobs and history:\n{H}\n')
+    code = unsaved(H) if os.path.exists(os.path.join(H, '.git')) else []; saved = places.settings().get('saved')
+    print(f'This deletes the whole Job Hunter folder, with the code, your profile, jobs and history:\n{H}\n')
     if saved: print(f'Your resumes and cover letters stay in:\n{saved}\n')
-    try: sure = input('Type UNINSTALL to delete it, or press Return to cancel: ').strip().upper() == 'UNINSTALL'
+    try:
+        sure = input('Type UNINSTALL to delete it, or press Return to cancel: ').strip().upper() == 'UNINSTALL'
+        if sure and code: # someone who works on Job Hunter: this may exist nowhere else
+            print(f'\nThe code has {" and ".join(code)}. Deleting it cannot be undone.'); sure = input('Type DELETE CODE to delete it anyway, or press Return to cancel: ').strip().upper() == 'DELETE CODE'
     except (EOFError, KeyboardInterrupt): sure = False
     if not sure: print('\nCancelled. Nothing was removed.'); note('uninstall.done', '0'); return
     if not ours(H) or inside(os.path.expanduser('~'), H): sys.exit(f'{H} does not look like Job Hunter. Nothing was removed.')
@@ -79,18 +98,13 @@ def uninstall():
         if os.path.exists(left): time.sleep(1); break
         time.sleep(.25)
     gone = os.path.exists(left); service.remove(); os.chdir(os.path.expanduser('~'))
-    if source: # someone who works on Job Hunter: the code may exist nowhere else
-        for d in (places.DATA, places.LOGS): shutil.rmtree(d, ignore_errors=True)
-        print(f'\nJob Hunter and your data were removed. The source code stays, because this folder is a git project:\n{H}')
-    else:
-        keep = os.path.realpath(saved) if saved and inside(saved, H) else None # can't normally happen: resumes are never lost
-        for n in os.listdir(H):
-            p = os.path.join(H, n)
-            if keep and inside(keep, p): continue
-            shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
-        try: os.rmdir(H)
-        except OSError: pass
-        print('\nJob Hunter was removed.' if not os.path.exists(H) else f'\nJob Hunter was removed, except for what is left in:\n{H}')
+    keep = os.path.realpath(saved) if saved and inside(saved, H) else None # can't normally happen: resumes are never lost
+    for n in os.listdir(H):
+        p = os.path.join(H, n)
+        if not (keep and inside(keep, p)): wipe(p)
+    try: os.rmdir(H)
+    except OSError: pass
+    print('\nJob Hunter was removed.' if not os.path.exists(H) else f'\nJob Hunter was removed, except for what is left in:\n{H}')
     print('The extension was removed from your browser. If you added it to another browser, remove it there too.' if gone else 'If the extension is still in your browser, remove “Job Hunter Autofill” at chrome://extensions.')
     if saved: print(f'\nYour resumes and cover letters are in:\n{saved}')
 if __name__ == '__main__': uninstall() if 'uninstall' in sys.argv else install()

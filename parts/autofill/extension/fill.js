@@ -17,6 +17,7 @@ const Fill = (() => {
   }
   /** Which choice is meant. Two that fit equally well count as none. */
   function pick(texts, any) {
+    if (Array.isArray(any) && any.some(x => typeof x === 'function')) { const i = pick(texts, any.filter(x => typeof x !== 'function')); return i >= 0 ? i : any.filter(x => typeof x === 'function').map(x => pick(texts, x)).find(i => i >= 0) ?? -1; } // the words first, then what looks for itself
     if (typeof any === 'function') { const i = any(texts); return Number.isInteger(i) && i >= 0 && i < texts.length ? i : -1; } // the answer looks at the choices itself
     const plain = s => norm(s).replace(/[^\p{L}\p{N}+#]+/gu, ' ').trim(), T = texts.map(plain), W = [].concat(any).filter(x => typeof x === 'string' && x).map(plain).filter(Boolean);
     for (const w of W) { const i = T.indexOf(w); if (i >= 0) return i; }
@@ -53,14 +54,16 @@ const Fill = (() => {
     for (const go of [() => { if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); mouse(control, 'pointerdown', 'mousedown'); if (control !== e || e.tagName !== 'INPUT') { mouse(control, 'pointerup', 'mouseup'); if (e.tagName !== 'INPUT') e.click(); } }, () => toggle && press(toggle), () => fire(e, 'keydown', KeyboardEvent, { key: 'ArrowDown', code: 'ArrowDown' }), () => e.tagName === 'INPUT' && e.click()]) { go(); if (await until(opened, 400)) return true; }
     return false;
   }
-  async function menu(f, any, search) { const r = await choose(f, any, search); return r === 'failed' && !read(f) ? choose(live(f) || f, any, search) : r; }
+  async function menu(f, any, search) { // on a slow page a list can open before it has its choices: tried once more
+    let r = await choose(f, any, search); if (['failed', 'unseen'].includes(r) && !read(f)) { if (r === 'unseen') await sleep(600); r = await choose(live(f) || f, any, search); } return r === 'unseen' ? 'nochoice' : r;
+  }
   async function choose(f, any, search) {
-    const e = f.els[0], had = read(f), input = e.tagName === 'INPUT'; await open(f, e); let o = null, still = [];
-    const look = () => { const O = optionsOf(f, e), i = pick(O.map(words), any); return i >= 0 ? O[i] : null; };
+    const e = f.els[0], had = read(f), input = e.tagName === 'INPUT'; await open(f, e); let o = null, still = [], seen = false;
+    const look = () => { const O = optionsOf(f, e), i = pick(O.map(words), any); seen ||= O.length > 0; return i >= 0 ? O[i] : null; };
     if (!search || !input) { const t = Date.now(); await until(() => optionsOf(f, e).length || input && Date.now() - t > 600 && !/loading|searching/i.test(f.box.innerText), 2500); still = optionsOf(f, e); o = look(); }
     if (!o && input && (search || typeof any !== 'function')) { type(e, search || [].concat(any)[0]); await sleep(150); if (e.getAttribute('aria-expanded') === 'false') await open(f, e); o = await until(look, still.length ? 800 : 5000, 80); }
     if (o) { await sleep(60); o = look() || o; press(o); if (await until(() => { const v = read(f); return v && v !== had; }, 1200)) { await sleep(60); shut(f, e); return 'filled'; } }
-    if (input && read(f) === clean(e.value)) type(e, ''); else if (input && e.value) type(e, ''); shut(f, e); return o ? 'failed' : 'nochoice';
+    if (input && read(f) === clean(e.value)) type(e, ''); else if (input && e.value) type(e, ''); shut(f, e); return o ? 'failed' : seen || search ? 'nochoice' : 'unseen';
   }
   async function pieces(f, a) { // a date typed month, day and year apart
     const [y, m, d] = (a.date || '').split('-'), V = f.els.map(e => /month/i.test(e.id) ? m : /day/i.test(e.id) ? !a.month && d : /year/i.test(e.id) ? a.year || y : ''); if (!V.every(Boolean)) return 'nochoice'; const good = x => x && x.els.length === V.length && x.els.every((e, i) => +e.value === +V[i]);

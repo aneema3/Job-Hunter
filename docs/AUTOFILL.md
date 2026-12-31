@@ -136,7 +136,7 @@ The student opens an application, the extension fills it in, and the student che
 - Sponsorship "Yes" means now or later. A question only about now stays empty.
 - "Protected veteran: No" doesn't answer "Are you a veteran?".
 - Not choosing Hispanic doesn't answer "Are you Hispanic?" with No.
-- "Asian" isn't turned into East or South Asian. Several races are ticked all together or not at all.
+- "Asian" becomes East, South, Southeast or Central Asian only when the person said which. Several races are ticked all together or not at all.
 - "Disability: No" also picks "No, I do not have a disability and have not had one in the past", as in the standard form.
 - Reversed questions ("Do you NOT need..."), two questions in one, and questions that say how to answer them stay empty.
 - A name with three full parts stays empty, because it can be split in more than one way.
@@ -497,3 +497,16 @@ What stays empty is mostly own words, pay, "How did you hear about us?", consent
 1. Add the extension, with the steps in Job Hunter, and see whether dragging the folder works.
 2. Apply to one real Greenhouse, Lever or Ashby job. Check that it becomes applied after Submit.
 3. Do one Workday application. Check the work and education entries and their dates most closely.
+
+## Questions answered once (0.10.0)
+650 public forms from 337 companies on Greenhouse, Ashby, Lever and Workable were read, 11,864 questions. Of the 9,709 short ones, a person who answered everything the profile asks now gets 70.7% filled, before 57.7%. Of the required ones 67.6%, before 58.8%. The rest is mostly experience with a certain tool, company-specific questions, consent, and own words.
+
+- The questions are on two screens of the profile. The dashboard reminds an existing user once, and the panel on a form shows "Answer once for every form" next to a question the profile could answer.
+- They count only for jobs in the United States. A label that names another country, or a well-known city abroad, stays empty.
+- Hispanic or Latino is "No" when race was given without it, because the profile asks for all that apply.
+- "Have you worked here before?" is "No" only when the person said every workplace is in the profile and none of them is in the question.
+- Living in the job's city answers "located in or willing to relocate", never "willing to relocate".
+- Pay is filled only in a box for yearly pay. Hourly, monthly and other currencies stay empty.
+- Never filled: non-compete, licenses to trade, relatives, criminal record, consent, exact age.
+- Choices are looked at when the list opens, not before: Greenhouse has none until then.
+- Not surveyed: Workday needs an account, SmartRecruiters and Rippling refuse automated browsers. The same answers are used there.

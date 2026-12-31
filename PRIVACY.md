@@ -23,7 +23,7 @@ This describes what version 0.9 really does. It is updated with every new part.
 
 PDF and Word files are made on your computer. For PDFs, your own Chrome or Edge is started invisibly with an empty profile. It can't see your browsing, and nothing is uploaded.
 
-Never sent: your answers about work authorization, sponsorship, gender, race, veteran status and disability. If your resume itself mentions one of these, that text is sent with the resume.
+Never sent: your answers to the form questions in your profile. That is work authorization, sponsorship, citizenship or visa status, moving, office work, age, driver’s license, how you hear about jobs, preferred name, desired pay, pronouns, gender, race, veteran status, disability, being transgender and sexual orientation. If your resume itself mentions one of these, that text is sent with the resume.
 
 ## What job sites receive
 - The job hunt opens public job boards from your computer, so they see your internet address, as with any website you visit.
@@ -50,6 +50,8 @@ The browser extension talks only to Job Hunter on this computer. Job Hunter answ
 
 One more entry lets Job Hunter start with your computer. On a Mac it is `~/Library/LaunchAgents/local.jobhunter.plist`. On Windows it is a startup entry for your account. Uninstalling removes it.
 
+**Form answers in your profile** are optional, except for work authorization and sponsorship. They stay on this computer, and are filled in only on application forms, where you see them before you submit.
+
 **Answers you give yourself** on a form are kept on this computer when they could be used again, such as "How many hours a week can you work?", and only for exactly the same question. Not kept: long texts, and questions about gender, race, disability, veteran status, visas, age, health, body measurements, criminal record, pay, relatives, or one company. It recognises these by their English words; answers on pages in another language aren't kept, but a mixed page could slip through. Look through them, change or delete them under **Saved answers** in the panel.
 
 **Jobs you applied to:** when a site confirms your application, or you click **I applied**, Job Hunter keeps the job, its company and address, and the date on this computer. If Job Hunter is closed, the extension keeps it until it runs again. **Undo** removes it.
@@ -63,4 +65,4 @@ One more entry lets Job Hunter start with your computer. On a Mac it is `~/Libra
 Job Hunter can only run commands that are written into it. It shows each one before it runs, and a website can't add its own.
 
 ## Delete everything
-Click **Uninstall** at the bottom of **Settings** and type `UNINSTALL`. This deletes the whole Job Hunter folder with all your data, and removes the extension from that browser. The folder with your resumes and cover letters stays. Delete it yourself if you don't want it.
+Click **Uninstall** at the bottom of **Settings** and type `UNINSTALL`. This deletes the whole Job Hunter folder with the code and all your data, and removes the extension from that browser. The folder with your resumes and cover letters stays. Delete it yourself if you don't want it.

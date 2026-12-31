@@ -84,6 +84,7 @@ function radar() {
 function care() { // only what needs the person
   const L = []; for (const x of T.steps) if (!x.done) L.push(['alert', x.title, x.note || 'Needs your attention', x.link || '/?step=' + x.part, 'Fix', true]);
   if (H.problem && !H.now) L.push(['alert', 'The last search failed', H.problem]); if (H.note && !H.now) L.push(['spark', 'Your AI is busy', H.note]); if (X.place && (!X.place.path || X.place.problem)) L.push(['folder', X.place.path ? 'Your resume folder' : 'Where should resumes be saved?', X.place.problem || 'They stay there, even if you uninstall Job Hunter.', '/hunt#folder', 'Choose', !!X.place.problem]);
+  if (X.ask > 0) L.push(['doc', 'Fill in more of every form', `${X.ask} question${X.ask === 1 ? '' : 's'} many forms ask. Answer once, or skip.`, '/profile#answers.status', 'Answer']);
   if (X.ext && !X.ext.seen) L.push(['puzzle', 'Autofill is off', 'Add the extension, and it fills in forms for you.', '/autofill', 'Add']);
   const q = quiet().length; if (q > 2) L.push(['clock', `${q} have been quiet for 3 weeks`, 'Most employers never reply. It isn’t about you.', '#progress', 'See']);
   const w = box('care'); w.append(...L.slice(0, 3).map(([i, t, p, h, a, bad]) => { const e = box('ask' + (bad ? ' bad' : ''), icon(i), box('', el('b', '', t), el('p', 'mute', p))); if (h) e.append(link(a, 'small', h)); return e; })); return L.length ? w : '';
@@ -169,7 +170,7 @@ let down = false, held = false; // nothing is redrawn between pressing and letti
 for (const [e, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) addEventListener(e, () => { if (v) down = true; else setTimeout(() => { down = false; if (held) { held = false; redraw(); } }, 60); }, true);
 function draw() { last = print(); calmed = still(); page.classList.toggle('still', !first); page.dataset.view = view; page.replaceChildren(...VIEWS[view][2]().filter(Boolean)); document.title = VIEWS[view][0] + ' · Job Hunter'; document.querySelectorAll('.bar a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); }
 function go() { const v = where(); if (v === view) return; const f = () => { view = v; first = true; draw(); first = false; scrollTo(0, 0); }; if (document.startViewTransition && !calm() && view) { const t = document.startViewTransition(f); for (const p of [t.ready, t.finished]) p.catch(() => {}); } else f(); }
-const still = () => JSON.stringify([H.last, H.note, H.problem, D, H.jobs.map(j => [j.id, j.score, j.hidden, j.resume])]); let calmed = '';
+const still = () => JSON.stringify([X, H.last, H.note, H.problem, D, H.jobs.map(j => [j.id, j.score, j.hidden, j.resume])]); let calmed = '';
 const print = () => JSON.stringify([H.now, H.last, H.note, H.problem, D, H.jobs.map(j => [j.id, j.score, j.hidden, j.resume])]);
 async function again() { await refresh(); if (print() !== last) redraw(); }
 const name = e => e && [e.closest('[data-app]')?.dataset.app, e.getAttribute('aria-label') || e.textContent].join('|');
@@ -186,5 +187,5 @@ export default async function (m, status) {
   T = status; main = m; document.head.append(html('<link rel="stylesheet" href="/parts/dashboard/board.css">')); document.body.classList.add('free', 'dash'); try { later = new Set(JSON.parse(sessionStorage.getItem('later')) || []); } catch { /* storage is off */ }
   for (const i of ['title', 'sub', 'box', 'steps']) document.getElementById(i)?.remove(); main.classList.add('board'); page = el('div'); page.id = 'page'; const n = el('nav', 'bar'), a = el('a', 'home'); n.setAttribute('aria-label', 'Dashboard'); a.href = '#today'; a.append(html(LOGO), el('b', '', 'Job Hunter')); const g = box('go'); for (const [k, [t, i]] of Object.entries(VIEWS)) { const x = put(el('a'), icon(i), el('span', '', t)); x.href = '#' + k; g.append(x); } n.append(a, g); document.body.prepend(n); main.append(page);
   await refresh(); addEventListener('hashchange', go); addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); go(); timer = setTimeout(poll, H.now ? 1500 : 15000);
-  Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state')]).then(([p, e, t]) => { X = { place: p, ext: e, auto: t?.auto?.on }; if (view === 'today' || view === 'settings') redraw(); });
+  Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common')]).then(([p, e, t, c]) => { X = { place: p, ext: e, auto: t?.auto?.on, ask: c?.left }; if (view === 'today' || view === 'settings') redraw(); });
 }

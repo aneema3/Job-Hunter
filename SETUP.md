@@ -42,7 +42,7 @@ After about a minute you see the resume on the right and the reasons on the left
 ## Later
 - **Update:** download the new ZIP, open its **START HERE** and run the command once. Your setup and data stay. **START HERE** only asks for the command when its folder has a newer version than the one installed.
 - **The extension** updates itself. Leave Developer mode on: without it, the browser turns the extension off.
-- **Uninstall:** click **Uninstall** at the bottom of **Settings**. Type `UNINSTALL` to confirm. The whole Job Hunter folder is deleted, with your data and the extension, and the extension is removed from that browser. Only the folder with your resumes stays. If you added the extension to a second browser, remove it there at `chrome://extensions`.
+- **Uninstall:** click **Uninstall** at the bottom of **Settings**. Type `UNINSTALL` to confirm. The whole Job Hunter folder is deleted, with the code, your data and the extension, and the extension is removed from that browser. Only the folder with your resumes stays. If you added the extension to a second browser, remove it there at `chrome://extensions`.
 
 ## Adding a company or a job
 Click **Add a job** under **Jobs** and paste a link. It is checked before anything is saved, and you see what was found first.

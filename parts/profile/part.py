@@ -22,6 +22,8 @@ FACTS = ('The material is one person’s rough notes about a job or project they
 NEED = dict(name='Full name', email='Email', phone='Phone', city='City', state='State')
 ANSWERS = dict(authorized=('Yes', 'No'), sponsorship=('Yes', 'No'))
 
+COMMON = ('status', 'onsite', 'relocate', 'adult', 'before', 'heard', 'pronouns', 'gender', 'race', 'veteran', 'disability') # optional, and asked by many forms
+
 def missing(s):
     """What still has to be filled in, in page order. The page highlights exactly these."""
     c, out = s.get('contact') or {}, []; add = lambda at, label: out.append(dict(at=at, label=label)); has = lambda o, k: bool(str(o.get(k) or '').strip())
@@ -105,5 +107,7 @@ def start(part):
         s = state(); r = tell(s); n = len(r['missing']); begun = bool(s.get('resume') or s.get('typed'))
         if r['ready']: return dict(done=True, note=s['contact']['name'], action='Edit', link='/profile')
         return dict(done=False, link='/profile', action='Continue' if begun else 'Start', note='Add your resume and most of it fills itself in.' if not begun else f"{n} {'thing' if n == 1 else 'things'} left" if n else 'Check it and confirm.')
-    part.step(20, 'Your profile', step); part.route('GET', 'form', lambda _: (lambda s: dict(form=s, **tell(s)))(state()))
+    def common(_): # said once on the dashboard, until they have been through these questions
+        s = state(); a = s.get('answers') or {}; return dict(left=0 if s.get('asked') or not tell(s)['ready'] else sum(not a.get(k) for k in COMMON))
+    part.route('GET', 'common', common); part.step(20, 'Your profile', step); part.route('GET', 'form', lambda _: (lambda s: dict(form=s, **tell(s)))(state()))
     for n, f in dict(save=save, open=opened, scan=scan, read=read, facts=facts).items(): part.route('POST', n, f)

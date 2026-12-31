@@ -1,7 +1,7 @@
 {
  "manifest_version": 3,
  "name": "Job Hunter Autofill",
- "version": "0.9.0",
+ "version": "0.10.0",
  "description": "Fills in job applications from your own Job Hunter on this computer. You check and submit.",
  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoE/Lb2oQjfM1H7sY5ZhGMjUmg4ahsSkPpK8KQZ8+CJWnr/U+jhwOvAiz3d8XCsT/Y9ENMzsK6S8OuRisv6iCQ5GsMrR+9NprJFEzy9z/41ipvSOLLw6BHvUVRKeIz1G4sZDuXJpvKFbTQrpQO7wAv2k/Tl4ERRs6PSVNkj0Q0Ki4yimcvaqAyGcsuYrLYepxTGMOZ01AAXvsInUrftoG2xbtf0kS34RtQZMjju76iORnYvlgk8lz0wrhk5QIiBm2Yn3XZJEVX70rIfu2HEJSxIR047vmq7295tGlIuNiZlUsSjrj9FTu3+Kmr7Ek+oNWcjP87Q+EvZT6l9nxzXH+IQIDAQAB",
  "minimum_chrome_version": "120",
