@@ -1,0 +1,105 @@
+{
+ "job": {
+  "id": "greenhouse:northwindmaps:4512001",
+  "kind": "greenhouse",
+  "board": "northwindmaps",
+  "company": "Northwind Maps",
+  "title": "Product Marketing Intern",
+  "places": [
+   "New York, NY"
+  ],
+  "remote": false,
+  "url": "https://job-boards.greenhouse.io/northwindmaps/jobs/4512001",
+  "autofill": true,
+  "score": 92,
+  "why": "You grew a student marketplace and tracked which posts brought sign-ups.",
+  "gap": "Paid ads",
+  "text": "Northwind Maps makes maps for people who walk, bike and take the train. We're looking for a Product Marketing Intern to join our small marketing team in New York for summer 2027.\nWhat you'll do\n- Write launch emails, social posts and landing page copy for new features\n- Track which channels bring sign-ups and share what you learn each week\n- Talk with users and turn what they say into clear messages\nWhat we're looking for\n- Working toward a bachelor's degree, graduating in 2027 or later\n- Clear, concise writing\n- Experience growing an audience on social media\n- Comfortable working with data to measure campaigns\n- Nice to have: experience with a website builder, HTML or React\n- Nice to have: experience with paid ads"
+ },
+ "profile": {
+  "contact": {
+   "name": "Maya Okonkwo",
+   "email": "maya@example.com",
+   "phone": "510-555-0134",
+   "city": "Oakland",
+   "state": "CA",
+   "linkedin": "linkedin.com/in/maya"
+  },
+  "education": [
+   {
+    "school": "Bay College",
+    "degree": "Bachelor of Science",
+    "field": "Marketing",
+    "start": "Aug 2023",
+    "end": "May 2027",
+    "main": true
+   }
+  ],
+  "work": [
+   {
+    "title": "Marketing Intern",
+    "org": "Lumen Clinics",
+    "place": "Oakland, CA",
+    "start": "May 2026",
+    "end": "Aug 2026",
+    "main": true,
+    "points": [
+     "Wrote the launch email for online booking that 1,200 patients received; 31% opened it.",
+     "Built the landing page for online booking in React, now used by 40 clinics.",
+     "Interviewed 15 patients and turned their questions into the help page."
+    ]
+   },
+   {
+    "title": "Barista",
+    "org": "Corner Cafe",
+    "place": "Oakland, CA",
+    "start": "Sep 2024",
+    "end": "Apr 2026",
+    "points": [
+     "Served about 150 customers a shift and trained four new baristas."
+    ]
+   }
+  ],
+  "projects": [
+   {
+    "name": "Campus Market",
+    "tools": [
+     "Instagram",
+     "Google Sheets",
+     "React"
+    ],
+    "points": [
+     "Grew a student marketplace from 0 to 900 members in one term.",
+     "Posted 14 times a week on Instagram and tracked which posts brought sign-ups.",
+     "Doubled weekly sign-ups after moving posts to the evening."
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "group": "Marketing",
+    "items": [
+     "Email campaigns",
+     "Social media",
+     "Copywriting",
+     "User interviews"
+    ]
+   },
+   {
+    "group": "Tools",
+    "items": [
+     "Google Analytics",
+     "Google Sheets",
+     "Canva",
+     "React",
+     "HTML"
+    ]
+   }
+  ],
+  "extras": [
+   "Spanish, fluent"
+  ],
+  "resume": true,
+  "saved": 1
+ }
+}

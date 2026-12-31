@@ -1,12 +1,12 @@
 // Passes questions from an application page on to Job Hunter. It keeps no answers.
 import { Link, valid } from './link.js';
 import { Update } from './update.js';
-const ASK = new Set(['find', 'fill', 'file', 'recall', 'remember', 'draft']), MORE = ['what', 'key', 'label', 'value', 'question', 'limit', 'note', 'go'], version = chrome.runtime.getManifest().version, get = async k => (await chrome.storage.local.get(k))[k];
+const ASK = new Set(['find', 'fill', 'file', 'recall', 'remember', 'draft']), MORE = ['what', 'key', 'label', 'value', 'question', 'limit', 'note', 'go'], version = chrome.runtime.getManifest().version, store = 'update_url' in chrome.runtime.getManifest(), get = async k => (await chrome.storage.local.get(k))[k];
 const set = async o => { const gone = Object.keys(o).filter(k => o[k] == null); if (gone.length) await chrome.storage.local.remove(gone); await chrome.storage.local.set(Object.fromEntries(Object.entries(o).filter(([, v]) => v != null))); };
 const update = new Update({ version, get, set, reload: () => chrome.runtime.reload(), tabs: async () => (await chrome.tabs.query({})).map(t => t.id), open: id => chrome.tabs.reload(id),
   busy: id => Promise.race([chrome.tabs.sendMessage(id, { ask: 'busy' }), new Promise(r => setTimeout(r, 500, false))]) });
 const link = new Link({ fetch: (...a) => fetch(...a), version, get: () => get('port'), set: port => set({ port }), more: async () => await update.stuck() ? { stuck: true } : {} });
-async function check(current, tab) { const r = await update.check(current, tab); if (r === 'stuck' && !link.told) { link.told = true; await link.meet(link.port); } return r; } // so Job Hunter's page can say it
+async function check(current, tab) { if (store) return 'fine'; /* the Web Store keeps that copy up to date */ const r = await update.check(current, tab); if (r === 'stuck' && !link.told) { link.told = true; await link.meet(link.port); } return r; } // so Job Hunter's page can say it
 const where = (at, url) => { try { return typeof at === 'string' && new URL(at).origin === new URL(url).origin ? at : url; } catch { return url; } }; // a site can move to another job without reloading, and then the browser still gives the old address
 const leave = () => { if (link.hello?.leave !== true) return false; setTimeout(() => chrome.management.uninstallSelf(), 300); return true; }; // Job Hunter was uninstalled; only it can say so, not a page
 const wake = () => link.find().then(() => { if (leave()) return; flush(); return check(link.hello.current); }).catch(() => {}); // Job Hunter may be closed

@@ -98,7 +98,12 @@ class Setup(Served):
         super().setUp(); f = places.DATA + '/autofill/state.json'; os.path.exists(f) and os.remove(f); self.a = self.m.Autofill(self.p); self.step = lambda: server.STEPS['autofill'][2]()
         self.m.start(self.p)
     def page(self, path='state', body=None): s, t, _ = self.raw('POST' if body is not None else 'GET', '/api/autofill/' + path, body, {'X-Job-Hunter': server.TOKEN}); return s, json.loads(t)
-    def test_before_it_is_added(self): s = self.page()[1]; self.assertEqual((s['seen'], s['id'], s['current'], s['skip']), (None, extension_id(), manifest()['version'], False)); self.assertEqual(s['path'], EXT); self.assertTrue(os.path.isfile(s['path'] + '/manifest.json')); x = self.step(); self.assertEqual((x['done'], x['link']), (False, '/autofill'))
+    def test_before_it_is_added(self): s = self.page()[1]; self.assertEqual((s['seen'], s['ids'], s['store'], s['current'], s['skip']), (None, sorted(self.m.IDS), self.m.STORE if self.m.LISTED else '', manifest()['version'], False)); self.assertEqual(s['path'], EXT); self.assertTrue(os.path.isfile(s['path'] + '/manifest.json')); x = self.step(); self.assertEqual((x['done'], x['link']), (False, '/autofill'))
+    def test_the_store_copy_is_let_in_too(self):
+        i = 'b' * 32; old = self.m.IDS, self.m.STORE, self.m.LISTED; self.assertEqual(self.ask('hello', dict(version='1'), origin='chrome-extension://' + i)[0], 403)
+        try: self.m.IDS, self.m.STORE, self.m.LISTED = old[0] | {i}, i, True; self.m.start(self.p); self.assertEqual(self.ask('hello', dict(version='1'), origin='chrome-extension://' + i)[0], 200); self.assertEqual(self.ask('hello', dict(version='1'))[0], 200); s = self.page()[1]; self.assertEqual((s['store'], len(s['ids'])), (i, 2))
+        finally: self.m.IDS, self.m.STORE, self.m.LISTED = old; self.m.start(self.p)
+    def test_the_icons_are_there(self): struct = __import__("struct"); [self.assertEqual(struct.unpack('>II', open(EXT + '/' + p, 'rb').read(24)[16:]), (int(n), int(n))) for n, p in manifest()['icons'].items()]
     def test_it_notices_the_extension(self): self.ask('hello', dict(version='0.6.1')); s = self.page()[1]['seen']; self.assertEqual((s['version'], s['stuck']), ('0.6.1', False)); self.assertAlmostEqual(s['when'], __import__('time').time(), delta=5); self.assertTrue(self.step()['done'])
     def test_it_remembers_after_a_restart(self): self.ask('hello', dict(version='0.6.1')); self.m.start(self.p); self.assertTrue(self.step()['done']); self.assertTrue(self.page()[1]['seen'])
     def test_only_the_extension_can_say_it_is_there(self): self.ask('hello', dict(version='1'), origin='https://evil.example'); self.assertIsNone(self.page()[1]['seen'])

@@ -8,7 +8,8 @@ EXT = os.path.join(HERE, 'extension')
 def manifest():
     with open(os.path.join(EXT, 'manifest.json'), encoding='utf-8') as f: return json.load(f)
 def own_id(key): return ''.join(chr(97 + int(c, 16)) for c in hashlib.sha256(base64.b64decode(key)).hexdigest()[:32]) # how Chrome works out an extension's id
-IDS = {own_id(manifest()['key'])} # the Web Store's id is added here at release, if it is another one
+STORE, LISTED = '', False # the id the Chrome Web Store gives the extension, and whether people can get it there. Then setup offers Add to Chrome
+IDS = {own_id(manifest()['key'])} | ({STORE} if STORE else set())
 
 class Autofill:
     def __init__(self, part):
@@ -149,7 +150,7 @@ class Autofill:
         with self.lock: self.drafts[k] = x
 
     # setup
-    def state(self, _=None): return dict(seen=self.seen, skip=self.skipped, id=min(IDS), path=EXT, current=manifest()['version'])
+    def state(self, _=None): return dict(seen=self.seen, skip=self.skipped, ids=sorted(IDS), store=STORE if LISTED else '', path=EXT, current=manifest()['version'])
     def skip(self, _=None):
         with self.lock: self.skipped = True; self.save()
         return self.state()

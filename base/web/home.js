@@ -3,13 +3,13 @@ import { address, foot, load, strip } from '/web/steps.js';
 const $ = i => document.getElementById(i), ask = new URLSearchParams(location.search), btn = (t, c, f) => { const b = el('button', 'btn ' + c, t); b.type = 'button'; b.onclick = f; return b; };
 let gone = false; const say = (t, p) => { $('title').textContent = t; $('sub').textContent = p; document.title = t + ' · Job Hunter'; };
 function uninstall(s) {
-  const c = s.commands.uninstall, msg = el('p', 'mute'); let going = false; const acts = el('div', 'acts'), no = btn('Cancel', '', () => location.assign('/')); msg.setAttribute('role', 'status'); say(c.title, c.explain); let id; call('autofill/state').then(r => { id = r.id; }).catch(() => {});
+  const c = s.commands.uninstall, msg = el('p', 'mute'); let going = false; const acts = el('div', 'acts'), no = btn('Cancel', '', () => location.assign('/')); msg.setAttribute('role', 'status'); say(c.title, c.explain); let ids = []; call('autofill/state').then(r => { ids = r.ids; }).catch(() => {});
   const run = btn('Open terminal and run', 'pri', async () => {
     run.disabled = true; msg.textContent = 'Continue in the terminal window.'; const t0 = Date.now();
     try { await call('run', { name: 'uninstall' }); } catch { msg.textContent = 'The terminal could not be opened. You can copy the command above and run it yourself.'; run.disabled = false; return; }
     const watch = async () => {
       let r; try { r = await call('ran?name=uninstall'); } catch { if (going) { gone = true; $('down').hidden = true; $('box').hidden = true; say('Job Hunter was removed', 'Your resumes stay in their own folder. You can close this page.'); } return; }
-      if (r.leaving && !going) { going = true; msg.textContent = 'Removing…'; run.hidden = no.hidden = true; try { if (id) globalThis.chrome?.runtime?.sendMessage(id, { ask: 'here' }, () => void chrome.runtime.lastError); } catch { /* not in this browser */ } } // the extension asks Job Hunter itself, and then goes
+      if (r.leaving && !going) { going = true; msg.textContent = 'Removing…'; run.hidden = no.hidden = true; try { for (const id of ids) globalThis.chrome?.runtime?.sendMessage(id, { ask: 'here' }, () => void chrome.runtime.lastError); } catch { /* not in this browser */ } } // the extension asks Job Hunter itself, and then goes
       if (r.code === null) { if (Date.now() - t0 < 9e5) setTimeout(watch, 1000); return; } run.disabled = false; no.textContent = 'Back'; msg.textContent = r.code ? 'That did not finish. The terminal window says why.' : 'Cancelled. Nothing was removed.'; }; watch(); // if it still answers, it was not removed
   });
   acts.append(run, no); $('box').append(el('pre', '', c.command), acts, msg); $('box').hidden = false;

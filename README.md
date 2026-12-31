@@ -1,13 +1,50 @@
 # Job Hunter
 
-Finds jobs that fit you, writes a resume for each one, and fills in the application. You review it and press Submit.
+Finds jobs that fit you, writes a resume for each one, and fills in the application. You check it and press Submit.
 
-It runs on your own computer, with your own Claude Code or Codex. There are no accounts and no API keys.
+Free, for Mac and Windows. It runs on your own computer with the Claude Code or Codex you already have: no account, no API key.
 
-**In development.** So far it installs, connects your AI, builds your profile from your resume, finds jobs that fit it, writes a resume for each one, and makes the PDF, Word file and cover letter. Autofill comes next.
+![The dashboard with the best job to apply to next](docs/pictures/today.png)
 
-Jobs come from public job boards on Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Rippling and Workday, from Himalayas, Remotive, Jobicy, Remote OK and We Work Remotely, and from any company you add. LinkedIn is never read.
+## Install
+
+1. Download [**Job-Hunter.zip**](https://github.com/aneema3/Job-Hunter/releases/latest/download/Job-Hunter.zip) and unzip it.
+2. Open **START HERE** and run the one command it shows.
+
+The page that opens takes you through the rest. More in [SETUP.md](SETUP.md).
+
+You need Claude Code with a paid Claude plan, or Codex with a ChatGPT account, and Chrome, Edge or Brave.
+
+## What it does
+
+**Finds jobs.** It looks through public job boards every few hours and keeps the ones that fit your roles, places and visa situation. Your AI scores them against your profile.
+
+**Writes a resume for each job.** One page, only from facts you gave it, with the reason for every line. You get PDF and Word, and a cover letter.
+
+![A resume next to the reasons for each choice](docs/pictures/resume.png)
+
+**Fills in the form.** A browser extension fills in your details and attaches the right resume. It never submits, and leaves consent boxes and what it doesn't know to you.
+
+![An application form that was filled in, with a panel that lists what is left](docs/pictures/form.png)
+
+**Keeps track.** What you applied to, how far each one got, and a weekly goal.
+
+The person in these pictures is made up.
+
+## Your data
+
+Everything stays in one folder on your computer. Your profile goes to one place, the AI you connect. [PRIVACY.md](PRIVACY.md) lists exactly what is sent and what never is.
+
+## Where jobs come from
+
+Public job boards of companies on Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Rippling and Workday, and any company you add. Remote jobs come from [Himalayas](https://himalayas.app), [Remotive](https://remotive.com), [Jobicy](https://jobicy.com) and [Remote OK](https://remoteok.com), each with a link back. LinkedIn is never read.
+
+Job Hunter is not affiliated with these sites, or with Anthropic or OpenAI.
+
+## License
+
+[AGPL-3.0](LICENSE). You can use, change and share it. If you pass on a changed version, or let people use one over a network, you must give them its source code under the same license.
 
 PDFs are read with Mozilla's pdf.js (Apache 2.0, license in `parts/profile/web/pdf`).
 
-To install, open **START HERE.html**. See [SETUP.md](SETUP.md) and [PRIVACY.md](PRIVACY.md).
+[Contributing](CONTRIBUTING.md)

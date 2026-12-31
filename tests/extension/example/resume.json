@@ -1,0 +1,755 @@
+{
+ "id": "greenhouse:northwindmaps:4512001",
+ "job": {
+  "id": "greenhouse:northwindmaps:4512001",
+  "company": "Northwind Maps",
+  "title": "Product Marketing Intern",
+  "url": "https://job-boards.greenhouse.io/northwindmaps/jobs/4512001",
+  "places": [
+   "New York, NY"
+  ],
+  "type": "",
+  "text": "Northwind Maps makes maps for people who walk, bike and take the train. We're looking for a Product Marketing Intern to join our small marketing team in New York for summer 2027.\nWhat you'll do\n- Write launch emails, social posts and landing page copy for new features\n- Track which channels bring sign-ups and share what you learn each week\n- Talk with users and turn what they say into clear messages\nWhat we're looking for\n- Working toward a bachelor's degree, graduating in 2027 or later\n- Clear, concise writing\n- Experience growing an audience on social media\n- Comfortable working with data to measure campaigns\n- Nice to have: experience with a website builder, HTML or React\n- Nice to have: experience with paid ads"
+ },
+ "problem": null,
+ "brief": {
+  "title": "Product Marketing Intern",
+  "who": "A student working toward a bachelor's degree who writes clearly, has grown a social media audience and is comfortable using data to measure campaigns, to support product marketing as an intern in summer 2027.",
+  "requirements": [
+   {
+    "id": "r1",
+    "text": "Working toward a bachelor's degree, graduating in 2027 or later",
+    "must": true,
+    "kind": "education"
+   },
+   {
+    "id": "r2",
+    "text": "Clear, concise writing",
+    "must": true,
+    "kind": "skill"
+   },
+   {
+    "id": "r3",
+    "text": "Experience growing an audience on social media",
+    "must": true,
+    "kind": "experience"
+   },
+   {
+    "id": "r4",
+    "text": "Comfortable working with data to measure campaigns",
+    "must": true,
+    "kind": "skill"
+   },
+   {
+    "id": "r5",
+    "text": "experience with a website builder, HTML or React",
+    "must": false,
+    "kind": "experience"
+   },
+   {
+    "id": "r6",
+    "text": "experience with paid ads",
+    "must": false,
+    "kind": "experience"
+   }
+  ],
+  "keywords": [
+   {
+    "term": "social media",
+    "must": true
+   },
+   {
+    "term": "data",
+    "must": true
+   },
+   {
+    "term": "campaigns",
+    "must": true
+   },
+   {
+    "term": "writing",
+    "must": true
+   },
+   {
+    "term": "Product Marketing",
+    "must": false
+   },
+   {
+    "term": "launch emails",
+    "must": false
+   },
+   {
+    "term": "social posts",
+    "must": false
+   },
+   {
+    "term": "landing page copy",
+    "must": false
+   },
+   {
+    "term": "sign-ups",
+    "must": false
+   },
+   {
+    "term": "channels",
+    "must": false
+   },
+   {
+    "term": "messages",
+    "must": false
+   },
+   {
+    "term": "website builder",
+    "must": false
+   },
+   {
+    "term": "HTML",
+    "must": false
+   },
+   {
+    "term": "React",
+    "must": false
+   },
+   {
+    "term": "paid ads",
+    "must": false
+   }
+  ],
+  "duties": [
+   "Write launch emails, social posts and landing page copy for new features",
+   "Track which channels bring sign-ups and share what you learn each week",
+   "Talk with users and turn what they say into clear messages"
+  ],
+  "key": "7e8924e86b202d2034e7"
+ },
+ "draft": {
+  "key": "faa1a57dfc2413ec023e 1 7e8924e86b202d2034e7",
+  "content": {
+   "pages": 1,
+   "summary": {
+    "id": "L1",
+    "text": "Marketing student graduating May 2027 who grew a student marketplace from 0 to 900 members, tracked which Instagram posts brought sign-ups, and wrote a patient launch email as a Marketing Intern.",
+    "facts": [
+     "E1",
+     "P1.1",
+     "P1.2",
+     "W1",
+     "W1.1"
+    ]
+   },
+   "education": [
+    {
+     "id": "E1",
+     "school": "Bay College",
+     "degree": "Bachelor of Science",
+     "field": "Marketing",
+     "start": "Aug 2023",
+     "end": "May 2027",
+     "gpa": "",
+     "place": ""
+    }
+   ],
+   "work": [
+    {
+     "id": "W1",
+     "title": "Marketing Intern",
+     "org": "Lumen Clinics",
+     "place": "Oakland, CA",
+     "start": "May 2026",
+     "end": "Aug 2026",
+     "points": [
+      {
+       "id": "L2",
+       "text": "Wrote the launch email for online booking, received by 1,200 patients with a 31% open rate",
+       "facts": [
+        "W1.1"
+       ]
+      },
+      {
+       "id": "L3",
+       "text": "Interviewed 15 patients and turned their questions into the help page",
+       "facts": [
+        "W1.3"
+       ]
+      },
+      {
+       "id": "L4",
+       "text": "Built the online booking landing page in React, now used by 40 clinics",
+       "facts": [
+        "W1.2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "title": "Barista",
+     "org": "Corner Cafe",
+     "place": "Oakland, CA",
+     "start": "Sep 2024",
+     "end": "Apr 2026",
+     "points": [
+      {
+       "id": "L5",
+       "text": "Served about 150 customers a shift and trained four new baristas",
+       "facts": [
+        "W2.1"
+       ]
+      }
+     ]
+    }
+   ],
+   "projects": [
+    {
+     "id": "P1",
+     "name": "Campus Market",
+     "link": "",
+     "start": "",
+     "end": "",
+     "points": [
+      {
+       "id": "L6",
+       "text": "Grew a student marketplace from 0 to 900 members in one term",
+       "facts": [
+        "P1.1"
+       ]
+      },
+      {
+       "id": "L7",
+       "text": "Posted 14 times a week on Instagram and tracked which posts brought sign-ups",
+       "facts": [
+        "P1.2"
+       ]
+      },
+      {
+       "id": "L8",
+       "text": "Doubled weekly sign-ups after moving posts to the evening",
+       "facts": [
+        "P1.3"
+       ]
+      }
+     ],
+     "tools": [
+      "Instagram",
+      "Google Sheets",
+      "React"
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "group": "Marketing",
+     "items": [
+      "Social media",
+      "Email campaigns",
+      "Copywriting",
+      "User interviews"
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      "Google Analytics",
+      "Google Sheets",
+      "React",
+      "HTML",
+      "Canva"
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "id": "X1",
+     "text": "Spanish, fluent"
+    }
+   ],
+   "order": [
+    "summary",
+    "education",
+    "work",
+    "projects",
+    "skills",
+    "extras"
+   ]
+  },
+  "fixes": [],
+  "facts": {
+   "E1": "Bachelor of Science, Marketing, Bay College, Aug 2023 to May 2027",
+   "W1": "Marketing Intern, Lumen Clinics, May 2026 to Aug 2026",
+   "W1.1": "Wrote the launch email for online booking that 1,200 patients received; 31% opened it.",
+   "W1.2": "Built the landing page for online booking in React, now used by 40 clinics.",
+   "W1.3": "Interviewed 15 patients and turned their questions into the help page.",
+   "W2": "Barista, Corner Cafe, Sep 2024 to Apr 2026",
+   "W2.1": "Served about 150 customers a shift and trained four new baristas.",
+   "P1": "Campus Market",
+   "P1.t": "Tools used: Instagram, Google Sheets, React",
+   "P1.1": "Grew a student marketplace from 0 to 900 members in one term.",
+   "P1.2": "Posted 14 times a week on Instagram and tracked which posts brought sign-ups.",
+   "P1.3": "Doubled weekly sign-ups after moving posts to the evening.",
+   "S1": "Marketing: Email campaigns, Social media, Copywriting, User interviews",
+   "S2": "Tools: Google Analytics, Google Sheets, Canva, React, HTML",
+   "X1": "Spanish, fluent"
+  },
+  "posting": "7e8924e86b202d2034e7",
+  "given": true,
+  "profile": "faa1a57dfc2413ec023e"
+ },
+ "done": {
+  "key": "faa1a57dfc2413ec023e 1 7e8924e86b202d2034e7",
+  "content": {
+   "pages": 1,
+   "summary": {
+    "id": "L1",
+    "text": "Marketing student graduating May 2027 who grew a student marketplace from 0 to 900 members, tracked which Instagram posts brought sign-ups, and wrote a patient launch email as a Marketing Intern.",
+    "facts": [
+     "E1",
+     "P1.1",
+     "P1.2",
+     "W1",
+     "W1.1"
+    ]
+   },
+   "education": [
+    {
+     "id": "E1",
+     "school": "Bay College",
+     "degree": "Bachelor of Science",
+     "field": "Marketing",
+     "start": "Aug 2023",
+     "end": "May 2027",
+     "gpa": "",
+     "place": ""
+    }
+   ],
+   "work": [
+    {
+     "id": "W1",
+     "title": "Marketing Intern",
+     "org": "Lumen Clinics",
+     "place": "Oakland, CA",
+     "start": "May 2026",
+     "end": "Aug 2026",
+     "points": [
+      {
+       "id": "L2",
+       "text": "Wrote the launch email for online booking, received by 1,200 patients with a 31% open rate",
+       "facts": [
+        "W1.1"
+       ]
+      },
+      {
+       "id": "L3",
+       "text": "Interviewed 15 patients and turned their questions into the help page",
+       "facts": [
+        "W1.3"
+       ]
+      },
+      {
+       "id": "L4",
+       "text": "Built the online booking landing page in React, now used by 40 clinics",
+       "facts": [
+        "W1.2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W2",
+     "title": "Barista",
+     "org": "Corner Cafe",
+     "place": "Oakland, CA",
+     "start": "Sep 2024",
+     "end": "Apr 2026",
+     "points": [
+      {
+       "id": "L5",
+       "text": "Served about 150 customers a shift and trained four new baristas",
+       "facts": [
+        "W2.1"
+       ]
+      }
+     ]
+    }
+   ],
+   "projects": [
+    {
+     "id": "P1",
+     "name": "Campus Market",
+     "link": "",
+     "start": "",
+     "end": "",
+     "points": [
+      {
+       "id": "L6",
+       "text": "Grew a student marketplace from 0 to 900 members in one term",
+       "facts": [
+        "P1.1"
+       ]
+      },
+      {
+       "id": "L7",
+       "text": "Posted 14 times a week on Instagram and tracked which posts brought sign-ups",
+       "facts": [
+        "P1.2"
+       ]
+      },
+      {
+       "id": "L8",
+       "text": "Doubled weekly sign-ups after moving posts to the evening",
+       "facts": [
+        "P1.3"
+       ]
+      }
+     ],
+     "tools": [
+      "Instagram",
+      "Google Sheets",
+      "React"
+     ]
+    }
+   ],
+   "skills": [
+    {
+     "group": "Marketing",
+     "items": [
+      "Social media",
+      "Email campaigns",
+      "Copywriting",
+      "User interviews"
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      "Google Analytics",
+      "Google Sheets",
+      "React",
+      "HTML",
+      "Canva"
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "id": "X1",
+     "text": "Spanish, fluent"
+    }
+   ],
+   "order": [
+    "summary",
+    "education",
+    "work",
+    "projects",
+    "skills",
+    "extras"
+   ]
+  },
+  "fixes": [],
+  "facts": {
+   "E1": "Bachelor of Science, Marketing, Bay College, Aug 2023 to May 2027",
+   "W1": "Marketing Intern, Lumen Clinics, May 2026 to Aug 2026",
+   "W1.1": "Wrote the launch email for online booking that 1,200 patients received; 31% opened it.",
+   "W1.2": "Built the landing page for online booking in React, now used by 40 clinics.",
+   "W1.3": "Interviewed 15 patients and turned their questions into the help page.",
+   "W2": "Barista, Corner Cafe, Sep 2024 to Apr 2026",
+   "W2.1": "Served about 150 customers a shift and trained four new baristas.",
+   "P1": "Campus Market",
+   "P1.t": "Tools used: Instagram, Google Sheets, React",
+   "P1.1": "Grew a student marketplace from 0 to 900 members in one term.",
+   "P1.2": "Posted 14 times a week on Instagram and tracked which posts brought sign-ups.",
+   "P1.3": "Doubled weekly sign-ups after moving posts to the evening.",
+   "S1": "Marketing: Email campaigns, Social media, Copywriting, User interviews",
+   "S2": "Tools: Google Analytics, Google Sheets, Canva, React, HTML",
+   "X1": "Spanish, fluent"
+  },
+  "posting": "7e8924e86b202d2034e7",
+  "given": true,
+  "profile": "faa1a57dfc2413ec023e",
+  "match": {
+   "score": {
+    "before": 93,
+    "after": 93
+   },
+   "note": "Tailoring didn’t raise the match, because it can’t add anything you haven’t done. It puts what fits this job first. Add what’s missing, if you have it, to raise it.",
+   "words": [
+    {
+     "term": "social media",
+     "must": true,
+     "before": true,
+     "after": true
+    },
+    {
+     "term": "data",
+     "must": true,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "campaigns",
+     "must": true,
+     "before": true,
+     "after": true
+    },
+    {
+     "term": "writing",
+     "must": true,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "Product Marketing",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "launch emails",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "social posts",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "landing page copy",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "sign-ups",
+     "must": false,
+     "before": true,
+     "after": true
+    },
+    {
+     "term": "channels",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "messages",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "website builder",
+     "must": false,
+     "before": false,
+     "after": false
+    },
+    {
+     "term": "HTML",
+     "must": false,
+     "before": true,
+     "after": true
+    },
+    {
+     "term": "React",
+     "must": false,
+     "before": true,
+     "after": true
+    },
+    {
+     "term": "paid ads",
+     "must": false,
+     "before": false,
+     "after": false
+    }
+   ],
+   "who": "A student working toward a bachelor's degree who writes clearly, has grown a social media audience and is comfortable using data to measure campaigns, to support product marketing as an intern in summer 2027.",
+   "why": [
+    {
+     "text": "You grew a student marketplace from 0 to 900 members in one term.",
+     "lines": [
+      "L6"
+     ]
+    },
+    {
+     "text": "You tracked which Instagram posts brought sign-ups, and doubled weekly sign-ups after moving posts to the evening.",
+     "lines": [
+      "L7",
+      "L8"
+     ]
+    },
+    {
+     "text": "You wrote a booking launch email that 1,200 patients received, with a 31% open rate.",
+     "lines": [
+      "L2"
+     ]
+    },
+    {
+     "text": "You built the online booking landing page in React, now used by 40 clinics.",
+     "lines": [
+      "L4"
+     ]
+    }
+   ],
+   "rows": [
+    {
+     "id": "r1",
+     "text": "Working toward a bachelor's degree, graduating in 2027 or later",
+     "must": true,
+     "kind": "education",
+     "before": "shown",
+     "after": "shown",
+     "lines": [
+      "E1",
+      "L1"
+     ],
+     "was": [
+      "E1"
+     ]
+    },
+    {
+     "id": "r2",
+     "text": "Clear, concise writing",
+     "must": true,
+     "kind": "skill",
+     "before": "shown",
+     "after": "shown",
+     "lines": [
+      "L2",
+      "L3"
+     ],
+     "was": [
+      "W1.1",
+      "W1.3"
+     ]
+    },
+    {
+     "id": "r3",
+     "text": "Experience growing an audience on social media",
+     "must": true,
+     "kind": "experience",
+     "before": "shown",
+     "after": "shown",
+     "lines": [
+      "L6",
+      "L8",
+      "L7"
+     ],
+     "was": [
+      "P1.1",
+      "P1.3",
+      "P1.2"
+     ]
+    },
+    {
+     "id": "r4",
+     "text": "Comfortable working with data to measure campaigns",
+     "must": true,
+     "kind": "skill",
+     "before": "shown",
+     "after": "shown",
+     "lines": [
+      "L7",
+      "L8",
+      "L2"
+     ],
+     "was": [
+      "P1.2",
+      "P1.3",
+      "W1.1"
+     ]
+    },
+    {
+     "id": "r5",
+     "text": "experience with a website builder, HTML or React",
+     "must": false,
+     "kind": "experience",
+     "before": "shown",
+     "after": "shown",
+     "lines": [
+      "L4",
+      "S2"
+     ],
+     "was": [
+      "W1.2",
+      "S2"
+     ]
+    },
+    {
+     "id": "r6",
+     "text": "experience with paid ads",
+     "must": false,
+     "kind": "experience",
+     "before": "missing",
+     "after": "missing",
+     "lines": [],
+     "was": []
+    }
+   ],
+   "other": [],
+   "changed": [
+    {
+     "what": "summary",
+     "line": "L1",
+     "was": "",
+     "now": "Marketing student graduating May 2027 who grew a student marketplace from 0 to 900 members, tracked which Instagram posts brought sign-ups, and wrote a patient launch email as a Marketing Intern.",
+     "reason": "Puts graduation date, audience growth, post tracking and email writing up front."
+    },
+    {
+     "what": "reworded",
+     "line": "L2",
+     "was": "Wrote the launch email for online booking that 1,200 patients received; 31% opened it.",
+     "now": "Wrote the launch email for online booking, received by 1,200 patients with a 31% open rate",
+     "reason": "Names \"open rate\", showing you use campaign measures."
+    },
+    {
+     "what": "reworded",
+     "line": "L4",
+     "was": "Built the landing page for online booking in React, now used by 40 clinics.",
+     "now": "Built the online booking landing page in React, now used by 40 clinics",
+     "reason": ""
+    }
+   ],
+   "fixed": 0,
+   "missing": [
+    {
+     "id": "r6",
+     "text": "experience with paid ads",
+     "must": false,
+     "mark": "missing",
+     "ask": "Have you ever set up, run or helped with paid ads, for example on Instagram or Google?"
+    }
+   ],
+   "talk": [
+    {
+     "text": "How you grew the student marketplace to 900 members",
+     "lines": [
+      "L6",
+      "L7"
+     ]
+    },
+    {
+     "text": "How you tracked sign-ups and why evening posting doubled them",
+     "lines": [
+      "L7",
+      "L8"
+     ]
+    },
+    {
+     "text": "Your choices in the launch email and what the 31% open rate told you",
+     "lines": [
+      "L2"
+     ]
+    },
+    {
+     "text": "Your part in building the React landing page",
+     "lines": [
+      "L4"
+     ]
+    }
+   ]
+  },
+  "seen": "",
+  "made": 1798721640.199429
+ }
+}

@@ -15,7 +15,7 @@ SHAPE = dict(type='object', additionalProperties=False, required=['jobs'], prope
 class Hunt:
     def __init__(self, part):
         self.part, self.lock, self.wake = part, threading.RLock(), threading.Event(); d = part.data()
-        self.files = {k: os.path.join(d, k + '.json') for k in ('settings', 'jobs', 'log')}; self.set = {**DEFAULT, 'skip': [], 'added': [], **self._read('settings', {})}; self.jobs = {k: {**j, 'autofill': S.fills(j)} for k, j in self._read('jobs', {}).items()}; self.log = {**dict(last=0, turn=0, note='', health={}, found=0), **self._read('log', {})}
+        self.files = {k: os.path.join(d, k + '.json') for k in ('settings', 'jobs', 'log')}; self.set = {**DEFAULT, 'skip': [], 'added': [], **self._read('settings', {})}; self.jobs = {k: {**j, 'autofill': S.fills(j)} for k, j in self._read('jobs', {}).items() if j.get('mine') or j.get('kind') in {**S.BOARDS, **S.REMOTE}}; self.log = {**dict(last=0, turn=0, note='', health={}, found=0), **self._read('log', {})}
         self.now, self.window = None, 10 # what is happening right now, for the page; and how many days back this check looks
     def _read(self, k, d):
         try: return places.read(self.files[k], d)
@@ -37,7 +37,7 @@ class Hunt:
         L = [x for x in L if (auto or s['workday' if x[0] == 'workday' else 'boards']) and x[2].lower() not in skip and x[:2] not in {y[:2] for y in mine}]
         L = [x for x in L if self.log['health'].get(f'{x[0]}:{x[1]}', {}).get('missing', 0) < 3 or self.log['turn'] % 24 == 0] # a board that has gone is only tried now and then
         wd = [x for x in L if x[0] == 'workday']; n = max(1, WORKDAY // max(1, len(words))); at = self.log['turn'] * n % max(1, len(wd)); wd = (wd[at:] + wd[:at])[:n] # a share of Workday each time, so it isn't overloaded
-        return mine + [x for x in L if x[0] != 'workday'] + wd, [(k, w) for k, (_, per) in S.REMOTE.items() if remote for w in (words if per else [''])]
+        return mine + [x for x in L if x[0] != 'workday'] + wd, [(k, w) for k, (_, per) in S.REMOTE.items() if remote and not 0 <= time.time() - self.log.get('asked', {}).get(k, 0) < S.PACE[k] * 3600 - 300 for w in (words if per else [''])]
     def remote(self, q): return any(re.match(r'(?i)remote|anywhere', c.strip()) for c in (q or {}).get('cities') or [])
     def fits(self, j, q, cap, degree, final=False):
         """Keeps a job, drops it, or (None) needs its full text to tell."""
@@ -47,7 +47,7 @@ class Hunt:
     def scan(self):
         p, q = self.person(); self.window = self.set['days'] if self.log.get('first') else max(self.set['days'], 120 if {'Internship', 'Co-op'} & set(q['types']) else 60); a = self.part.read('answers') or {}; visa = a.get('sponsorship') == 'Yes'; cap = M.limit(p, q); degree = ' '.join(e.get('degree') or '' for e in p.get('education') or [])
         intern = bool({'Internship', 'Co-op'} & set(q['types'])); words = list(dict.fromkeys(x for r in q['roles'][:5] for x in ([r + ' intern'] if intern and len(q['types']) == 1 else [r]))); S.US[0] = any(M.states(c) or M.usa(c) or re.match(r'(?i)remote', c) or any(c.lower().split(',')[0].strip() in m.split(',') for _, m in M.METRO) for c in q['cities'])
-        boards, remote = self.sources(q, words); T0 = time.time(); self.now = dict(step='Looking through job boards', done=0, total=len(boards) + len(remote), found=0); got, ok, wide, open_ = {}, set(), set(), set(); busy = threading.Event()
+        boards, remote = self.sources(q, words); T0 = time.time(); self.log['asked'] = {**self.log.get('asked', {}), **{k: T0 for k, _ in remote}}; self.save('log'); self.now = dict(step='Looking through job boards', done=0, total=len(boards) + len(remote), found=0); got, ok, wide, open_ = {}, set(), set(), set(); busy = threading.Event()
         def one(x):
             if len(x) == 2: return x, S.REMOTE[x[0]][0](x[1])
             if x[0] == 'workday' and busy.is_set(): raise S.Problem('busy', '')
@@ -73,7 +73,7 @@ class Hunt:
         with self.lock: # jobs that are gone, too old, or no longer what the person wants
             for i, j in list(self.jobs.items()):
                 if j.get('mine'): continue
-                if f"{j['kind']}:{j['board']}" in wide and i not in open_ or not self.fits(j, q, cap, degree) or j['found'] < time.time() - 45 * 86400: del self.jobs[i]
+                if f"{j['kind']}:{j['board']}" in wide and i not in open_ or not self.fits(j, q, cap, degree) or j['found'] < time.time() - 45 * 86400 or j.get('until') and j['until'] < time.time(): del self.jobs[i]
             same = {M.key(j): i for i, j in self.jobs.items()}; new = []
             for i, (j, v) in sorted(got.items(), key=lambda x: (x[1][0]['kind'] in S.REMOTE, -(x[1][0]['posted'] or 0))): # the company's own page wins over a copy elsewhere
                 if i in self.jobs or i in self.log.get('no', {}) or same.get(M.key(j), i) != i: continue

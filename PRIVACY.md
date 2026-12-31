@@ -1,6 +1,6 @@
 # Privacy
 
-This describes what version 0.9 really does. It is updated with every new part.
+This describes what version 1.0 really does. It is updated with every new part.
 
 ## In short
 - **Your profile goes to one place: the AI you connect.** Job sites only get the names of the roles you want, as search words. The lists below say exactly what is sent. Everything else stays on your computer.
@@ -27,9 +27,13 @@ Never sent: your answers to the form questions in your profile. That is work aut
 
 ## What job sites receive
 - The job hunt opens public job boards from your computer, so they see your internet address, as with any website you visit.
-- Workday, SmartRecruiters, Himalayas, Remotive and Jobicy also receive the names of the roles you want, as search words. The others receive nothing about you.
+- Workday, SmartRecruiters, Himalayas and Jobicy also receive the names of the roles you want, as search words. The others receive nothing about you.
 - When you paste a link, that page is opened once to check it. Links to your own computer or home network are refused.
 - Whether you need sponsorship is compared with each posting on your computer. It is never sent.
+
+## Updates
+- Once a day, and when you click **Check now**, Job Hunter asks GitHub whether there is a newer version. When you click **Update**, it downloads it from there. GitHub sees your internet address, as with any website you visit, and nothing else about you.
+- An update is put in place only when you click. The download is checked first, and your data isn’t touched.
 
 ## What is stored, and where
 - **Your progress:** the jobs you applied to, how far each one got, and your weekly goal. This never goes to your AI. Light or dark is remembered by your browser.
@@ -40,6 +44,7 @@ Never sent: your answers to the form questions in your profile. That is work aut
 - **Your profile:** a copy of your resume, and everything on the profile page, including your answers to form questions.
 - **Your settings:** the address it uses on your computer.
 - **Your AI choice:** which one you use, and whether it may switch at a usage limit.
+- **Updates:** when it last looked, and which version it found.
 - **Small working files:** the terminal steps you ran and whether they worked, and a log of errors.
 
 Everything is in one folder, **Job Hunter**, in your home folder. The `data` folder in it is yours, and updates never touch it.

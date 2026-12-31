@@ -19,6 +19,7 @@ def ai(i, m, shape):
 if not os.environ.get('OLDHOME'):
     S = os.environ.get('SEED') or '{}'; S = json.load(open(S[1:])) if S[0] == '@' else json.loads(S); J = {j['id']: {**dict(remote=False, posted=time.time() - 9e4, found=time.time(), type='', via='', score=80, why='', gap='', hidden=False), **j} for j in S.pop('jobs', [])}; open(HOME + '/ai.txt', 'w').write(S.pop('trouble', ''))
     HUNT = S.pop('hunt', dict(on=True, every=24))
+    for k, v in S.pop('files', {}).items(): os.makedirs(os.path.dirname(f'{places.DATA}/{k}'), exist_ok=True); places.write(f'{places.DATA}/{k}', v)
     for k, v in S.items(): places.write(places.SHARED + f'/{k}.json', v)
     if os.environ.get('SETUP') == 'skip': os.makedirs(places.DATA + '/autofill', exist_ok=True); places.write(places.DATA + '/autofill/state.json', dict(skip=True)) # without the extension, setup is still finished
     os.makedirs(places.DATA + '/hunt', exist_ok=True); places.write(places.DATA + '/hunt/jobs.json', J); places.write(places.DATA + '/hunt/settings.json', HUNT); places.write(places.DATA + '/hunt/log.json', dict(last=time.time())); places.write(places.SHARED + '/jobs.json', list(J.values()))

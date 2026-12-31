@@ -87,6 +87,7 @@ function care() { // only what needs the person
   if (H.problem && !H.now) L.push(['alert', 'The last search failed', H.problem]); if (H.note && !H.now) L.push(['spark', 'Your AI is busy', H.note]); if (X.place && (!X.place.path || X.place.problem)) L.push(['folder', X.place.path ? 'Your resume folder' : 'Where should resumes be saved?', X.place.problem || 'They stay there, even if you uninstall Job Hunter.', '/hunt#folder', 'Choose', !!X.place.problem]);
   if (X.ask > 0) L.push(['doc', 'Fill in more of every form', `${X.ask} question${X.ask === 1 ? '' : 's'} many forms ask. Answer once, or skip.`, '/profile#answers.status', 'Answer']);
   if (X.ext && !X.ext.seen) L.push(['puzzle', 'Autofill is off', 'Add the extension, and it fills in forms for you.', '/autofill', 'Add']);
+  if (X.up?.new && !X.up.code) L.push(['down', `Job Hunter ${X.up.new} is ready`, 'Takes about a minute. Your data stays.', '#settings', 'Update']);
   const q = quiet().length; if (q > 2) L.push(['clock', `${q} have been quiet for 3 weeks`, 'Most employers never reply. It isn’t about you.', '#progress', 'See']);
   const w = box('care'); w.append(...L.slice(0, 3).map(([i, t, p, h, a, bad]) => { const e = box('ask' + (bad ? ' bad' : ''), icon(i), box('', el('b', '', t), el('p', 'mute', p))); if (h) e.append(link(a, 'small', h)); return e; })); return L.length ? w : '';
 }
@@ -151,6 +152,19 @@ function adding() { // an application made outside Job Hunter
 }
 
 // Settings
+function updates(one) {
+  const u = X.up; if (!u) return ''; const p = u.going ? 'Updating. This page opens again by itself.' : u.problem || (u.code ? 'This folder holds the source code. Update it with git.' : u.new ? `Version ${u.new} is ready. Takes about a minute, and your data stays.` : `You have version ${u.version}.`);
+  const b = u.code ? '' : btn(u.going ? 'Updating' : u.new ? 'Update' : 'Check now', 'small' + (u.new ? ' pri' : ''), act(async () => { b.disabled = true; const had = u.new; try { X.up = await call(had ? 'update/install' : 'update/check', {}); } finally { b.disabled = false; } redraw(); if (X.up.going) watch(); else if (!had && !X.up.new && !X.up.problem) toast('You have the newest version.'); })); if (b) b.disabled = u.going;
+  const e = one(['down', '#0f7a6c', '#2fc3a8'], 'Updates', p, b); e.classList.add('updates'); if (u.problem) e.classList.add('bad'); e.querySelector('p').setAttribute('role', 'status'); return e;
+}
+let watching = false;
+async function watch() { // until the new version answers, or this one says why it stayed
+  if (watching) return; watching = true;
+  for (;;) {
+    await new Promise(r => setTimeout(r, 1500));
+    try { const u = await call('update'); if (!u.going) { X.up = u; watching = false; return redraw(); } } catch { try { if ((await fetch('/ping')).ok) return location.reload(); } catch { /* it is restarting */ } }
+  }
+}
 function settings() {
   const h = el('h1', '', 'Settings'); h.id = 'title'; const ICON = { ai: ['spark', '#8a35d0', '#d1338f'], profile: ['user', '#ff8a1f', '#f0436a'], hunt: ['search', '#067a4b', '#22b98b'], autofill: ['puzzle', '#3b3fd8', '#2f9bff'] }, badge = ([i, a, b]) => { const e = put(el('span', 'badge'), icon(i)); e.style.background = `linear-gradient(145deg,${a},${b})`; return e; };
   const go = (k, t, p, href, bad) => { const a = el('a', 'tile set' + (bad ? ' bad' : '')); a.href = href; return put(a, badge(k), box('', el('b', '', t), el('p', 'mute', p))); }, one = (k, t, p, c) => { const e = tile('set wide', '', '', badge(k), box('', el('b', '', t), p && el('p', 'mute', p)), c); return e; };
@@ -158,7 +172,7 @@ function settings() {
   const sw = el('input', 'switch'); sw.type = 'checkbox'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Write resumes and cover letters by themselves'); sw.checked = !!X.auto; sw.onchange = act(async () => { try { await call('tailor/auto', { on: sw.checked }); X.auto = sw.checked; } catch (e) { sw.checked = !sw.checked; throw e; } });
   const NAME = { ai: 'Your AI', profile: 'Your profile', hunt: 'Job search', autofill: 'Extension and saved answers' }, f = el('nav', 'foot'); f.setAttribute('aria-label', 'About'); for (const [t, u] of [['Setup directions', '/setup'], ['Privacy', '/privacy'], ['Uninstall', '/?uninstall']]) { const a = el('a', '', t); a.href = u; f.append(a); } f.append(el('span', '', 'Version ' + T.version));
   return [box('head', h), box('sets', ...T.steps.map(x => go(ICON[x.part] || ['gear', '#63636a', '#8a8a90'], NAME[x.part] || x.title, x.done ? x.part === 'hunt' ? 'Sources, schedule and resume folder' : x.note || 'Ready' : x.note || 'Needs your attention', x.link || '/?step=' + x.part, !x.done)),
-    H.tailor && one(['doc', '#0062cc', '#21b4ff'], 'Write resumes by themselves', 'For every new job, with a cover letter. Uses your AI plan.', sw), one(['sun', '#48484c', '#8a8a90'], 'Appearance', '', choose('Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, v => { try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch { /* storage is off */ } document.documentElement.style.colorScheme = v === 'auto' ? '' : v; draw(); }))), fills(() => { if (view === 'settings') draw(); extra(); }, toast), f];
+    H.tailor && one(['doc', '#0062cc', '#21b4ff'], 'Write resumes by themselves', 'For every new job, with a cover letter. Uses your AI plan.', sw), one(['sun', '#48484c', '#8a8a90'], 'Appearance', '', choose('Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, v => { try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch { /* storage is off */ } document.documentElement.style.colorScheme = v === 'auto' ? '' : v; draw(); })), updates(one)), fills(() => { if (view === 'settings') draw(); extra(); }, toast), f];
 }
 function cheer() { // for an offer, and nothing else
   if (calm()) return; const c = box('cheer'); c.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 46; i++) { const p = el('i'); p.style.cssText = `--x:${Math.random() * 100}vw;--d:${(Math.random() * .5).toFixed(2)}s;--r:${Math.round(Math.random() * 900)}deg;--k:var(--${['applied', 'interview', 'offer', 'fit'][i % 4]})`; c.append(p); } document.body.append(c); setTimeout(() => c.remove(), 3200);
@@ -191,6 +205,6 @@ export default async function (m, status) {
   extra(true); addEventListener('visibilitychange', () => { if (!document.hidden) extra(); });
 }
 async function extra(first) { // what isn't about jobs, again whenever the person comes back
-  const before = JSON.stringify(X), [p, e, t, c] = await Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common'), filled()]); X = { place: p, ext: e && { ...e, seen: !!e.seen }, auto: t?.auto?.on, ask: c?.left };
+  const before = JSON.stringify(X), [p, e, t, c, up] = await Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common'), get('update'), filled()]); X = { place: p, ext: e && { ...e, seen: !!e.seen }, auto: t?.auto?.on, ask: c?.left, up }; if (up?.going) watch();
   if ((first || view === 'settings' || JSON.stringify(X) !== before) && ['today', 'settings'].includes(view) && !$('dialog[open]')) redraw();
 }

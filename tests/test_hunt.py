@@ -47,6 +47,20 @@ class Scanning(unittest.TestCase):
         try: self.assertEqual((h.view()['tailor'], h.view()['jobs'][0]['resume']), (True, one)); server.OFFERS['tailor.list'] = lambda: 1 / 0; self.assertFalse(h.view()['tailor'])
         finally: del server.OFFERS['tailor.list']
     def test_needs_a_profile(self): h = hunt(); os.remove(places.SHARED + '/profile.json'); self.assertRaises(ValueError, h.begin, {}); self.assertFalse(h.set['on'])
+class Pace(unittest.TestCase):
+    """The remote job sites say how often they may be asked."""
+    def setUp(self): boards.clear(); boards['acme'] = [J(1)]; self.old = dict(S.REMOTE); self.asked = []; [S.REMOTE.__setitem__(k, ((lambda w, k=k: self.asked.append((k, w)) or []), per)) for k, (_, per) in self.old.items()]
+    def tearDown(self): S.REMOTE.clear(); S.REMOTE.update(self.old)
+    def test_remotive_at_most_four_times_a_day(self):
+        h = hunt(remote=True, pick='choose', every=1); t, real_time = [time.time()], time.time; P.time.time = lambda: t[0]
+        try:
+            for _ in range(24): h.run(); h.run(); t[0] += 3600
+        finally: P.time.time = real_time
+        n = {k: sum(x == k for x, _ in self.asked) for k in S.REMOTE}; self.assertLessEqual(n['remotive'], 4); self.assertGreaterEqual(n['remotive'], 3); self.assertLessEqual(n['remoteok'], 24); self.assertLessEqual(len({w for k, w in self.asked if k == 'jobicy'}) * 8, 40); self.assertEqual({w for k, w in self.asked if k == 'remotive'}, {''})
+    def test_the_pace_survives_a_restart(self): h = hunt(remote=True, pick='choose'); h.run(); n = len(self.asked); self.assertTrue(n); g = P.Hunt(h.part); g.run(); self.assertEqual(len(self.asked), n)
+    def test_every_site_has_a_pace_and_a_name(self): self.assertEqual(set(S.REMOTE), set(S.PACE)); self.assertEqual(set(S.REMOTE), set(S.CREDIT)); self.assertNotIn('wwr', S.REMOTE)
+    def test_expired_jobs_and_a_source_that_was_removed_leave(self):
+        h = hunt(); h.run(); h.keep(S.job('himalayas', '', 'a', 'B', 'Software Engineer Intern', 'https://x', ['Remote'], True, time.time(), until=time.time() - 5)); h.keep(S.job('wwr', '', 'b', 'C', 'Software Engineer Intern', 'https://y', ['Remote'], True, time.time())); h.save('jobs'); g = P.Hunt(h.part); self.assertEqual({j['kind'] for j in g.jobs.values()}, {'greenhouse', 'himalayas'}); g.run(); self.assertEqual({j['kind'] for j in g.jobs.values()}, {'greenhouse'})
 class Links(unittest.TestCase):
     def setUp(self): boards.clear()
     def tearDown(self): S.fetch, S.read, S.companies = real['fetch'], real['read'], real['companies']

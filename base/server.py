@@ -2,7 +2,7 @@
 import html, importlib.util, json, os, re, secrets, shlex, sys, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
-from . import places, service, terminal
+from . import places, service, terminal, update
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 TOKEN = secrets.token_urlsafe(24); ROUTES, PARTS, OFFERS, STEPS, DOORS = {}, {}, {}, {}, {}
 TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png'}
@@ -144,7 +144,7 @@ def main():
     def autostart(b): service.set_autostart(bool(b['on'])); return status()
     def run(b): terminal.run(b['name']); return {}
     ROUTES.update({('GET', '/api/status'): status, ('POST', '/api/autostart'): autostart, ('POST', '/api/run'): run, ('GET', '/api/ran'): lambda q: dict(code=terminal.result(q['name']), leaving=q['name'] == 'uninstall' and places.leaving())})
-    load_parts(); port = places.settings().get('port', places.PORT)
+    update.start(ROUTES); load_parts(); port = places.settings().get('port', places.PORT)
     for p in [port] + [x for x in range(places.PORT, places.PORT + 30) if x != port]:
         try: s = Server(('127.0.0.1', p), Handler); break
         except OSError: continue # another program has this address; use the next one

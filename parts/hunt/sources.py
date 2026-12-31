@@ -2,7 +2,6 @@
 {id, kind, board, company, title, url, places, remote, posted, type, text}. text is None when the board gives it only one job at a time."""
 import collections, email.utils, datetime, gzip, html, ipaddress, json, os, re, socket, threading, time, urllib.error, urllib.request
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
-from xml.etree import ElementTree
 AGENT = 'Mozilla/5.0 (compatible; JobHunter)'; BIG = 40_000_000; US = [True] # whether to ask the biggest boards only for jobs in the US
 AUTOFILL = {'greenhouse', 'lever', 'ashby', 'workable', 'recruitee'} # the application pages the extension can fill in. SmartRecruiters and Rippling couldn't be tested: see docs/AUTOFILL.md, 7.6
 def apply(j):
@@ -12,7 +11,7 @@ def apply(j):
     if k == 'workable': return f'https://apply.workable.com/{b}/j/{n.upper()}/apply/' if re.fullmatch(r'[\w-]+', b) and re.fullmatch(r'[0-9A-Fa-f]{8,}', n) else None
     end = dict(lever=(r'jobs\.(eu\.)?lever\.co/[^/]+/[^/?#]+', '/apply'), ashby=(r'jobs\.ashbyhq\.com/[^/]+/[^/?#]+', '/application'), recruitee=(r'[\w-]+\.recruitee\.com/o/[^/?#]+', '/c/new')).get(k); m = end and re.match(rf'(https://{end[0]})/?([?#]|$)', u); return m[1] + end[1] if m else None
 def fills(j): return j.get('kind') in AUTOFILL and apply(j) is not None
-CREDIT = dict(himalayas='Himalayas', remotive='Remotive', jobicy='Jobicy', remoteok='Remote OK', wwr='We Work Remotely')
+CREDIT = dict(himalayas='Himalayas', remotive='Remotive', jobicy='Jobicy', remoteok='Remote OK')
 class Problem(Exception):
     """kind: bad, gone, missing, blocked, busy, down, unreadable or signin."""
     def __init__(self, kind, say): super().__init__(say); self.kind = kind
@@ -123,18 +122,12 @@ def wd_one(j):
     return wd_job(j['board'], j['company'], j['path'], o['title'], [o.get('location') or '', *(o.get('additionalLocations') or [])], o.get('startDate') or j['posted'], o.get('timeType'), plain(o.get('jobDescription')))
 BOARDS = dict(greenhouse=(gh, gh_one), lever=(lv, lv_one), ashby=(ab, again(ab)), smartrecruiters=(sr, sr_one), workable=(wk, wk_one), recruitee=(rc, again(rc)), rippling=(rp, rp_one), workday=(wd, wd_one))
 
-def hm(q): return [job('himalayas', '', j['guid'].split('/companies/')[-1], j['companyName'], j['title'], j['applicationLink'], j.get('locationRestrictions') or ['Remote'], True, j.get('pubDate'), j.get('employmentType'), plain(j.get('description'))) for j in read('https://himalayas.app/jobs/api/search?' + urlencode(dict(q=q, country='US', sort='recent')))['jobs']]
-def rm(q): return [job('remotive', '', j['id'], j['company_name'], j['title'], j['url'], [j.get('candidate_required_location') or 'Remote'], True, j.get('publication_date'), (j.get('job_type') or '').replace('_', '-'), plain(j.get('description'))) for j in read('https://remotive.com/api/remote-jobs?' + urlencode(dict(search=q)))['jobs']]
+def hm(q): return [job('himalayas', '', j['guid'].split('/companies/')[-1], j['companyName'], j['title'], j['applicationLink'], j.get('locationRestrictions') or ['Remote'], True, j.get('pubDate'), j.get('employmentType'), plain(j.get('description')), until=when(j.get('expiryDate'))) for j in read('https://himalayas.app/jobs/api/search?' + urlencode(dict(q=q, country='US', sort='recent')))['jobs']]
+def rm(q): return [job('remotive', '', j['id'], j['company_name'], j['title'], j['url'], [j.get('candidate_required_location') or 'Remote'], True, j.get('publication_date'), (j.get('job_type') or '').replace('_', '-'), plain(j.get('description'))) for j in read('https://remotive.com/api/remote-jobs')['jobs']]
 def jc(q): return [job('jobicy', '', j['id'], j['companyName'], html.unescape(j['jobTitle']), j['url'], [j.get('jobGeo') or 'Remote'], True, j.get('pubDate'), ', '.join(j.get('jobType') or []), plain(j.get('jobDescription'))) for j in read('https://jobicy.com/api/v2/remote-jobs?' + urlencode(dict(count=50, geo='usa', tag=q))).get('jobs') or []]
 def ro(q): return [job('remoteok', '', j['id'], j['company'], j['position'], j['url'], [j.get('location') or 'Remote'], True, j.get('date'), '', plain(j.get('description'))) for j in read('https://remoteok.com/api') if j.get('id') and j.get('position')]
-def ww(q):
-    t = fetch('https://weworkremotely.com/remote-jobs.rss')[0]
-    if '<!DOCTYPE' in t or '<!ENTITY' in t: raise Problem('down', 'Unreadable')
-    out = []
-    for i in ElementTree.fromstring(t.encode()).iter('item'):
-        g = lambda k: (i.findtext(k) or '').strip(); c, _, title = g('title').partition(': '); out.append(job('wwr', '', g('link').rsplit('/', 1)[-1], c, title or c, g('link'), [g('region') or 'Remote'], True, g('pubDate'), g('type'), plain(g('description'))))
-    return out
-REMOTE = dict(himalayas=(hm, True), remotive=(rm, True), jobicy=(jc, True), remoteok=(ro, False), wwr=(ww, False)) # True: asked once per role
+REMOTE = dict(himalayas=(hm, True), remotive=(rm, False), jobicy=(jc, True), remoteok=(ro, False)) # True: asked once per role
+PACE = dict(himalayas=1, remotive=6, jobicy=3, remoteok=1) # hours between checks. Remotive asks for at most 4 a day, Jobicy and Himalayas for at most one an hour
 
 # Working out what a pasted link is
 U = r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'

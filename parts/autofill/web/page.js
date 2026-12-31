@@ -7,9 +7,11 @@ const old = known && +(navigator.userAgentData.brands.find(b => b.brand === 'Chr
 let S, shown; const opened = Date.now() / 1000;
 const copy = (text, name) => { const b = btn(name, 'small', async () => { try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select it and copy it by hand'; } setTimeout(() => { b.textContent = name; }, 2500); }); return b; };
 const acts = (...x) => { const d = el('div', 'acts'); d.append(...x); return d; };
-const here = () => new Promise(r => { if (!globalThis.chrome?.runtime?.sendMessage) return r(null); const t = setTimeout(r, 1500, null); chrome.runtime.sendMessage(S.id, { ask: 'here' }, a => { void chrome.runtime.lastError; clearTimeout(t); r(a || null); }); });
+const one = id => new Promise(r => { if (!globalThis.chrome?.runtime?.sendMessage) return r(null); const t = setTimeout(r, 1500, null); chrome.runtime.sendMessage(id, { ask: 'here' }, a => { void chrome.runtime.lastError; clearTimeout(t); r(a || null); }); });
+const here = async () => (await Promise.all(S.ids.map(one))).find(Boolean) || null;
 const bar = on => { const d = el('div', 'peek ' + on); d.setAttribute('aria-hidden', 'true'); d.append(el('span', 'dev', 'Developer mode'), el('i')); const r = el('div'); r.append(el('span', 'load', 'Load unpacked'), el('span', '', 'Pack extension'), el('span', '', 'Update')); d.append(r); return d; }; // a small picture of the browser's own page
-function how() { // every step is on the page from the start: nothing to discover
+function how() { if (!S.store) return folder(); const w = el('div'), a = el('a', 'btn pri big', 'Add to Chrome'), d = el('details'); a.href = 'https://chromewebstore.google.com/detail/' + S.store; a.target = '_blank'; a.rel = 'noopener noreferrer'; d.append(el('summary', '', 'Or add it from your Job Hunter folder'), folder()); w.append(acts(a), el('p', 'wait mute', 'Works in Chrome, Edge and Brave. This page notices by itself when it’s added.'), d); return w; }
+function folder() { // every step is on the page from the start: nothing to discover
   const o = el('ol', 'todo'), err = el('p', 'mute'), li = (t, p, ...x) => { const n = el('li'); n.append(el('b', '', t)); if (p) n.append(el('p', 'mute', p)); n.append(...x); o.append(n); }; err.setAttribute('role', 'alert');
   li('Open the extensions page', 'Paste this address in a new tab.', el('pre', '', 'chrome://extensions'), acts(copy('chrome://extensions', 'Copy address')));
   li('Turn on Developer mode', 'At the top right of that page. Leave it on: without it, the browser turns the extension off.', bar('one'));
