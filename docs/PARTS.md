@@ -21,6 +21,10 @@ Each part is a folder in `parts/` with a `part.py` that has one function, `start
 - **autofill:** `part.call('autofill.mark', job, on, when, how)` adds or removes an application, and `part.call('autofill.same', jobs)` returns {job id: application id} for the jobs that were applied to, also when the same job is listed in another place.
 - **documents:** `part.call('documents.files', job, letter=False)` returns {resume: {pdf, docx}, letter: {pdf, docx, text}}: where the finished files are, or null for one that couldn't be made. With `letter=True` a cover letter is written if there is none yet, which uses the AI and takes about half a minute. With `letter='kept'` nothing is ever written: `letter` is null if there is none, and `writing` says whether one is being written right now.
 
+## The base
+- `base/update.py` is the Update button. It takes only `Job-Hunter.zip` of a newer release of this repository, checks its size, fingerprint, names and version, and starts that release's own `setup.py`, which puts the old version back if the new one doesn't start. A folder with `.git` is never replaced.
+- Read and save files with `places.read`, `places.write` and `places.swap`. They wait when Windows has a file busy for a moment.
+
 ## Rules
 - A part never imports another part, and never opens another part's private folder.
 - Each shared file has one part that writes it. Others only read it.

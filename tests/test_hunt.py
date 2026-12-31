@@ -1,5 +1,5 @@
 """Checks the job hunt with pretend job boards and a pretend AI. Add LIVE=1 to also check real links. Run: python3 tests/test_hunt.py"""
-import importlib.util, io, json, os, sys, tempfile, time, unittest, urllib.error
+import contextlib, importlib.util, io, json, os, sys, tempfile, time, unittest, urllib.error
 sys.dont_write_bytecode = True; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.environ['JOBHUNTER_HOME'] = tempfile.mkdtemp(); sys.path.insert(0, ROOT)
 from base import places, server
 places.make(); s = importlib.util.spec_from_file_location('hunt_part', ROOT + '/parts/hunt/part.py'); P = importlib.util.module_from_spec(s); s.loader.exec_module(P); S, M = P.S, P.M
@@ -21,7 +21,8 @@ def opener(j):
     if not x: raise S.Problem('missing', 'gone')
     return dict(x)
 def hunt(**settings):
-    for n in os.listdir(places.DATA + '/hunt') if os.path.exists(places.DATA + '/hunt') else []: os.remove(f'{places.DATA}/hunt/{n}')
+    for n in os.listdir(places.DATA + '/hunt') if os.path.exists(places.DATA + '/hunt') else []:
+        with contextlib.suppress(FileNotFoundError): os.remove(f'{places.DATA}/hunt/{n}') # the hunt of the test before may just be saving
     p = server.Part('hunt'); p.write('profile', PROFILE); p.write('search', SEARCH); p.write('answers', ANSWERS); S.companies = lambda: [('greenhouse', b, 'Acme') for b in boards]; S.BOARDS['greenhouse'] = (lister, opener); sent.clear(); score[0] = 80
     h = P.Hunt(p); h.set.update(settings); return h
 titles = lambda h: sorted(j['title'] for j in h.jobs.values())
