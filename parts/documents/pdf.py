@@ -19,11 +19,18 @@ def finished(p):
         with open(p, 'rb') as f: b = f.read()
     except OSError: return None
     return b if b.startswith(b'%PDF') and b.rstrip().endswith(b'%%EOF') and pages(b) else None
+def sweep():
+    """Folders of ours that a crash or a busy file left behind earlier."""
+    T = tempfile.gettempdir()
+    for n in os.listdir(T):
+        p = os.path.join(T, n)
+        try: n.startswith(MARK) and time.time() - os.path.getmtime(p) > 3600 and shutil.rmtree(p, ignore_errors=True)
+        except OSError: pass
 def save(page, out):
     """-> how many pages it has. An older file stays until the new one is complete."""
     app = browser()
     if not app: raise Trouble('Making a PDF needs Google Chrome or Microsoft Edge. The Word file works without it.', 'browser')
-    d = tempfile.mkdtemp(prefix=MARK); p = None
+    sweep(); d = tempfile.mkdtemp(prefix=MARK); p = None
     try:
         src, new = os.path.join(d, 'page.html'), os.path.join(d, 'new.pdf'); b = None
         with open(src, 'w', encoding='utf-8') as f: f.write(page)
@@ -37,10 +44,11 @@ def save(page, out):
         places.swap(out + '.tmp', out); return pages(b)
     finally:
         if p and p.poll() is None:
-            p.terminate()
+            if os.name == 'nt': subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], capture_output=True, creationflags=0x08000000) # with its helpers, which Windows would leave running
+            else: p.terminate()
             try: p.wait(5)
             except subprocess.TimeoutExpired: p.kill(); p.wait(5)
-        for _ in range(20): # its helpers can take a moment to let go of their files
+        for _ in range(100 if os.name == 'nt' else 20): # its helpers can take a moment to let go of their files
             shutil.rmtree(d, ignore_errors=True)
             if not os.path.exists(d): break
             time.sleep(.1)

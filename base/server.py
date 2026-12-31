@@ -1,5 +1,5 @@
 """The private page on this computer. Loads each part separately, so a broken part can't take the others down."""
-import errno, html, importlib.util, json, os, re, secrets, shlex, socket, sys, threading, traceback
+import errno, html, importlib.util, json, os, re, secrets, shlex, socket, socketserver, sys, threading, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 from . import places, service, terminal, update
@@ -130,7 +130,9 @@ class Handler(BaseHTTPRequestHandler):
         try: self.reply(200, fn(body) or {})
         except Exception as e: traceback.print_exc(); self.reply(500, {'error': str(e) or type(e).__name__})
 
-class Server(ThreadingHTTPServer): request_queue_size = 128; daemon_threads = True; allow_reuse_address = os.name != 'nt'
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128; daemon_threads = True; allow_reuse_address = os.name != 'nt'
+    def server_bind(self): socketserver.TCPServer.server_bind(self); self.server_name, self.server_port = 'localhost', self.server_address[1] # Python would look up this computer's name first, which can take seconds
 class Server6(Server): address_family = socket.AF_INET6
 def listen(p):
     """Both of this computer's own addresses. Browsers try the second one first for localhost, and Windows makes them wait when nobody answers there."""

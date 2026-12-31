@@ -84,6 +84,8 @@ class RealPdf(unittest.TestCase):
     def test_pages_are_counted(self): self.assertEqual(P.save('<style>@page{size:letter}</style>' + '<p style="break-after:page">x</p>' * 4 + 'y', os.path.join(tempfile.mkdtemp(), 'a.pdf')), 5)
     def test_a_long_resume_comes_to_one_page(self):
         f = os.path.join(tempfile.mkdtemp(), 'a.pdf'); t = time.time(); r, level, out, n = P.make(C, big(), f); self.assertEqual(n, 1); self.assertTrue(out); self.assertLess(time.time() - t, 45)
+    def test_what_a_crash_left_behind_goes_later(self):
+        a, b = (tempfile.mkdtemp(prefix=P.MARK) for _ in range(2)); other = tempfile.mkdtemp(prefix='somebody-elses-'); [os.utime(x, (1, 1)) for x in (a, other)]; P.sweep(); self.assertEqual([os.path.exists(x) for x in (a, b, other)], [False, True, True]); os.rmdir(b); os.rmdir(other)
     def test_nothing_of_ours_keeps_running_and_no_folder_stays(self):
         import glob; ours = lambda: set(glob.glob(os.path.join(tempfile.gettempdir(), P.MARK + '*'))); had = ours(); f = os.path.join(tempfile.mkdtemp(), 'a.pdf'); P.save('x', f); self.assertEqual(ours() - had, set()) # one that was there before belongs to a program that was stopped
 class Pdf(unittest.TestCase):
