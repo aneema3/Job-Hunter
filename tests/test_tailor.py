@@ -267,7 +267,7 @@ BRIEF = dict(title='Software Intern', who='A student who builds tools.', key='k'
 def ln(text, *facts): return dict(text=text, facts=list(facts))
 def draft(**k):
     return {**dict(summary=ln('Computer science student who builds internal tools in React.', 'E1', 'W1.1'), work=[dict(id='W1', points=[ln('Built a React and TypeScript tracking tool used by 40 dispatchers', 'W1.1'), ln('Cut report load time from 9 seconds to 2', 'W1.2')]), dict(id='W2', points=[ln('Served 200 customers a day', 'W2.1')])],
-        projects=[dict(id='P1', points=[ln('Made a Python and FastAPI tide alert app that texts 12 friends', 'P1.1', 'P1.t')])], skills=[dict(group='Languages', items=['Python', 'SQL']), dict(group='Tools', items=['Git'])], extras=['X1']), **k}
+        implied=[], projects=[dict(id='P1', points=[ln('Made a Python and FastAPI tide alert app that texts 12 friends', 'P1.1', 'P1.t')])], skills=[dict(group='Languages', items=['Python', 'SQL']), dict(group='Tools', items=['Git'])], extras=['X1']), **k}
 def wr(d=None, p=None, brief=BRIEF, added=(), *more): ai = PretendAI(*([d or draft()] + list(more))); p = p or person(); c = W.write(ai, brief, F.make(p, dict(title=brief['title']), added, TODAY), p.get('contact')); return c, ai
 def lines(c): return ([c['summary']] if c['summary'] else []) + [q for e in c['work'] + c['projects'] for q in e['points']]
 class Writer(unittest.TestCase):
@@ -289,7 +289,7 @@ class Writer(unittest.TestCase):
         for x in ('W1', 'E1', 'P1', 'X1', 'facts', '"id"'): self.assertNotIn(x, t)
     def test_every_line_has_a_real_reference(self): d = draft(); d['work'][0]['points'] = [ln('Led a team of 9'), ln('Won awards', 'Z9'), ln('Cut report load time from 9 seconds to 2', 'W1.2', 'Z1')]; c, _ = wr(d); self.assertEqual([(q['text'], q['facts']) for q in c['work'][0]['points']], [('Cut report load time from 9 seconds to 2', ['W1.2'])])
     def test_a_fact_from_another_job_does_not_count(self): d = draft(); d['work'][1]['points'] = [ln('Built a React tool for the cafe', 'W1.1'), ln('Used SQL at the cafe', 'S1')]; c, _ = wr(d); self.assertEqual([q['text'] for q in c['work'][1]['points']], ['Served 200 customers a day'])
-    def test_no_more_points_than_facts(self): d = draft(); d['work'][1]['points'] = [ln('Served 200 customers a day', 'W2.1'), ln('Helped customers daily', 'W2.1'), ln('Worked in a cafe', 'W2.1', 'W2')]; self.assertEqual(len(wr(d)[0]['work'][1]['points']), 1)
+    def test_points_have_a_limit(self): d = draft(); d['work'][1]['points'] = [ln(t, 'W2.1') for t in ('Served 200 customers a day', 'Handled cash at the counter', 'Prepared drinks to order', 'Kept the counter clean', 'Welcomed new guests')]; self.assertEqual(len(wr(d)[0]['work'][1]['points']), 3); d['work'][0]['points'] = [ln(f'Did a {w} thing', 'W1.1') for w in 'red blue green black white pink grey'.split()]; self.assertLessEqual(len(wr(d)[0]['work'][0]['points']), 6)
     def test_repeated_lines_once(self): d = draft(); d['work'][0]['points'] = [ln('Cut report load time', 'W1.2'), ln('Cut  report load time.', 'W1.1')]; self.assertEqual(len(wr(d)[0]['work'][0]['points']), 1)
     # skills and extras
     def test_skills_are_real(self): c, _ = wr(draft(skills=[dict(group='Languages', items=['sql', 'Rust', 'Python', 'python']), dict(group='Tools', items=['Kubernetes', 'Git'])])); self.assertEqual(c['skills'], [dict(group='Languages', items=['SQL', 'Python']), dict(group='Tools', items=['Git'])])
@@ -431,8 +431,9 @@ class CheckAttacks(unittest.TestCase):
     def test_a_tool_is_not_explained(self):
         for t in ('Cut load time with indexes in PostgreSQL, a relational database', 'Built a page in React, a frontend library, for 40 people'): self.assertTrue(K.problem(t, ['Cut load time with PostgreSQL indexes', 'Built a page in React for 40 people']), t)
         self.assertEqual(K.problem('Used PostgreSQL, a relational database', ['Used PostgreSQL, a relational database']), ''); self.assertEqual(K.problem('Built a page in React, a map and a form', ['Built a page in React, a map and a form']), '')
-    def test_mixing_two_jobs_is_named_in_every_step(self): [self.assertIn('another', x.split('seem')[1][:80]) for x in (W.ASK, K.CHECK, K.FIX)]
-    def test_writer_and_checker_agree_on_general_words(self): self.assertIn('by definition', W.ASK); self.assertIn('by definition', K.CHECK)
+    def test_mixing_two_jobs_is_named_in_every_step(self): [self.assertIn('another', x.split('seem')[1][:80]) for x in (W.ASK, K.CHECK, K.FIX, K.FIXBOLD)]
+    def test_writer_and_checker_agree(self):
+        for x in ('normally involve', 'measured result', 'managing or supervising people', 'named tool', 'certificate, award'): self.assertIn(x, W.ASK); self.assertIn(x, K.BOLD)
     def test_true_lines_never_seen_before(self): self.assertEqual([(t, K.problem(t, [FACTS2[k]])) for t, k in TRUE2 if K.problem(t, [FACTS2[k]])], [])
     def test_lies_never_seen_before(self): m = [t for t, k in LIES2 if not K.problem(t, [FACTS2[k]])]; self.assertEqual(m, [])
     def test_money_that_was_not_money(self): self.assertTrue(K.problem('Raised $1,200', ['Raised 1,200 bees'])); self.assertEqual(K.problem('Raised $1,200', ['Raised 1200 dollars, $1,200']), '')
@@ -525,6 +526,49 @@ class BoldAttacks(unittest.TestCase):
     def test_facts_of_the_wrong_job_named(self): d = draft(); d['work'][0]['points'] = [ln('Served 200 customers', 'W2.1')]; c, _, _ = checked(d); self.assertNotIn('Served 200 customers', [q['text'] for q in c['work'][0]['points']])
     def test_the_checker_never_sees_the_job(self): _, _, ai = checked(draft()); self.assertNotIn('Kubernetes', ai.sent[0][0] + ai.sent[0][1])
     def test_private_details_stay_hidden_though_more_is_sent(self): p = person(work=[dict(title='Owner', org='Okonkwo Design', points=['Built sites', 'Reach me at maya@example.edu or (415) 555-0142'])]); d = draft(work=[dict(id='W1', points=[ln('Designed sites', 'W1.1')])]); _, _, ai = checked(d, None, p); [self.assertNotIn(x, ai.sent[0][1]) for x in ('maya@', '555-0142', 'Okonkwo')]
+def implied(*L): return [dict(item=t, facts=list(f)) for t, *f in L]
+class BoldWriter(unittest.TestCase):
+    """5.9, the revised 5.3: the closest real work, written toward every requirement."""
+    def test_one_fact_may_give_several_points(self): L = ['Designed a shipment tracking page in React', 'Integrated tracking data into a TypeScript interface', 'Tested and debugged the page for 40 dispatchers']; d = draft(); d['work'][0]['points'] = [ln(t, 'W1.1') for t in L]; self.assertEqual([q['text'] for q in wr(d)[0]['work'][0]['points']], L)
+    def test_a_job_without_points_can_get_some(self): p = person(work=[dict(title='Cashier', org='Corner Shop', points=[])]); d = draft(work=[dict(id='W1', points=[ln('Provided customer service at the register', 'W1'), ln('Handled cash and card payments', 'W1'), ln('Restocked shelves', 'W1')])]); self.assertEqual(len(wr(d, p)[0]['work'][0]['points']), 2)
+    def test_nearly_the_same_line_is_said_once(self):
+        d = draft(); d['work'][0]['points'] = [ln('Built a shipment tracking page in React for dispatchers', 'W1.1'), ln('Built a React shipment tracking page for the dispatchers', 'W1.1'), ln('Cut report load time from 9 seconds to 2', 'W1.2')]; self.assertEqual(len(wr(d)[0]['work'][0]['points']), 2)
+    def test_different_lines_with_shared_words_stay(self): d = draft(); d['work'][0]['points'] = [ln('Built a tracking page in React', 'W1.1'), ln('Tested a tracking page in React with dispatchers', 'W1.1')]; self.assertEqual(len(wr(d)[0]['work'][0]['points']), 2)
+    def test_general_skills_the_work_shows(self): c, _ = wr(draft(implied=implied(('REST APIs', 'W1.1'), ('Debugging', 'W1.2', 'P1.1')))); self.assertEqual([(x['text'], x['facts']) for x in c['implied']], [('REST APIs', ['W1.1']), ('Debugging', ['W1.2', 'P1.1'])])
+    def test_a_skill_needs_a_fact_and_a_sane_form(self): c, _ = wr(draft(implied=implied(('Teamwork',), ('Teamwork', 'Z9'), ('Python', 'P1.1'), ('x' * 60, 'W1.1'), ('a, b', 'W1.1'), ('', 'W1.1'), ('Testing', 'W1.1'), ('testing', 'W1.1')))); self.assertEqual([x['text'] for x in c['implied']], ['Testing'])
+    def test_not_too_many(self): self.assertLessEqual(len(wr(draft(implied=implied(*[(f'Skill {w}', 'W1.1') for w in 'a b c d e f g h i j k l m n'.split()])))[0]['implied']), 8)
+    def test_an_answer_without_them_still_works(self): self.assertEqual(wr()[0]['implied'], [])
+    def test_they_are_shown_only_after_the_check(self):
+        d = draft(implied=implied(('REST APIs', 'W1.1'), ('Pottery', 'W1.1'), ('Kubernetes', 'W1.1'))); self.assertNotIn('REST', json.dumps(W.visible(wr(d)[0]))); c, _, ai = checked(d, PretendChecker(['Pottery'])); t = json.dumps(W.visible(c)); self.assertIn('REST APIs', t); self.assertNotIn('Pottery', t); self.assertNotIn('Kubernetes', t); self.assertNotIn('implied', c); self.assertIn('skills section: REST APIs', ai.sent[0][1])
+    def test_a_refused_skill_is_not_rewritten(self): _, ch, ai = checked(draft(implied=implied(('Pottery', 'W1.1'))), PretendChecker(['Pottery'])); self.assertEqual(len(ai.sent), 1); self.assertEqual(ch, [])
+    def test_no_skills_before(self): p = person(skills=[]); c, _, _ = checked(draft(skills=[], implied=implied(('Teamwork', 'W1.1'))), None, p); self.assertEqual([i for g in c['skills'] for i in g['items']], ['Teamwork']); self.assertIn('skills', c['order'])
+    def test_the_prompt_asks_for_every_requirement(self): [self.assertIn(x, W.ASK) for x in ('one by one', 'exact words', 'new points', 'never invent')]
+    def test_shape(self): self.assertIn('implied', W.SHAPE['required'])
+    def test_a_bold_resume_comes_out_whole(self):
+        d = draft(summary=ln('Computer science student who designs and ships React web applications for 40 daily users.', 'E1', 'W1.1')); d['work'][0]['points'] = [ln('Designed and developed a frontend shipment tracking application in React and TypeScript for 40 dispatchers', 'W1.1'), ln('Implemented API integration and state management', 'W1.1'), ln('Optimized report performance, cutting load time from 9 seconds to 2', 'W1.2')]; c, ch, _ = checked(d); self.assertEqual(len(c['work'][0]['points']), 3); self.assertEqual(ch, [])
+class BoldWriterAttacks(unittest.TestCase):
+    def skills(self, *L, **k): c, _, _ = checked(draft(implied=implied(*[(x, 'W1.1') for x in L]), **k)); return [x for x in L if x in json.dumps(W.visible(c), ensure_ascii=False)]
+    def test_skills_that_are_claims(self): self.assertEqual(self.skills('Spanish', 'English', 'People management', 'Team management', 'Staff supervision', 'Bachelor’s degree', 'MBA'), []); self.assertEqual(self.skills('Certified Scrum Master', '10 years experience', 'Expert debugging', 'CPR certified', 'Award-winning design', 'CS degree', 'Team leadership'), [])
+    def test_skills_that_are_tools(self): self.assertEqual(self.skills('Figma', 'Salesforce', 'AWS', 'React Native', 'QuickBooks', 'Swift', 'JIRA'), []); self.assertEqual(self.skills('Epic', 'CAD', 'Google Analytics', 'Bloomberg Terminal'), [])
+    def test_a_language_the_person_speaks_is_fine(self): self.assertEqual(K.problem('Served customers in Spanish', ['Speaks Spanish', 'Served customers'], True), ''); self.assertTrue(K.problem('Spanish-speaking customer service', ['Speaks French'], True)); self.assertEqual(K.problem('Earned a bachelor’s degree in Biology', ['Bachelor of Science, Biology'], True), '')
+    def test_odd_items(self):
+        for x in (None, '', '   ', '[NAME]', '[W1.1]', '<b>Testing</b>', 7): c, _ = wr(draft(implied=[dict(item=x, facts=['W1.1'])])); self.assertEqual(c['implied'], [], x)
+    def test_a_skill_cannot_borrow_a_tool_from_elsewhere(self): p = person(); p['projects'][0]['points'].append('Ran it in Docker'); c, _, _ = checked(draft(implied=implied(('Docker', 'W1.1'))), None, p); self.assertNotIn('Docker', json.dumps(W.visible(c)))
+    def test_more_points_still_fit_the_page(self):
+        p = person(work=[dict(title='T', org=f'O{i}', points=[f'Did {i} {k} ' + 'word ' * 25 for k in range(5)]) for i in range(7)]); d = draft(work=[dict(id=f'W{i + 1}', points=[ln(f'Made {w} number things for {i} ' + 'stuff ' * 20, f'W{i + 1}.1') for w in 'red blue green black white pink'.split()]) for i in range(7)], implied=implied(*[(f'Skill {w}', 'W1.1') for w in 'abcdefgh'])); c, _, _ = checked(d, None, p); self.assertLessEqual(W.length(c), W.PAGE); self.assertEqual(len(c['work']), 7)
+    def test_two_new_points_on_one_fact_that_both_fail_give_it_back_once(self): d = draft(); d['work'][0]['points'] = [ln('Built a Redux tool', 'W1.1'), ln('Built a Kafka tool', 'W1.1')]; c, _, _ = checked(d); self.assertEqual([q['text'] for q in c['work'][0]['points']], [PERSON['work'][0]['points'][0]])
+    def test_numbers_that_differ_are_not_repeats(self): self.assertFalse(W.same('Cut load time of the main weekly report for users from 9 to 2', 'Cut load time of the main weekly report for users from 9 to 3') and W.same('Built React page', 'Built Vue page'))
+    def test_random_answers_never_crash_or_invent(self):
+        import random; rnd = random.Random(9); w = 'Led Built React AWS Docker 40 400 Spanish manager team award testing the of with [W1.1] [NAME] customer service API degree Google'.split()
+        for _ in range(200):
+            say = lambda: ' '.join(rnd.choice(w) for _ in range(rnd.randint(0, 6))); d = draft(implied=[dict(item=say(), facts=[rnd.choice(['W1.1', 'P1.1', 'Z', 'W2'])]) for _ in range(9)]); d['work'][0]['points'] = [ln(say(), 'W1.1') for _ in range(6)]
+            c, _, _ = checked(d); s = ' '.join([i for g in c['skills'] for i in g['items']] + [q['text'] for q in c['work'][0]['points']]); [self.assertNotIn(x, s) for x in ('AWS', 'Docker', '400', 'Google', 'Spanish', 'degree')]
+class BoldWriterLive(unittest.TestCase):
+    """Found by reading what the real AI wrote."""
+    def test_no_my(self): d = draft(); d['work'][0]['points'] = [ln('Balanced my drawer and told my manager', 'W1.1')]; self.assertEqual(wr(d)[0]['work'][0]['points'][0]['text'], 'Balanced the drawer and told the manager')
+    def test_skills_start_with_a_capital(self): c, _ = wr(draft(implied=implied(('data analysis', 'W1.1'), ('iOS testing', 'W1.1')))); self.assertEqual([x['text'] for x in c['implied']], ['Data analysis', 'iOS testing'])
+    def test_being_supervised_is_not_managing(self): F_ = ['Drew blood with a nurse watching']; self.assertEqual(K.problem('Drew blood under nurse supervision', F_, True), ''); self.assertEqual(K.problem('Drew blood under the direct supervision of a nurse', F_, True), ''); self.assertTrue(K.problem('Drew blood and handled supervision of nurses', F_, True)); self.assertTrue(K.problem('Supervised nurses under pressure', F_, True))
+    def test_traits_are_not_skills(self): self.assertIn('not a trait', W.ASK)
 class PretendMatcher:
     """Not a real AI. marks: {'r1': (mark, words of a line in A, mark, words of a line in B)}. Everything else is missing."""
     def __init__(self, marks=None, why=(), talk=(), reason='Uses their word', ask='Have you used this in a class or project?', leave=(), raw=None): self.marks, self.why, self.talk, self.reason, self.ask, self.leave, self.raw, self.sent = marks or {}, why, talk, reason, ask, leave, raw, []

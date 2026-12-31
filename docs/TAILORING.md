@@ -10,8 +10,8 @@
 | 5.6 Split screen | **done** |
 | 5.7 Automatic runs | **done** |
 | 5.8 Fact check, new rule (revises 5.4) | **done** |
-| 5.9 Writer (revises 5.3) | next |
-| 5.10 Sections (revises 5.3) | |
+| 5.9 Writer (revises 5.3) | **done** |
+| 5.10 Sections (revises 5.3) | next |
 | 5.11 Page, PDF and Word (revises 5.6) | |
 | 5.12 Score (revises 5.5) | |
 | 5.13 Resumes already made (extends 5.7) | |
@@ -88,6 +88,8 @@ All of it is in `parts/tailor/`. Only the AI the person connected does the work,
 **Weak or not tested:** a first or last name that is also one of the person's skills (Julia) isn't hidden. A nickname isn't either. Company and school names are sent, because the AI needs them. A summary paragraph on the original resume isn't in the profile, so it isn't used.
 
 ## 5.3 Writer (`writer.py`)
+*What the writer aims for was replaced by 5.9. What code decides (employers, titles, dates, schools, links, page length) still holds.*
+
 **Purpose:** write the resume for this job from the brief and the facts.
 
 **Input:** `write(ask, brief, start, contact)`: the output of 5.1 and 5.2, and the contact details, which are only used to hide them. The AI gets the brief and the numbered facts. It never gets the raw posting, eligibility requirements or contact details.
@@ -362,3 +364,29 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Bugs found and fixed by attacking it:** "tech lead", "head of", "principal engineer", "summa cum laude", "founded a company", "managed the page and its engineers" and tools in small letters (tailwind, firebase) passed the code.
 
 **Weak:** a vague result without a number ("cut waiting times") is stopped only by the AI. The AI refused one fair line, "Led development of…"; such a line falls back to weaker words, never to a false one.
+
+## 5.9 Writer (`writer.py`, revises 5.3)
+**Purpose:** go through every requirement and write the closest real work toward it, in the posting's words.
+
+**What changed from 5.3:**
+- The instructions ask for new points, the steps such work normally involves, confident verbs and professional names for ordinary duties. They state the same limit as the check in 5.8.
+- One fact may give several points: two for each fact plus one, at least 2 and at most 6 for a job or project. A job with only a title can get two.
+- Two points that say nearly the same are kept once.
+- New in the answer: `implied`, up to 8 general skills the work shows, each naming its facts. They are judged like any line, and one that doesn't hold up is dropped without a rewrite. `check` puts the rest with the person's skills, so nothing shows before it was checked.
+- Code turns "my" into "the" in points.
+
+**AI requests:** one to write, then one to three to check, as before.
+
+**Tests:** `BoldWriter` (14), `BoldWriterAttacks` (9), `BoldWriterLive` (4). Before the code, 11 of the first 14 failed; the other 3 already held. 12 deliberate breaks, all caught.
+
+**Old tests changed, because the rule changed:**
+- `test_no_more_points_than_facts` is now `test_points_have_a_limit`.
+- `test_writer_and_checker_agree_on_general_words` is now `test_writer_and_checker_agree`: the writer and the resume check must state the same limit.
+
+**Bugs found and fixed:**
+1. By attacking it: "Spanish", "People management", "Bachelor's degree" and "Google" passed the code as skills. An empty item became a skill called "None", and a hidden name could become one.
+2. By reading live results: "my drawer", mixed capitals, traits listed as skills, and "under nurse supervision" taken for managing people.
+
+**Live (Claude Code, 22 requests):** six real public postings with made-up people: software, marketing, finance, medical assistant, warehouse, and one hopeless match. No invented tool, number, employer, title or degree came out. Three lines were corrected by the check. For the hopeless match (a stocker and a motion design internship) the resume stayed short and didn't pretend.
+
+**Weak:** a new point says what such work normally involves, which may not be true for this person. The page tells them to read it (5.11).

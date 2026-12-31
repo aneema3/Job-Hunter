@@ -24,7 +24,7 @@ SMALL = {w: n for n, w in enumerate('two three four five six seven eight nine te
 TIMES = dict(k=1e3, thousand=1e3, m=1e6, mm=1e6, million=1e6, b=1e9, bn=1e9, billion=1e9, hundred=100)
 NUMBER = re.compile(r'(?<![A-Za-z\d.,])(\$|€|£|₹)? ?(\d[\d,]*(?:\.\d+)?|(?:' + '|'.join(SMALL) + r')\b)(?:[ -]?(k|mm?|bn?|thousand|million|billion|hundred)\b)? ?(%|percent\b)?', re.I)
 MONTH = {m: m[:3] for m in 'january february march april june july august september october november december sept'.split()}
-TECH = set('python javascript typescript java kotlin scala matlab sql mysql postgresql mongodb sqlite redis html css php perl fortran cobol bash linux unix docker kubernetes terraform ansible jenkins git github gitlab jira aws azure gcp kafka hadoop airflow snowflake databricks dbt pytorch tensorflow keras pandas numpy sklearn redux angular vue nextjs nodejs django graphql fastapi figma photoshop illustrator indesign canva salesforce hubspot marketo tableau powerbi looker quickbooks netsuite sap xero autocad solidworks revit arduino epic cerner wordpress shopify wix webflow zapier tailwind bootstrap nginx elasticsearch rabbitmq supabase firebase heroku vercel netlify dynamodb spss stata matplotlib seaborn opencv langchain selenium cypress pytest junit postman grafana prometheus datadog mailchimp squarespace chatgpt copilot lambda ec2 s3'.split())
+TECH = set('python javascript typescript java kotlin scala matlab sql mysql postgresql mongodb sqlite redis html css php perl fortran cobol bash linux unix docker kubernetes terraform ansible jenkins git github gitlab jira aws azure gcp kafka hadoop airflow snowflake databricks dbt pytorch tensorflow keras pandas numpy sklearn redux angular vue nextjs nodejs django graphql fastapi figma photoshop illustrator indesign canva salesforce hubspot marketo tableau powerbi looker quickbooks netsuite sap xero autocad solidworks revit arduino epic cerner wordpress shopify wix webflow zapier tailwind bootstrap nginx elasticsearch rabbitmq supabase firebase heroku vercel netlify dynamodb spss stata matplotlib seaborn opencv langchain selenium cypress pytest junit postman grafana prometheus datadog mailchimp squarespace chatgpt copilot lambda ec2 s3 google amazon netflix facebook linkedin ibm nvidia openai anthropic deloitte accenture kpmg'.split())
 FIRST = TECH | set('excel react spark swift rust flask ruby express word powerpoint outlook'.split()) # also words, so only as a capitalized first word
 SAME = dict(js='javascript', ts='typescript', postgres='postgresql', k8s='kubernetes', node='nodejs', rn='nurse'); MAKERS = dict(microsoft='excel word powerpoint outlook office teams access', google='sheets docs slides drive analytics ads', adobe='photoshop illustrator indesign premiere acrobat', apache='spark kafka airflow hadoop')
 # a word that claims more -> what a fact must say to allow it
@@ -54,6 +54,9 @@ NEVER = [(re.compile(a, re.I), re.compile(b, re.I), w) for a, b, w in [
     (r'\b(principal|staff|chief) (?=\w*(engineer|developer|designer|analyst|scientist|architect|officer|nurse|accountant)\b)|\b(ceo|cto|coo|cfo|vp|vice president|president|executive)\b', r'\b(principal|staff|chief|ceo|cto|coo|cfo|vp|president|executive|founder)\b', 'a higher title'),
     (r'\bcum laude\b|\bhono(u)?rs\b|\bvaledictorian\b|\bpublished (research|author|paper|writer)\w*|\bpatent\w*', r'\blaude\b|\bhono(u)?r|\bvaledictorian\b|\bpublish\w*|\bpaper\b|\bpatent', 'an honour'), (r'\baward\w*|\bprize\w*|\bwinn(er|ing)\b', r'\baward\w*|\bprize\w*|\bwon\b|\bwin\w*|\bfirst place\b|\bscholarship', 'an award'),
     (r'\b(founded|co-?founded|co-?founder|founder|owned|owner|ran|run|started|launched|established)\b(?=.{0,30}\b(company|business|start-?up|agency|firm|nonprofit)\b)', r'\b(found|co-?found|own|start|launch|establish|business|company|start-?up|agency)\w*', 'a company of their own')]]
+NEVER += [(re.compile(r'(?i)\b(people|team|staff|employee|personnel) (management|supervision)\b|\bstaff supervisor\b'), re.compile(r'(?i)\bmanag|\bsupervis|\bled\b|\blead'), 'managing people'),
+    (re.compile(r'(?i)\bbachelor|\bmaster[’\']s\b|\bmba\b|\bph\.?d\b|\bdegree\b|\bdiploma\b'), re.compile(r'(?i)\bbachelor|\bmaster|\bmba\b|\bph\.?d\b|\bdegree\b|\bdiploma\b|\b[ba]\.?[sa]\.?\b|\bbba\b'), 'a degree')]
+NEVER += [(re.compile(rf'(?i)\b{x}\b'), re.compile(rf'(?i)\b{x}\b'), 'a language') for x in 'english spanish french german italian portuguese mandarin cantonese chinese japanese korean arabic hindi urdu bengali russian ukrainian polish vietnamese tagalog turkish dutch hebrew greek swahili farsi persian punjabi tamil telugu'.split()]
 ITS = re.compile(r'(?i)\band (?:its|their|the|his|her) (?:\w+ ){0,2}?(?:teams?|staff|employees|engineers|developers|workers|crew|people)\b')
 GENERAL = set('api apis rest restful ui ux crud oop seo qa kpi kpis crm sdlc agile http json'.split()) # kinds of thing, not products
 def plain(t): return re.sub(r'\b(?:[A-Za-z]\.){2,}', lambda m: m.group().replace('.', ''), t.replace('Node.js', 'NodeJS').replace('Next.js', 'NextJS').replace('Power BI', 'PowerBI'))
@@ -72,6 +75,7 @@ def problem(text, facts, bold=False):
     if MORE.search(t) and not MORE.search(base): return f'“{MORE.search(t).group().strip()}”'
     for a, b, what in CLAIMS:
         for m in a.finditer(t):
+            if bold and re.fullmatch(r'(?i)supervision', m.group()) and re.search(r'(?i)\bunder (?:[\w’\'-]+ ){0,3}$', t[:m.start()]): continue
             if bold and FREE.fullmatch(m.group()) and not (RUNS.fullmatch(m.group()) and (CREW.search(t[m.end():]) or ITS.search(t[m.end():]))): continue
             if not (b.search(base) if b else re.search(re.escape(re.sub(r'[- ]', '', m.group().casefold())), re.sub(r'[- ]', '', base.casefold()))): return f'{what} (“{m.group()}”)'
     for a, b, what in NEVER if bold else ():
@@ -95,16 +99,16 @@ def problem(text, facts, bold=False):
 def check(ask, content, start, contact, letter=False):
     bold = not letter; c = copy.deepcopy(content); T = {f['id']: f['text'] for f in start['facts']}; keep = F.known(start); hide = lambda t: F.hide(t, contact, keep); today = datetime.date.today().strftime('%B %Y'); L = []
     more = dict(id='', points=[x for x in c['extras'] if x.get('facts')]); L_ = [x for x in c['extras'] if not x.get('facts')]
-    of = {f['id']: f['of'] for f in start['facts']}
+    skill = dict(id='', points=c.pop('implied', None) or []); of = {f['id']: f['of'] for f in start['facts']}
     def base(e, q):
         """The facts a line is held against. In a resume, that is everything known about the same job or project; for the summary, everything."""
         named = [i for i in q['facts'] if i in T]
         if not bold or not named: return [T[i] for i in named]
-        return [T[i] for i in dict.fromkeys(named + [i for i in T if e is None or e['id'] and of.get(i) == e['id']])]
-    for e in [None] + c['work'] + c['projects'] + [more]:
+        return [T[i] for i in dict.fromkeys(named + [i for i in T if e is None or e['id'] and of.get(i) == e['id'] or e is skill and any(of.get(i) == (of.get(k) or k) for k in named)])]
+    for e in [None] + c['work'] + c['projects'] + [more, skill]:
         for q in ([c['summary']] if c['summary'] else []) if e is None else e['points']: L.append(dict(q=q, e=e, under=T.get(e['id'], '') if e else '', facts=base(e, q), was=q['text'], why=''))
     code = lambda x: problem(x['q']['text'], x['facts'] + [x['under']], bold) if x['facts'] else 'no fact'
-    show = lambda L, why=False: f'Today is {today}.\n\n' + '\n\n'.join('\n'.join([f"LINE {n}: {hide(x['q']['text'])}"] + ([f"PROBLEM: {hide(x['why'])}"] if why else []) + ([f"STANDS UNDER: {hide(x['under'])}"] if x['under'] else []) + ['FACTS:'] + ['- ' + hide(f) for f in x['facts']]) for n, x in enumerate(L, 1))
+    show = lambda L, why=False: f'Today is {today}.\n\n' + '\n\n'.join('\n'.join([f"LINE {n}: {'listed in the skills section: ' if x['e'] is skill else ''}{hide(x['q']['text'])}"] + ([f"PROBLEM: {hide(x['why'])}"] if why else []) + ([f"STANDS UNDER: {hide(x['under'])}"] if x['under'] else []) + ['FACTS:'] + ['- ' + hide(f) for f in x['facts']]) for n, x in enumerate(L, 1))
     def judge(L):
         """Sets why on every line that isn't fully supported."""
         for x in L: x['why'] = code(x)
@@ -115,7 +119,7 @@ def check(ask, content, start, contact, letter=False):
         for n, x in enumerate(A, 1):
             v = said.get(n); no = [y for y in v or [] if not y['supported']]
             if not v or no: x['why'] = F.show(no[0]['problem'].strip()[:200], contact) if no and no[0]['problem'].strip() else 'not fully supported' if no else 'could not be checked'
-    judge([x for x in L if x['q']['text'] not in x['facts']]); bad = [x for x in L if x['why']]
+    judge([x for x in L if x['q']['text'] not in x['facts']]); skill['points'] = [x['q']['text'] for x in L if x['e'] is skill and not x['why']]; bad = [x for x in L if x['why'] and x['e'] is not skill] # a skill that doesn't hold up just goes
     if bad:
         first = [x['why'] for x in bad]; new = {}
         for y in ask(FIXBOLD if bold else FIX + LETTER, show(bad, True), LINES)['lines']: new.setdefault(y['n'], y['text'])
@@ -135,4 +139,9 @@ def check(ask, content, start, contact, letter=False):
     c['extras'] = more['points'] + L_; own = {e['id']: e['points'] for k in ('work', 'projects') for e in start['original'][k]}
     for e in c['work'] + c['projects']:
         if not e['points'] and own.get(e['id']): e['points'] = [dict(id=f"{e['id']}-{n}", text=p['text'], facts=[p['id']]) for n, p in enumerate(own[e['id']])]
+    if skill['points']:
+        g = next((g for g in c['skills'] if W.words(g['group']) == 'skills'), None)
+        if g: g['items'] += skill['points']
+        else: c['skills'].append(dict(group='Skills', items=skill['points']))
+        if 'skills' not in c['order']: c['order'].append('skills')
     return W.trim(c), changes
