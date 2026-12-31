@@ -633,16 +633,18 @@ class SectionAttacks(unittest.TestCase):
         import random; rnd = random.Random(3); T = ['Design', 'Experience', 'Google', 'Leadership', '', 'Data Analysis', 'work', 'Honors', 'skills', None, 'Web Development']; w = 'Tested Built React AWS 40 400 pages award course Google tool the for with'.split()
         for _ in range(300):
             say = lambda: ' '.join(rnd.choice(w) for _ in range(rnd.randint(0, 6))); d = draft(sections=[sec(rnd.choice(T), *[ln(say(), rnd.choice(['W1.1', 'X1', 'P1.1', 'E1', 'Q'])) for _ in range(rnd.randint(0, 7))]) for _ in range(rnd.randint(0, 5))], order=[dict(section=rnd.choice(T), title=rnd.choice(T)) for _ in range(rnd.randint(0, 9))]); c, _, _ = checked(d); o = c['order']; self.assertEqual(len(o), len(set(o))); self.assertTrue({'work', 'education', 'skills'} <= set(o)); self.assertTrue(all(W.holds(c, k) for k in o)); self.assertEqual({x['id'] for x in c['sections']}, set(o) - set(W.TITLES)); s = json.dumps(W.visible(c)); [self.assertNotIn(x, s) for x in ('AWS', '400', 'Google')]; self.assertTrue('Dean' in s, d)
+FLIP = getattr(M, 'flip', None); M.flip = lambda *a: False # tests say what A and B are; BoldScore checks the real one
 class PretendMatcher:
     """Not a real AI. marks: {'r1': (mark, words of a line in A, mark, words of a line in B)}. Everything else is missing."""
     def __init__(self, marks=None, why=(), talk=(), reason='Uses their word', ask='Have you used this in a class or project?', leave=(), raw=None): self.marks, self.why, self.talk, self.reason, self.ask, self.leave, self.raw, self.sent = marks or {}, why, talk, reason, ask, leave, raw, []
     def __call__(self, i, m, s):
         import re; self.sent.append((i, m, s)); L = re.findall(r'^([AB]\d+): (.*)$', m, re.M); at = lambda side, t: [t] if t and re.fullmatch(r'[A-Z]\d+', t) else [n for n, x in L if n[0] == side and t and t in x][:1]; R = re.findall(r'^(r\d+)[ :]', m, re.M); none = ('missing', '', 'missing', '')
         a = dict(marks=[dict(id=r, a=dict(mark=x[0], lines=at('A', x[1])), b=dict(mark=x[2], lines=at('B', x[3]))) for r in R if r not in self.leave for x in [self.marks.get(r, none)]], why=[dict(text=t, lines=at('B', w)) for t, w in self.why], differences=[dict(line=n, reason=self.reason) for n, _ in L if n[0] == 'B'], questions=[dict(id=r, ask=self.ask) for r in R], talk=[dict(text=t, lines=at('B', w)) for t, w in self.talk])
-        return self.raw(a, len(self.sent)) if self.raw else a
+        a = self.raw(a, len(self.sent)) if self.raw else a; return {k: a[k] for k in s['properties']}
 def rq(i, text, must=True, kind='skill'): return dict(id=i, text=text, must=must, kind=kind)
+# tests of the marks count only the marks, so their brief has no search words
 def matched(ai=None, d=None, p=None, reqs=None, brief=None, fixes=(), added=()):
-    p = p or person(); b = {**(brief or BRIEF), **({'requirements': reqs} if reqs is not None else {})}; s = F.make(p, dict(title='Software Intern'), added, TODAY); c = W.write(PretendAI(d or draft()), b, s, p['contact']); ai = ai or PretendMatcher(); return M.make(ai, b, s, c, p['contact'], fixes, TODAY), c, ai
+    p = p or person(); b = {**(brief or BRIEF), **({'requirements': reqs, 'keywords': []} if reqs is not None and not brief else {})}; s = F.make(p, dict(title='Software Intern'), added, TODAY); c = W.write(PretendAI(d or draft()), b, s, p['contact']); ai = ai or PretendMatcher(); return M.make(ai, b, s, c, p['contact'], fixes, TODAY), c, ai
 REACT = ('shown', 'dispatchers', 'shown', 'dispatchers')
 class Match(unittest.TestCase):
     def row(self, o, i='r1'): return next(r for r in o['rows'] if r['id'] == i)
@@ -665,7 +667,7 @@ class Match(unittest.TestCase):
     def test_no_loss_when_nothing_changed(self): o, _, _ = matched(PretendMatcher({'r1': ('shown', 'Served 200', 'missing', '')}), reqs=[rq('r1', 'Customer service')]); self.assertEqual(self.row(o)['after'], 'shown'); self.assertTrue(self.row(o)['lines'])
     def test_real_gain_counts(self): o, _, _ = matched(PretendMatcher({'r1': ('missing', '', 'shown', 'internal tools')}), reqs=[rq('r1', 'Builds internal tools')]); self.assertEqual(o['score'], dict(before=0, after=100)); self.assertIn('0', o['note']); self.assertIn('100', o['note'])
     def test_real_loss_is_said(self): o, _, _ = matched(PretendMatcher({'r1': ('shown', 'load time', 'missing', '')}), draft(work=[dict(id='W1', points=[ln('Built a React tool', 'W1.1')])]), reqs=[rq('r1', 'Speeds things up')]); self.assertEqual(o['score'], dict(before=100, after=0)); self.assertIn('lower', o['note'])
-    def test_no_help_is_said(self): o, _, _ = matched(PretendMatcher({'r1': REACT})); self.assertEqual(o['score']['before'], o['score']['after']); self.assertIn('didn’t raise', o['note']); self.assertIn('add', o['note'])
+    def test_no_help_is_said(self): o, _, _ = matched(PretendMatcher({'r1': REACT})); self.assertEqual(o['score']['before'], o['score']['after']); self.assertIn('didn’t raise', o['note']); self.assertIn('Add', o['note'])
     def test_named_tool_must_be_there(self):
         for t, want in (('Experience with Kubernetes', 'partly'), ('Python, Kubernetes or Docker', 'partly'), ('React or Angular', 'shown'), ('Knows SQL', 'partly'), ('Builds things people use', 'shown')): self.assertEqual(self.row(matched(PretendMatcher({'r1': REACT}), reqs=[rq('r1', t)])[0])['after'], want, t)
     def test_years_are_counted(self):
@@ -691,10 +693,10 @@ class Match(unittest.TestCase):
         for t in ('', 'You should add Docker to your resume.', 'x' * 400 + '?', 'Say you know Docker, ok?'): a = matched(PretendMatcher(ask=t))[0]['missing'][0]['ask']; self.assertTrue(a.endswith('?') and a != t, t)
     def test_fixes_are_counted(self): self.assertEqual(matched(fixes=[dict(was='a', now='b', why='c', how='reworded')])[0]['fixed'], 1)
     # requests
-    def test_one_request(self): self.assertEqual(len(matched()[2].sent), 1)
+    def test_two_requests(self): self.assertEqual(len(matched()[2].sent), 2)
     def test_the_ai_is_not_told_which_is_tailored(self): i, m, _ = matched()[2].sent[0]; self.assertIsNone(__import__('re').search(r'(?i)tailor|original|improved|rewritten|before|after', i + m))
     def test_private_details_stay_hidden(self):
-        p = person(work=[dict(title='Owner', org='Okonkwo Design', points=['Ran Okonkwo Design from 12 Elm St, maya@example.edu'])], answers=dict(gender='Woman', sponsorship='Yes')); o, _, ai = matched(d=draft(summary=ln(''), work=[]), p=p); s = ai.sent[0][0] + ai.sent[0][1]
+        p = person(work=[dict(title='Owner', org='Okonkwo Design', points=['Ran Okonkwo Design from 12 Elm St, maya@example.edu'])], answers=dict(gender='Woman', sponsorship='Yes')); o, _, ai = matched(d=draft(summary=ln(''), work=[]), p=p); s = ''.join(x[0] + x[1] for x in ai.sent)
         for x in ('Okonkwo', 'maya@', 'Elm', 'Maya', 'Woman', 'gender', 'sponsorship'): self.assertNotIn(x, s)
     def test_hidden_words_come_back(self): p = person(work=[dict(title='Owner', org='Okonkwo Design', points=['Ran Okonkwo Design'])]); o, _, _ = matched(PretendMatcher(why=[('Ran [NAME] Design', 'Ran')]), draft(summary=ln(''), work=[]), p); self.assertEqual(o['why'][0]['text'], 'Ran Okonkwo Design')
     def test_shape(self):
@@ -704,7 +706,7 @@ class Match(unittest.TestCase):
             if s.get('type') == 'array': walk(s['items'])
         walk(s)
     def test_left_out_requirements_are_asked_again(self):
-        two = lambda a, n: {**a, 'marks': a['marks'] if n == 2 else []}; o, _, ai = matched(PretendMatcher({'r1': REACT}, raw=two)); self.assertEqual(len(ai.sent), 2); self.assertEqual(self.row(o)['after'], 'shown')
+        two = lambda a, n: {**a, 'marks': a['marks'] if n == 2 else []}; o, _, ai = matched(PretendMatcher({'r1': REACT}, raw=two)); self.assertEqual(len(ai.sent), 3); self.assertEqual(self.row(o)['after'], 'shown')
     def test_never_answered_is_an_error(self):
         ai = PretendMatcher(raw=lambda a, n: {**a, 'marks': []})
         with self.assertRaises(M.Trouble) as e: matched(ai)
@@ -760,17 +762,70 @@ class Loose(unittest.TestCase):
     def test_nothing_added_changes_nothing(self): self.assertEqual([x['id'] for x in wr()[0]['extras']], ['X1'])
 
 R = load('part')
+class BoldScore(unittest.TestCase):
+    """5.12, the revised 5.5: both resumes read as a recruiter skims, without knowing which is which, and the posting's words count."""
+    R = staticmethod(lambda *x: [dict(must=m, kind=k, before=b, after=a) for m, k, b, a in x]); V = staticmethod(lambda *x: [dict(term='t', must=m, before=b, after=a) for m, b, a in x])
+    def test_by_hand(self):
+        r = self.R((True, 'skill', 'partly', 'shown')); self.assertEqual(M.score(r, self.V((True, False, True))), dict(before=35, after=100)); self.assertEqual(M.score(r, self.V((True, True, True), (False, False, True))), dict(before=58, after=100)); self.assertEqual(M.score(r, []), dict(before=50, after=100)); self.assertIsNone(M.score([], self.V((True, True, True))))
+    def test_words_alone_cannot_carry_it(self): self.assertEqual(M.score(self.R((True, 'skill', 'missing', 'missing')), self.V((True, False, True))), dict(before=0, after=30))
+    def flipped(self, *a, **k):
+        old = M.flip; M.flip = lambda *x: True
+        try: return matched(*a, **k)
+        finally: M.flip = old
+    def test_blind(self): _, _, ai = matched(); i, m, s = ai.sent[0]; self.assertEqual(list(s['properties']), ['marks']); self.assertNotRegex((i + m).casefold(), r'tailored|rewritten|original|changed|improved'); self.assertIn('skims', i)
+    def test_the_two_may_be_shown_the_other_way_round(self):
+        mark = lambda a, b: PretendMatcher({'r1': ('shown', a, 'missing', b)}); o, _, ai = self.flipped(mark('internal tools', ''), reqs=[rq('r1', 'Builds internal tools')]); self.assertEqual(o['score'], dict(before=0, after=100)); self.assertTrue(o['rows'][0]['lines']); m = ai.sent[0][1]; self.assertLess(m.index('internal tools', m.index('RESUME A:')), m.index('RESUME B:'))
+    def test_which_comes_first_is_fixed_for_a_resume_but_varies(self): L = [FLIP(f'k{n}') for n in range(200)]; self.assertEqual(L, [FLIP(f'k{n}') for n in range(200)]); self.assertTrue(60 < sum(L) < 140)
+    def same(self, flip):
+        p = person(); s = F.make(p, dict(title='x'), today=TODAY); o = s['original']; c = dict(json.loads(json.dumps(o)), summary=None, pages=1, order=['education', 'work', 'projects', 'skills', 'extras']); [e.update(points=[dict(id=q['id'], text=q['text'], facts=[q['id']]) for q in e['points']]) for e in c['work'] + c['projects']]
+        ai = PretendMatcher({'r1': ('missing', '', 'shown', 'dispatchers'), 'r2': ('partly', 'Git', 'shown', 'Git')}); old = M.flip; M.flip = lambda *x: flip
+        try: return M.make(ai, BRIEF, s, c, p['contact'], (), TODAY)
+        finally: M.flip = old
+    def test_the_same_resume_twice_scores_the_same(self):
+        for flip in (True, False): x = self.same(flip)['score']; self.assertEqual(x['before'], x['after'])
+    def test_the_explanation_is_asked_apart(self): o, c, ai = matched(); self.assertEqual(len(ai.sent), 2); i, m, s = ai.sent[1]; self.assertNotIn('marks', s['properties']); self.assertIn('Built a React and TypeScript tracking tool', m); self.assertIn(PERSON['work'][0]['points'][0], m); self.assertIn('NOT SHOWN', m)
+    def test_words_are_in_the_score(self): b = {**BRIEF, 'keywords': [dict(term='internal tools', must=True)]}; o, _, _ = matched(PretendMatcher({'r1': REACT, 'r2': REACT}), brief=b); self.assertEqual(o['score'], dict(before=70, after=100)) if o['rows'][1]['after'] == 'shown' else self.assertEqual(o['score']['after'] - o['score']['before'], 30)
+    def test_the_explanation_can_fail_without_a_wrong_score(self):
+        ai = PretendMatcher(raw=lambda a, n: a if n == 1 else (_ for _ in ()).throw(server.Unavailable('x', 'limit')))
+        with self.assertRaises(server.Unavailable): matched(ai)
+    def test_shapes(self):
+        def walk(s):
+            if s.get('type') == 'object': self.assertIs(s['additionalProperties'], False); self.assertEqual(set(s['required']), set(s['properties'])); [walk(x) for x in s['properties'].values()]
+            if s.get('type') == 'array': walk(s['items'])
+        _, _, ai = matched(); [walk(s[2]) for s in ai.sent]
+    def test_the_explanation_only_reads_the_tailored_one(self): # also when that one was shown first
+        o, c, ai = self.flipped(PretendMatcher({'r1': REACT})); self.assertRegex(ai.sent[1][1], r'(?m)^A1: '); self.assertNotRegex(ai.sent[1][1], r'(?m)^B1: '); self.assertTrue(all(x['line'] for x in o['changed'] if x['what'] == 'reworded'))
+    def test_reasons_are_kept_when_shown_first(self):
+        class Says(PretendMatcher):
+            def __call__(self, i, m, s): a = super().__call__(i, m, s); n = __import__('re').findall(r'(?m)^(A\d+): Built a React and', m); return {**a, 'why': [dict(text='Built a React tool used by 40 dispatchers', lines=n[:1])]} if 'why' in a else a
+        o, c, _ = self.flipped(Says({'r1': REACT})); self.assertEqual(o['why'], [dict(text='Built a React tool used by 40 dispatchers', lines=[c['work'][0]['points'][0]['id']])])
+    def test_a_lying_ai_cannot_raise_what_did_not_change(self): # every line the same, the AI swears one is better
+        for flip in (True, False): x = self.same(flip); self.assertEqual([r['before'] for r in x['rows']], [r['after'] for r in x['rows']])
+    def test_search_words_need_the_whole_word(self): b = {**BRIEF, 'keywords': [dict(term='Reac', must=True), dict(term='dispatch', must=True)]}; o, _, _ = matched(brief=b); self.assertEqual([w['after'] for w in o['words']], [False, False])
+    def words(self, text, *terms, reqs=()): p = person(projects=[dict(name='X', points=[text])]); b = {**BRIEF, 'keywords': [dict(term=t, must=True) for t in terms], 'requirements': list(reqs) or BRIEF['requirements']}; return matched(PretendMatcher({x['id']: ('missing', '', 'missing', '') for x in b['requirements']}), draft(projects=[]), p, brief=b)[0]
+    def test_endings_do_not_matter(self): # looked up on the original, the same rule holds for both
+        for text, term, want in (('Tested the app', 'tests', False), ('Wrote a test', 'tests', True), ('Built a financial model', 'financial models', True), ('Analyzed survey data', 'data analysis', False), ('Used REST APIs', 'REST API', True), ('Wrote JavaScript', 'Java', False), ('Wrote C++', 'C', False), ('A modern library', 'model', False), ('Financial and data models', 'financial models', False), ('Went fast', 'Go', False), ('Used Angularity', 'Angular', False), ('Did marketing', 'market', False)): self.assertEqual(self.words(text, term)['words'][0]['before'], want, (text, term))
+    def test_a_choice_needs_one_of_them(self):
+        c = rq('r1', 'Knows a language such as C++, Java or Python'); one = self.words('Wrote Python', 'C++', 'Python', 'Java', reqs=[c]); self.assertEqual(one['score']['before'], 30); self.assertEqual([w['before'] for w in one['words']], [False, True, False]); none = self.words('Wrote it', 'C++', 'Java', reqs=[c]); self.assertEqual(none['score']['before'], 0)
+        every = rq('r1', 'Knows C++, Java and Python'); self.assertEqual(self.words('Wrote Python', 'C++', 'Java', 'Kotlin', reqs=[every])['score']['before'], 0); self.assertEqual(self.words('Wrote Python', 'C++', 'Python', reqs=[every])['score']['before'], 15)
+    def test_reasons_for_lines_when_shown_first(self):
+        class Says(PretendMatcher):
+            def __call__(self, i, m, s): a = super().__call__(i, m, s); return {**a, 'differences': [dict(line=n, reason='Uses their word') for n in __import__('re').findall(r'(?m)^(A\d+): ', m)]} if 'why' in a else a
+        o, _, _ = self.flipped(Says({'r1': REACT})); self.assertEqual({x['reason'] for x in o['changed'] if x['what'] == 'reworded'}, {'Uses their word'})
+    def test_what_a_line_said_before_hides_private_words(self): p = person(work=[dict(title='Owner', org='Shop', points=['Ran Okonkwo Design from 12 Elm St'])]); _, _, ai = matched(d=draft(summary=ln(''), work=[dict(id='W1', points=[ln('Ran a design shop', 'W1.1')])]), p=p); self.assertIn('was: Ran', ai.sent[1][1]); [self.assertNotIn(x, ai.sent[1][1]) for x in ('Okonkwo', 'Elm')]
+    def test_hidden_marks_in_the_words(self): b = {**BRIEF, 'keywords': [dict(term='C++', must=True), dict(term='(', must=True), dict(term='.*', must=True)]}; o, _, _ = matched(brief=b); self.assertEqual([w['after'] for w in o['words']], [False] * 3)
+    def test_skills_alone_are_not_experience(self): self.assertIn('list of skills', M.ASK)
 class PretendPipe:
     """Not a real AI. Answers each of the four stages. fail: {stage: exception}, used up one at a time when it is a list."""
     def __init__(self, **k): self.fail, self.sent, self.stages, self.d, self.hook = k.get('fail', {}), [], [], k.get('d'), k.get('hook')
     def __call__(self, i, m, s):
-        p = s['properties']; k = 'brief' if 'who' in p else 'write' if 'summary' in p else 'check' if 'verdicts' in p else 'fix' if 'lines' in p else 'match'; self.stages.append(k); self.sent.append(i + m)
+        p = s['properties']; k = 'brief' if 'who' in p else 'write' if 'summary' in p else 'check' if 'verdicts' in p else 'fix' if 'lines' in p else 'explain' if 'why' in p else 'match'; self.stages.append(k); self.sent.append(i + m)
         if self.hook: self.hook(k)
         f = self.fail.get(k); f = f.pop(0) if isinstance(f, list) and f else None if isinstance(f, list) else f
         if f: raise f
         if k == 'brief': return ans([req('Experience with React'), req('Knowledge of Docker', False)])
         if k == 'write': return self.d or draft()
-        if k == 'match': return PretendMatcher({'r1': REACT})(i, m, s)
+        if k in ('match', 'explain'): return PretendMatcher({'r1': REACT})(i, m, s)
         return PretendChecker()(i, m, s)
 PJ = dict(id='greenhouse:nw:1', kind='greenhouse', board='nw', company='Northwind', title='Software Intern', url='https://x.example/1', places=['Oakland, CA'], text=POST + '\nExperience with React\nKnowledge of Docker', score=80)
 class App(unittest.TestCase):
@@ -782,7 +837,7 @@ class App(unittest.TestCase):
     def see(self, a, i=PJ['id']): return a.view(dict(job=i))
     # making one
     def test_from_job_to_page(self):
-        v = self.see(self.made()); self.assertEqual((v['status'], v['stale'], v['problem'], v['open']), ('ready', '', None, True)); self.assertEqual(self.ai.stages, ['brief', 'write', 'check', 'match']); self.assertEqual(v['sheet']['work'][0]['org'], 'Lumen Freight'); self.assertEqual(v['match']['rows'][0]['after'], 'shown'); self.assertEqual(v['contact']['name'], 'Maya Okonkwo'); self.assertEqual(v['job']['company'], 'Northwind'); json.dumps(v)
+        v = self.see(self.made()); self.assertEqual((v['status'], v['stale'], v['problem'], v['open']), ('ready', '', None, True)); self.assertEqual(self.ai.stages, ['brief', 'write', 'check', 'match', 'explain']); self.assertEqual(v['sheet']['work'][0]['org'], 'Lumen Freight'); self.assertEqual(v['match']['rows'][0]['after'], 'shown'); self.assertEqual(v['contact']['name'], 'Maya Okonkwo'); self.assertEqual(v['job']['company'], 'Northwind'); json.dumps(v)
     def test_every_line_says_what_it_is_based_on(self): q = self.see(self.made())['sheet']['work'][0]['points'][0]; self.assertEqual(q['from'], [PERSON['work'][0]['points'][0]])
     def test_every_highlight_has_something_to_light_up(self):
         v = self.see(self.made()); s = v['sheet']; ids = {s['summary']['id']} | {x['id'] for k in ('education', 'work', 'projects', 'skills', 'extras') for x in s[k]} | {q['id'] for k in ('work', 'projects') for e in s[k] for q in e['points']}
@@ -792,29 +847,29 @@ class App(unittest.TestCase):
     def test_nothing_private_is_sent(self): self.made(); [self.assertNotIn(x, s) for s in self.ai.sent for x in ('Okonkwo', 'Maya', 'maya@', '555-0142', 'Elm St', 'Woman', 'Black', 'sponsorship')]
     def test_before_it_is_made(self): v = self.see(self.app()); self.assertEqual((v['status'], v['sheet']), ('none', None))
     def test_waiting_and_working(self):
-        a = self.app(); a.make(dict(job=PJ['id'])); self.assertEqual(self.see(a)['status'], 'waiting'); seen = []; self.ai.hook = lambda k: seen.append((self.see(a)['status'], self.see(a)['step'])); a.work(); self.assertEqual([x for x, _ in seen], ['working'] * 4); self.assertEqual([n for _, n in seen], [1, 2, 3, 4])
+        a = self.app(); a.make(dict(job=PJ['id'])); self.assertEqual(self.see(a)['status'], 'waiting'); seen = []; self.ai.hook = lambda k: seen.append((self.see(a)['status'], self.see(a)['step'])); a.work(); self.assertEqual([x for x, _ in seen], ['working'] * 5); self.assertEqual([n for _, n in seen], [1, 2, 3, 4, 4])
     def test_not_twice_at_once(self): a = self.app(); [a.make(dict(job=PJ['id'])) for _ in range(5)]; self.assertEqual(a.queue, [PJ['id']]); a.work(); self.assertEqual(self.ai.stages.count('write'), 1)
-    def test_asking_again_when_nothing_changed_asks_the_ai_nothing(self): a = self.made(); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(len(self.ai.stages), 4)
-    def test_write_it_again(self): a = self.made(); a.make(dict(job=PJ['id'], again=True)); a.work(); self.assertEqual(self.ai.stages[4:], ['write', 'check', 'match']); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(len(self.ai.stages), 7)
+    def test_asking_again_when_nothing_changed_asks_the_ai_nothing(self): a = self.made(); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(len(self.ai.stages), 5)
+    def test_write_it_again(self): a = self.made(); a.make(dict(job=PJ['id'], again=True)); a.work(); self.assertEqual(self.ai.stages[5:], ['write', 'check', 'match', 'explain']); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(len(self.ai.stages), 9)
     def test_after_a_restart(self): self.made(); v = self.see(R.Tailor(self.p)); self.assertEqual(v['status'], 'ready'); self.assertTrue(v['sheet'])
     # I have this
     def test_adding_a_fact(self):
-        a = self.made(); a.add(dict(job=PJ['id'], text='  I ran Docker for my systems class ', about='')); a.work(); v = self.see(a); self.assertIn('I ran Docker for my systems class', self.ai.sent[4]); self.assertEqual(self.ai.stages[4:], ['write', 'check', 'match']); self.assertEqual([x['text'] for x in v['added']], ['I ran Docker for my systems class']); self.assertEqual((v['stale'], v['status']), ('', 'ready'))
-    def test_a_fact_can_belong_to_a_job(self): a = self.made(); self.assertIn('Software Engineering Intern, Lumen Freight', self.see(a)['places']); self.assertIn('Tidepool', self.see(a)['places']); a.add(dict(job=PJ['id'], text='Used Docker to ship the page', about='Software Engineering Intern, Lumen Freight')); a.work(); self.assertRegex(self.ai.sent[4], r'A1[^\n]*W1[^\n]*Used Docker')
+        a = self.made(); a.add(dict(job=PJ['id'], text='  I ran Docker for my systems class ', about='')); a.work(); v = self.see(a); self.assertIn('I ran Docker for my systems class', self.ai.sent[5]); self.assertEqual(self.ai.stages[5:], ['write', 'check', 'match', 'explain']); self.assertEqual([x['text'] for x in v['added']], ['I ran Docker for my systems class']); self.assertEqual((v['stale'], v['status']), ('', 'ready'))
+    def test_a_fact_can_belong_to_a_job(self): a = self.made(); self.assertIn('Software Engineering Intern, Lumen Freight', self.see(a)['places']); self.assertIn('Tidepool', self.see(a)['places']); a.add(dict(job=PJ['id'], text='Used Docker to ship the page', about='Software Engineering Intern, Lumen Freight')); a.work(); self.assertRegex(self.ai.sent[5], r'A1[^\n]*W1[^\n]*Used Docker')
     def test_adding_nonsense(self):
         a = self.made()
         for t in ('', '   ', 'Docker', 'x' * 601, None, 5): self.assertRaises(ValueError, a.add, dict(job=PJ['id'], text=t, about=''))
         self.assertEqual(self.see(a)['added'], [])
     def test_same_fact_twice_is_saved_once(self): a = self.made(); [a.add(dict(job=PJ['id'], text='I ran Docker for my class', about='')) for _ in range(2)]; self.assertEqual(len(self.see(a)['added']), 1)
-    def test_taking_a_fact_back(self): a = self.made(); a.add(dict(job=PJ['id'], text='I ran Docker for my class', about='')); a.work(); a.remove(dict(job=PJ['id'], id=self.see(a)['added'][0]['id'])); a.work(); self.assertEqual(self.see(a)['added'], []); self.assertNotIn('I ran Docker', self.ai.sent[-3])
+    def test_taking_a_fact_back(self): a = self.made(); a.add(dict(job=PJ['id'], text='I ran Docker for my class', about='')); a.work(); a.remove(dict(job=PJ['id'], id=self.see(a)['added'][0]['id'])); a.work(); self.assertEqual(self.see(a)['added'], []); self.assertNotIn('I ran Docker', self.ai.sent[-4])
     def test_added_while_it_is_being_written(self):
         a = self.app(); a.make(dict(job=PJ['id'])); done = []
         def hook(k):
             if k == 'check' and not done: done.append(1); a.add(dict(job=PJ['id'], text='I ran Docker for my class', about=''))
-        self.ai.hook = hook; a.work(); self.assertEqual(self.ai.stages.count('write'), 2); self.assertIn('I ran Docker', self.ai.sent[-3])
+        self.ai.hook = hook; a.work(); self.assertEqual(self.ai.stages.count('write'), 2); self.assertIn('I ran Docker', self.ai.sent[-4])
     # when something goes wrong
     def test_each_stage_can_fail_and_goes_on_from_there(self):
-        for k, after in (('brief', ['brief', 'write', 'check', 'match']), ('write', ['write', 'check', 'match']), ('check', ['write', 'check', 'match']), ('match', ['match'])):
+        for k, after in (('brief', ['brief', 'write', 'check', 'match', 'explain']), ('write', ['write', 'check', 'match', 'explain']), ('check', ['write', 'check', 'match', 'explain']), ('match', ['match', 'explain'])):
             self.setUp(); a = self.made(fail={k: [server.Unavailable('At its limit.', 'limit', 99)]}); v = self.see(a); self.assertEqual((v['problem']['kind'], v['problem']['message'], v['problem']['until']), ('limit', 'At its limit.', 99), k); self.assertEqual(v['status'], 'ready' if k == 'match' else 'failed'); self.assertEqual(bool(v['sheet']), k == 'match'); n = len(self.ai.stages); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.ai.stages[n:], after, k); self.assertEqual((self.see(a)['status'], self.see(a)['problem']), ('ready', None))
     def test_no_unchecked_resume_is_ever_saved(self):
         self.made(fail={'check': server.Unavailable('x', 'offline')})
@@ -831,7 +886,7 @@ class App(unittest.TestCase):
         for n in os.listdir(d) + ['junk.txt']:
             with open(d + n, 'w') as f: f.write('{"id": ')
         a = self.app(); self.assertEqual(self.see(a)['status'], 'none'); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.see(a)['status'], 'ready')
-    def test_failed_write_again_can_be_retried(self): a = self.made(); self.ai.fail = {'write': [server.Unavailable('x', 'offline')]}; a.make(dict(job=PJ['id'], again=True)); a.work(); n = len(self.ai.stages); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.ai.stages[n:], ['write', 'check', 'match'])
+    def test_failed_write_again_can_be_retried(self): a = self.made(); self.ai.fail = {'write': [server.Unavailable('x', 'offline')]}; a.make(dict(job=PJ['id'], again=True)); a.work(); n = len(self.ai.stages); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.ai.stages[n:], ['write', 'check', 'match', 'explain'])
     def test_failed_update_is_still_out_of_date(self): a = self.made(); self.p.write('jobs', [dict(PJ, text=PJ['text'] + ' Knowledge of Kubernetes')]); self.ai.fail = {'write': server.Unavailable('x', 'offline')}; a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.see(a)['stale'], 'posting')
     # later
     def test_closed_job_keeps_its_resume(self): a = self.made(); self.p.write('jobs', []); v = self.see(a); self.assertEqual((v['status'], v['open']), ('ready', False)); a.make(dict(job=PJ['id'], again=True)); a.work(); self.assertEqual(self.see(a)['status'], 'ready')
@@ -839,7 +894,7 @@ class App(unittest.TestCase):
         a = self.made(); self.p.write('profile', person(extras=['New award'])); self.assertEqual(self.see(a)['stale'], 'profile'); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.see(a)['stale'], ''); self.p.write('jobs', [dict(PJ, text=PJ['text'] + ' Knowledge of Kubernetes')]); self.assertEqual(self.see(a)['stale'], 'posting'); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.see(a)['stale'], '')
     def test_a_new_phone_number_is_not_a_new_resume(self): a = self.made(); self.p.write('profile', person(contact=dict(PERSON['contact'], phone='(415) 555-0199'))); v = self.see(a); self.assertEqual((v['stale'], v['contact']['phone']), ('', '(415) 555-0199'))
     def test_street_and_answers_are_not_on_the_page(self): t = json.dumps(self.see(self.made())); self.assertNotIn('Elm St', t); self.assertNotIn('Woman', t)
-    def test_list_for_other_parts(self): a = self.made(); self.p.offer('list', a.list); self.assertEqual(server.Part('hunt').call('tailor.list'), {PJ['id']: dict(status='ready', before=75, after=75)}); self.assertEqual([x['company'] for x in a.view({})['all']], ['Northwind'])
+    def test_list_for_other_parts(self): a = self.made(); self.p.offer('list', a.list); self.assertEqual(server.Part('hunt').call('tailor.list'), {PJ['id']: dict(status='ready', before=83, after=83)}); self.assertEqual([x['company'] for x in a.view({})['all']], ['Northwind'])
     def test_routes(self):
         from unittest import mock; server.OFFERS.pop('tailor.list', None)
         with mock.patch.object(R.threading, 'Thread') as T: R.start(self.p) # a real one would wake up every 30 seconds in the middle of later tests
@@ -931,7 +986,7 @@ class Auto(App):
     # stopping halfway
     def test_killed_at_every_stage(self):
         class Killed(BaseException): pass
-        for k, left in (('brief', ['brief', 'write', 'check', 'match']), ('write', ['write', 'check', 'match']), ('check', ['write', 'check', 'match']), ('match', ['match'])):
+        for k, left in (('brief', ['brief', 'write', 'check', 'match', 'explain']), ('write', ['write', 'check', 'match', 'explain']), ('check', ['write', 'check', 'match', 'explain']), ('match', ['match', 'explain'])):
             for asked in (True, False):
                 self.setUp(); self.many(20 if asked else 90); a = self.app(fail={k: [Killed()]}); asked and a.make(dict(job='j0'))
                 with self.assertRaises(Killed): a.tick()
@@ -997,11 +1052,11 @@ class EchoAI:
     """Not a real AI. Writes the facts it is given back as the resume, whatever the field. trouble(stage) may raise or return nonsense."""
     def __init__(self, trouble=None): self.sent, self.stages, self.trouble = [], [], trouble or (lambda k, a: a)
     def __call__(self, i, m, s):
-        import re; p = s['properties']; k = 'jobs' if 'jobs' in p else 'brief' if 'who' in p else 'write' if 'summary' in p else 'check' if 'verdicts' in p else 'fix' if 'lines' in p else 'match'; self.sent.append(i + m); self.stages.append(k); f = re.findall(r'^\[([A-Z]\d+[.\dt]*)[^\]]*\] (.*)$', m, re.M)
+        import re; p = s['properties']; k = 'jobs' if 'jobs' in p else 'brief' if 'who' in p else 'write' if 'summary' in p else 'check' if 'verdicts' in p else 'fix' if 'lines' in p else 'explain' if 'why' in p else 'match'; self.sent.append(i + m); self.stages.append(k); f = re.findall(r'^\[([A-Z]\d+[.\dt]*)[^\]]*\] (.*)$', m, re.M)
         if k == 'jobs': a = dict(jobs=[dict(n=n, score=80, why='Fits.', gap='') for n in range(1, m.count('\nPOSTING ') + 1)])
         elif k == 'brief': L = [x[2:] for x in m.split('\n') if x.startswith('- ')]; a = dict(who='Someone who fits.', requirements=[req(x, n % 2 == 0) for n, x in enumerate(L)], keywords=[], duties=[])
         elif k == 'write': ent = lambda c: [dict(id=e, points=[ln('Has ' + t[:1].lower() + t[1:], i) for i, t in f if i.startswith(e + '.') and i[-1] != 't']) for e, _ in f if e[0] == c and '.' not in e]; a = dict(summary=ln(f[0][1] + '.', f[0][0]) if f else ln(''), work=ent('W'), projects=ent('P'), skills=[dict(group=t.split(': ')[0], items=t.split(': ')[1].split(', ')) for i, t in f if i[0] == 'S'], extras=[i for i, _ in f if i[0] == 'X'], more=[ln(t, i) for i, t in f if i[0] == 'A'])
-        elif k == 'match': r = re.findall(r'^(r\d+) ', m, re.M); a = PretendMatcher({x: ('shown', 'A1', 'shown', 'B1') for x in r})(i, m, s)
+        elif k in ('match', 'explain'): r = re.findall(r'^(r\d+) ', m, re.M); a = PretendMatcher({x: ('shown', 'A1', 'shown', 'B1') for x in r})(i, m, s)
         else: a = PretendChecker()(i, m, s)
         return self.trouble(k, a)
 FIELDS = dict(software=('Software Engineer', ['Experience with React', 'Knowledge of Docker'], dict(title='Developer Intern', org='Lumen', points=['Built a page in React for 40 people', 'Cut load time from 9 seconds to 2'])), nursing=('Registered Nurse', ['Active RN license', 'Experience in triage'], dict(title='Nurse, ER', org='Bayside', points=['Cared for 4 to 6 patients per shift', 'Helped train 3 nurses'])), accounting=('Staff Accountant', ['Knowledge of QuickBooks', 'Attention to detail'], dict(title='Tax volunteer', org='VITA', points=['Prepared 45 tax returns'])), marketing=('Marketing Associate', ['Experience with creators', 'Knowledge of analytics'], dict(title='Social Intern', org='Trailhead', points=['Posted 5 reels a week'])), retail=('Sales Associate', ['Prior retail experience', 'Friendly manner'], dict(title='Cashier', org='Corner Market', points=['ran the register', 'stocked shelves'])))
@@ -1019,7 +1074,7 @@ class Whole(App):
         self.assertNotIn('facts', r); return v
     def test_five_fields_with_and_without_a_resume(self):
         for f in FIELDS:
-            for resume in (True, False): h, a = self.world(f, resume); self.assertEqual(len(h.jobs), 1, f); a.tick(); self.good(a, resume); self.assertEqual(self.ai.stages, ['jobs', 'brief', 'write', 'check', 'match']); x = h.view(); self.assertEqual((x['tailor'], x['jobs'][0]['resume']['status']), (True, 'ready'))
+            for resume in (True, False): h, a = self.world(f, resume); self.assertEqual(len(h.jobs), 1, f); a.tick(); self.good(a, resume); self.assertEqual(self.ai.stages, ['jobs', 'brief', 'write', 'check', 'match', 'explain']); x = h.view(); self.assertEqual((x['tailor'], x['jobs'][0]['resume']['status']), (True, 'ready'))
     def test_every_stage_fails_every_way(self):
         for kind in ('limit', 'offline', 'signin', 'slow', 'shape', 'failed'):
             for stage in ('brief', 'write', 'check', 'match'):
@@ -1040,7 +1095,7 @@ class Whole(App):
                 if k == 'write' and x < .6: [e['points'].append(ln(lies, *(q['facts'][0] for q in e['points'][:1]))) or e['points'].insert(0, ln(lies + ' [W1.1]', 'W1')) for e in a['work']]; a['summary'] = ln(lies, 'E1'); a['skills'].append(dict(group='Expert', items=['Kubernetes'])); a['extras'] += ['A9', 'W1']
                 if k == 'fix' and x < .7: return dict(lines=[dict(n=q['n'], text=lies) for q in a['lines']])
                 if k == 'check' and x < .3: return dict(verdicts=a['verdicts'][:1] * 3)
-                if k == 'match' and x < .5: a['why'] = [dict(text=lies, lines=['B1', 'B2'])]; a['talk'] = [dict(text='Kubernetes at Google', lines=['B3'])]
+                if k == 'explain' and x < .5: a['why'] = [dict(text=lies, lines=['B1', 'B2'])]; a['talk'] = [dict(text='Kubernetes at Google', lines=['B3'])]
                 return a
             h, a = self.world(rnd.choice(list(FIELDS)), rnd.random() < .5, trouble); now = [__import__('time').time()]; a.clock = lambda: now[0]
             for _ in range(12): a.tick(); now[0] += 4000
@@ -1071,7 +1126,7 @@ class Edit(App):
     def test_comparing_happens_once(self): a = self.made(); self.edit(a, '9 seconds', 'New words here'); a.compare(dict(job=PJ['id'])); a.work(); n = len(self.ai.stages); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(len(self.ai.stages), n)
     def test_an_edit_with_no_place_is_kept_and_said(self): a = self.made(); self.edit(a, 'tide alert', 'My own tide words'); self.ai.d = draft(projects=[]); a.make(dict(job=PJ['id'], again=True)); a.work(); self.assertEqual([(e['text'], e['placed']) for e in self.see(a)['edits']], [('My own tide words', False)]); self.assertNotIn('My own tide', self.shared())
     def test_the_score_is_marked_old_until_compared(self):
-        a = self.made(); self.assertFalse(self.see(a)['old']); self.edit(a, '9 seconds', 'Made the report load in 2 seconds'); self.assertTrue(self.see(a)['old']); n = len(self.ai.stages); a.compare(dict(job=PJ['id'])); a.work(); self.assertEqual(self.ai.stages[n:], ['match']); self.assertIn('Made the report load in 2 seconds', self.ai.sent[-1]); v = self.see(a); self.assertFalse(v['old']); self.assertIn('yours', [c['what'] for c in v['match']['changed']])
+        a = self.made(); self.assertFalse(self.see(a)['old']); self.edit(a, '9 seconds', 'Made the report load in 2 seconds'); self.assertTrue(self.see(a)['old']); n = len(self.ai.stages); a.compare(dict(job=PJ['id'])); a.work(); self.assertEqual(self.ai.stages[n:], ['match', 'explain']); self.assertIn('Made the report load in 2 seconds', self.ai.sent[-1]); v = self.see(a); self.assertFalse(v['old']); self.assertIn('yours', [c['what'] for c in v['match']['changed']])
         a.undo(dict(job=PJ['id'], id=v['edits'][0]['id'])); self.assertTrue(self.see(a)['old'])
     def test_failed_compare_keeps_the_explanation(self): a = self.made(); self.edit(a, '9 seconds', 'New words here'); self.ai.fail = {'match': server.Unavailable('x', 'offline')}; a.compare(dict(job=PJ['id'])); a.work(); v = self.see(a); self.assertTrue(v['match'] and v['old']); self.assertEqual(v['problem']['kind'], 'offline'); self.ai.fail = {}; a.make(dict(job=PJ['id'])); a.work(); self.assertFalse(self.see(a)['old'])
     def test_name_in_an_edit_is_not_sent(self): a = self.made(); self.edit(a, '9 seconds', 'Maya Okonkwo made it fast, ask maya@example.edu'); a.compare(dict(job=PJ['id'])); a.work(); [self.assertNotIn(x, s) for s in self.ai.sent for x in ('Okonkwo', 'maya@')]

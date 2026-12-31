@@ -13,8 +13,8 @@
 | 5.9 Writer (revises 5.3) | **done** |
 | 5.10 Sections (revises 5.3) | **done** |
 | 5.11 Page, PDF and Word (revises 5.6) | **done** |
-| 5.12 Score (revises 5.5) | next |
-| 5.13 Resumes already made (extends 5.7) | |
+| 5.12 Score (revises 5.5) | **done** |
+| 5.13 Resumes already made (extends 5.7) | next |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -160,6 +160,8 @@ All of it is in `parts/tailor/`. Only the AI the person connected does the work,
 **Weak or not tested:** the lists of tools and claiming words are in English, so for resumes in other languages only numbers, names and the AI check protect. A true line can be sent back to the person's own words if the AI is too strict. If the person's own fact is false, this can't know it.
 
 ## 5.5 Match and explanation (`match.py`)
+*How the score is counted was replaced by 5.12. The rest still holds.*
+
 **Purpose:** say honestly how much of the posting each resume shows, before and after, and explain the tailored one.
 
 **Input:** `make(ask, brief, start, content, contact, fixes=(), today=None)`: the brief (5.1), the facts and original resume (5.2), and the checked resume with its corrections (5.4).
@@ -429,3 +431,28 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Tests:** `BoldPage` (11), five in `test_documents.py`, and `tailor` in `pages.mjs` (18 checks in a real browser, light, dark and phone size). Before the code, all but three failed. 9 deliberate breaks, all caught.
 
 **Looked at:** the PDF and the Word file of two live resumes from 5.10. A "Skills:" label right under the SKILLS heading was removed.
+
+## 5.12 Score (`match.py`, revises 5.5)
+**Why:** the old score asked whether evidence existed anywhere, so better wording could never change it.
+
+**How it is counted now, the same way for both resumes:**
+- **70 of 100 for the requirements.** The AI marks each one on both resumes as a recruiter who skims for ten seconds: shown (said outright), partly (they have to work it out), missing. A skill that only stands in a list only partly shows experience.
+- **30 of 100 for the posting's search words**, counted by code. One or many of a thing is the same word. Where the posting offers a choice ("C++, Java or Python"), one is enough. A posting without search words is counted by its requirements alone.
+- Must-haves count three times in both. Personal qualities and eligibility don't count.
+
+**It can't be flattered:**
+- The AI is never told which resume is the tailored one, and which one it reads first varies.
+- The same line gets the same mark on both, whatever the AI says. So the same resume twice always scores the same.
+- Named tools and years that the lines don't show can never be marked as shown.
+
+**AI requests:** two instead of one, because the explanation has to know which resume is the new one and the marks must not.
+
+**Tests:** `BoldScore` (22). Before the code, 10 of the first 11 failed. 16 deliberate breaks: 12 caught at once, tests added for the others.
+
+**Old tests changed, because the rule changed:** tests that count AI requests expect one more. Tests of the marks use a brief without search words. `test_list_for_other_parts` expects 83, not 75, because the search words count.
+
+**Live (Claude Code, 5 requests), before search words were corrected:** software 39 to 68, medical assistant 34 to 51, marketing 21 to 29, finance 25 to 30. The same resume twice: 21 and 21, with the "tailored" one shown first.
+
+**Bugs found by reading the marks:** plurals weren't matched, and a choice counted as several separate demands.
+
+**Weak:** a student's unfinished degree is marked partly. A posting that lists 20 niche words gives everyone few points for them.
