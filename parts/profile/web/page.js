@@ -136,7 +136,12 @@ function resume(msg = '', bad = false) {
   acts.append(btn('Browse', '', () => file.click()), btn('I don’t have a resume', 'plain', () => { S.typed = true; changed(null, 0); turn('you'); })); b.append(el('p', 'lab', 'Paste the path to your resume, PDF or Word'), row, acts, file, say);
 }
 const got = await call('form'); S = Object.assign(structuredClone(blank), got.form); if (!S.education.length) S.education = [{}]; missing = got.missing; ready = got.ready; was = JSON.stringify(got.form); resume(); draw();
-document.addEventListener('visibilitychange', async () => { // changed in Settings meanwhile: this page would write its old copy over it
-  if (document.hidden || timer || reading) return; await chain; const g = await call('form').catch(() => null); if (!g || timer || reading || JSON.stringify(g.form) === was) return; was = JSON.stringify(g.form); S = Object.assign(structuredClone(blank), g.form); if (!S.education.length) S.education = [{}]; missing = g.missing; ready = g.ready; draw();
+const whole = f => { const s = Object.assign(structuredClone(blank), f); if (!s.education.length) s.education = [{}]; return s; }, plain = x => x && typeof x === 'object' && !Array.isArray(x);
+const merge = (old, mine, theirs) => { if (JSON.stringify(mine) === JSON.stringify(old)) return theirs; if (!plain(mine) || !plain(theirs)) return mine; const o = plain(old) ? old : {}, r = {}; for (const k of new Set([...Object.keys(theirs), ...Object.keys(mine)])) { const v = merge(o[k], mine[k], theirs[k]); if (v !== undefined) r[k] = v; } return r; }; // what changed here wins, the rest is taken from there
+document.addEventListener('visibilitychange', () => { // changed in Settings meanwhile: this page would write its old copy over it
+  if (document.hidden || reading) return; chain = chain.then(async () => { // saves wait until it is here
+    const g = await call('form').catch(() => null); if (!g || reading || JSON.stringify(g.form) === was) return; S = merge(whole(JSON.parse(was)), S, whole(g.form)); was = JSON.stringify(g.form); missing = g.missing; ready = g.ready;
+    const e = document.activeElement, at = e?.closest('[data-at]')?.dataset.at, [a, b] = at && e.type === 'text' ? [e.selectionStart, e.selectionEnd] : []; draw(); const n = at && document.querySelector(`[data-at="${CSS.escape(at)}"] input`); if (n && a != null) { n.focus({ preventScroll: true }); n.setSelectionRange(a, b); } // where they were typing
+  }).catch(e => console.error(e));
 });
 const steps = await load(); last = steps.steps.filter(x => !x.done).every(x => x.part === 'profile'); strip(steps, 'profile'); if (steps.ready) foot(steps); if (location.hash.length > 1) jump(decodeURIComponent(location.hash.slice(1))); else if (!steps.ready && (S.resume || S.typed)) turn(missing.length ? pageOf(missing[0].at) || 'resume' : 'check', false); else mark();
