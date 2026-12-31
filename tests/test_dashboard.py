@@ -73,5 +73,5 @@ class Ready(unittest.TestCase):
 class Pages(unittest.TestCase):
     """The pages in a real browser."""
     def test_browser(self):
-        r = subprocess.run(['node', ROOT + '/tests/pages.mjs'], capture_output=True, text=True, timeout=240); self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-1500:])
+        r = subprocess.run(['node', ROOT + '/tests/pages.mjs'], capture_output=True, text=True, encoding='utf-8', timeout=240); self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-1500:])
 if __name__ == '__main__': unittest.main()

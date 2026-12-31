@@ -23,7 +23,7 @@ def wait(f, s=25):
 class Base(unittest.TestCase):
     @classmethod
     def setUpClass(c):
-        P = T + '/pristine'; shutil.copytree(ROOT, P, ignore=lambda d, N: {'.git', '__pycache__'} | ({'data', 'logs'} if d == ROOT else set())); os.mkdir(P + '/parts/good'); os.mkdir(P + '/parts/broken')
+        P = T + '/pristine'; shutil.copytree(ROOT, P, ignore=lambda d, N: {'.git', '__pycache__'} | ({'data', 'logs', 'dist'} if d == ROOT else set())); os.mkdir(P + '/parts/good'); os.mkdir(P + '/parts/broken')
         open(P + '/parts/good/part.py', 'w').write("def start(p):\n p.route('POST','echo',lambda b: b)\n p.write('thing',{'a':1})\n p.command('hi','Hi','Says hi','echo hi','echo hi')\n p.step(99,'Good',lambda: dict(done=True))\n")
         open(P + '/parts/broken/part.py', 'w').write("def start(p): raise ValueError('broken on purpose')\n")
         c.first = install()

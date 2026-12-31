@@ -14,12 +14,23 @@ jobs:
         python: ['3.9', '3.13']
         exclude: [{ os: macos-latest, python: '3.9' }]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     env: { PYTHONUTF8: '0' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '${{ matrix.python }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: A test browser
+        shell: bash
+        run: |
+          npx --yes playwright@latest install chromium
+          python - <<'P' >> "$GITHUB_ENV"
+          import glob, os
+          H = os.path.expanduser('~'); L = [f for p in ('AppData/Local/ms-playwright/chromium-*/chrome-win*/chrome.exe', 'Library/Caches/ms-playwright/chromium-*/chrome-mac*/*.app/Contents/MacOS/Google Chrome for Testing') for f in glob.glob(H + '/' + p)]
+          print('TEST_BROWSER=' + L[0])
+          P
       - name: Install and update, for real
         shell: bash
         run: python tests/test_update.py
@@ -42,7 +53,7 @@ jobs:
           powershell -ExecutionPolicy Bypass -File "$d\install.ps1"; if ($LASTEXITCODE) { exit 1 }
           $v = (Invoke-RestMethod http://127.0.0.1:4747/ping).version; if (-not $v) { exit 1 }; "running $v"
           if (Test-Path "$d\setup.py") { 'the download was left behind'; exit 1 }
-          'UNINSTALL' | py -3 "$env:USERPROFILE\Job Hunter\setup.py" uninstall; if (Test-Path "$env:USERPROFILE\Job Hunter") { Get-ChildItem -Recurse "$env:USERPROFILE\Job Hunter" | Select-Object -First 20; exit 1 }
+          cmd /c "echo UNINSTALL| py -3 ""$env:USERPROFILE\Job Hunter\setup.py"" uninstall"; if (Test-Path "$env:USERPROFILE\Job Hunter") { Get-ChildItem -Recurse "$env:USERPROFILE\Job Hunter" | Select-Object -First 20; exit 1 }
           if ((Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run).'local.jobhunter') { 'still starts by itself'; exit 1 }
   javascript:
     runs-on: ubuntu-latest

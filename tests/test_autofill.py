@@ -293,7 +293,7 @@ class Extension(unittest.TestCase):
     def test_in_a_browser(self):
         find = subprocess.run([NODE, '-e', f"import({json.dumps(pathlib.Path(HERE, 'extension', 'lab.mjs').resolve().as_uri())}).then(m => process.stdout.write(m.browser() || ''))"], capture_output=True, text=True).stdout
         if not find: self.skipTest('needs Chrome for Testing')
-        run = lambda f: (os.path.basename(f), subprocess.run([NODE, f], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=150)); first = ('whole', 'panel', 'hand', 'workday', 'setup', 'applied')
+        run = lambda f: (os.path.basename(f), subprocess.run([NODE, f], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', timeout=150)); first = ('whole', 'panel', 'hand', 'workday', 'setup', 'applied')
         with ThreadPoolExecutor(4) as t: R = list(t.map(run, sorted(glob.glob(HERE + '/extension/*.browser.mjs'), key=lambda f: next((n for n, x in enumerate(first) if x in os.path.basename(f)), 9)))) # a few at a time: too many browsers at once make each other late
         bad = [n + '\n' + '\n'.join(l for l in r.stdout.split('\n') if not l.startswith('ok'))[-2000:] for n, r in R if r.returncode]; self.assertEqual(bad, [], '\n'.join(bad)) # all of them, not only the first
 if __name__ == '__main__': unittest.main(warnings='ignore')
