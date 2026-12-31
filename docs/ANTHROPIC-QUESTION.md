@@ -1,6 +1,6 @@
 # Question to Anthropic
 
-Send this before Job Hunter is public, with the account that has the Claude plan. Support chat: <https://support.claude.com>. Keep the answer.
+Send this with the account that has the Claude plan. Support chat: <https://support.claude.com>. Keep the answer.
 
 **Subject:** May a free, open source local app run the user's own Claude Code?
 
