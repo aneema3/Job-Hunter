@@ -23,7 +23,7 @@ await Promise.all([
   ]),
   go(2, ({ L, open, see, text, press, is }) => [
     ...[['invalid', 'something is missing'], ['fail', 'the site failed'], ['blank', 'only the form is gone'], ['keeps', 'the form is still there']].map(([v, n], i) => async () => { const p = await open(7 + i, v); await press(p, 'send'); await sleep(3500); eq(`${n}: not applied`, [await p.js('sent'), is(7 + i)], [1, false]); }),
-    async () => { const p = await open(11, 'robot'); await p.until('sent===1', 25); await sleep(3000); eq('the page pressed its own button: not applied', [await p.js('sent'), is(11)], [1, false]); },
+    async () => { const p = await open(11, 'robot'); await p.js('setTimeout(robot, 6000) && 0'); /* once it is filled in: a form that sends itself earlier is held back */ await p.until('sent===1', 25); await sleep(3000); eq('the page pressed its own button: not applied', [await p.js('sent'), is(11)], [1, false]); },
     async () => { const p = await open(12, 'fake'); ok('the page claims it', await p.until(`/Thank you/.test(document.body.innerText)`, 25)); await sleep(3000); eq('the page only claims it: not applied', is(12), false); },
     async () => { const p = await open(13, 'nav', '/confirmation'); await sleep(2500); eq('a confirmation page opened by itself: not applied', is(13), false); },
     async () => { const p = await open(14, 'more'); await press(p, 'other'); await sleep(2000); eq('another button: not applied', is(14), false); },
