@@ -50,7 +50,7 @@ The browser extension talks only to Job Hunter on this computer. Job Hunter answ
 
 One more entry lets Job Hunter start with your computer. On a Mac it is `~/Library/LaunchAgents/local.jobhunter.plist`. On Windows it is a startup entry for your account. Uninstalling removes it.
 
-**Form answers in your profile** are optional, except for work authorization and sponsorship. They stay on this computer, and are filled in only on application forms, where you see them before you submit.
+**Form answers in your profile** are optional, except for work authorization and sponsorship. They stay on this computer, and are filled in only on application forms, where you see them before you submit. **Settings** on the dashboard shows everything autofill can fill in, and you can change or empty any optional answer there.
 
 **Answers you give yourself** on a form are kept on this computer when they could be used again, such as "How many hours a week can you work?", and only for exactly the same question. Not kept: long texts, and questions about gender, race, disability, veteran status, visas, age, health, body measurements, criminal record, pay, relatives, or one company. It recognises these by their English words; answers on pages in another language aren't kept, but a mixed page could slip through. Look through them, change or delete them under **Saved answers** in the panel.
 

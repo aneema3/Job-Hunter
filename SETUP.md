@@ -18,7 +18,7 @@ You can stop at any point. Open **START HERE** or your bookmark again, and it ta
 - **Today:** the best job to apply to next, your weekly goal, and what needs your attention.
 - **Jobs:** everything found, under **Autofill** and **Manual**. Click a job for the details.
 - **Progress:** what you applied to. Click **Interview** or **Offer** when you hear back, or **Close** when it's over. **Add one** is for applications made elsewhere.
-- **Settings:** everything from the setup, plus light or dark.
+- **Settings:** everything from the setup, light or dark, and everything autofill fills in. Press anything there to change it. The next form uses it.
 
 ## Resumes
 **Write resumes by themselves** is a switch in **Settings**.

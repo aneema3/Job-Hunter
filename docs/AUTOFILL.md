@@ -510,3 +510,9 @@ What stays empty is mostly own words, pay, "How did you hear about us?", consent
 - Never filled: non-compete, licenses to trade, relatives, criminal record, consent, exact age.
 - Choices are looked at when the list opens, not before: Greenhouse has none until then.
 - Not surveyed: Workday needs an account, SmartRecruiters and Rippling refuse automated browsers. The same answers are used there.
+
+## Seen and changed in Settings (0.11.0)
+- **Settings** lists everything autofill can fill in, blanks included, and each thing is changed right there. The list and the profile share `parts/profile/web/fields.js`, so they can't differ. A new question belongs in that file and in `PLACES` in `parts/profile/part.py`.
+- `POST profile/set` changes one thing. What forms need can't be emptied there. A profile page left open in another tab takes the change over, so it doesn't write its old copy back.
+- The extension keeps no answers. It asks Job Hunter again before every filling, so the next page or form gets the newest ones. If Job Hunter was closed meanwhile, it goes on with what that form already had.
+- Back on an open form after a change: blanks are filled, and text or choices the extension put in are replaced. What the person typed or chose stays. Searchable drop-down lists that were already filled keep the old choice until the page is reloaded.

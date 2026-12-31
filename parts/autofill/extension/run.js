@@ -5,6 +5,9 @@ const Run = (() => {
   const seen = async () => { while (document.visibilityState !== 'visible') await sleep(300); }; // a page in the background waits until it is looked at
   const locked = () => Fields.all$('input[type=password]').some(Fields.shown), isForm = F => !locked() && (Workday.on ? Workday.isForm(F) : F.some(f => f.kind === 'file') || F.length > 3 && F.some(f => /e-?mail/i.test(f.label))); // never where an account is made or a password is asked
   const ask = async m => { const a = await say({ ...m, at: address, ...(byHand ? { hand: true } : {}) }); if (!a || a.error) throw Object.assign(new Error(a?.error?.message || 'Something went wrong. Refresh this page.'), { kind: a?.error?.kind || 'failed' }); return a; };
+  let got = 0; const latest = async () => { // the answers as they are in Job Hunter now, so a change there counts from the next filling. -> changed?
+    if (decide && Date.now() - got < 1500) return false; const mine = turn, d = await ask({ ask: 'fill' }); if (mine !== turn) return false; const before = data && JSON.stringify(data); got = Date.now(); if (decide && before === JSON.stringify(d)) return false; data = d; decide = Answers.make(d); return true;
+  };
   const file = what => files[what] ||= (async mine => {
     try {
       for (let i = 0; ; i++) { const a = await ask({ ask: 'file', what }); if (mine !== files) return null; if (!a.none) { if (what === 'letter') S.letter = 'ready'; return a; } S.letter = a.writing ? 'writing' : 'none'; if (!a.writing || i >= 20) return null; await sleep(2000); }
@@ -45,7 +48,7 @@ const Run = (() => {
   async function work() {
     const mine = turn; filling = true; S.stage = 'filling';
     try {
-      await seen(); const halt = () => mine !== turn || location.href !== address || locked(); if (Workday.on) await Workday.prepare(data, halt); const R = await Fill.all(f => S.results.has(f.key) ? null : answer(f), { stop: halt }); if (mine !== turn) return;
+      await seen(); try { await latest(); } catch (e) { if (!decide) throw e; } /* Job Hunter was closed meanwhile: go on with what is known */ if (mine !== turn) return; const halt = () => mine !== turn || location.href !== address || locked(); if (Workday.on) await Workday.prepare(data, halt); const R = await Fill.all(f => S.results.has(f.key) ? null : answer(f), { stop: halt }); if (mine !== turn) return;
       for (const r of R) if (!S.results.has(r.key)) S.results.set(r.key, r); look();
     } finally { filling = false; if (mine === turn) S.stage = 'done'; }
   }
@@ -58,9 +61,20 @@ const Run = (() => {
       const { job } = await ask({ ask: 'find' }); if (mine !== turn) return;
       if (job?.id !== S.job?.id) { for (const f of Fields.all()) Fill.mark(f, false); S.results.clear(); S.learned.clear(); told.clear(); silent = false; files = {}; decide = data = null; Workday.reset(); } Object.assign(S, { job, problem: null, stage: job ? 'waiting' : 'quiet' }); if (!job) return;
       while (!isForm(Fields.all())) { await sleep(500); if (mine !== turn) return; } await Fill.ready(); if (mine !== turn) return;
-      if (!decide) { data = await ask({ ask: 'fill' }); decide = Answers.make(data); } if (mine !== turn) return; if (gone) fresh(); await fill();
+      if (!decide) await latest(); if (mine !== turn) return; if (gone) fresh(); await fill();
     } catch (e) { if (mine === turn) Object.assign(S, { stage: 'problem', problem: { kind: e.kind || 'failed', message: e.message } }); }
   }
+  /** Back from Job Hunter: if an answer changed there, fill the blanks, and replace what was filled in with the old one. Never what the person changed. */
+  let renewing = null; const renew = () => renewing ||= (async () => {
+    if (S.stage !== 'done' || filling || byHand) return; const mine = turn, was = decide; got = 0; if (!await latest() || !was || mine !== turn || filling) return;
+    filling = true; try {
+      for (const f of Fields.all()) {
+        if (mine !== turn || locked()) return; const r = S.results.get(f.key); if (r?.result !== 'filled' || Fill.theirs(f) || !/^(text|tel)$/.test(f.kind) && (used.has(f.box) || f.els.some(e => used.has(e))) || !/^(text|tel|radio|yesno|select)$/.test(f.kind)) continue; let a, b; try { a = was(f); b = decide(f); } catch { continue; } if (!a || !b) continue;
+        const now = Fields.read(f), n = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), of = x => f.options?.length ? f.options[Fill.pick(f.options, x.any)] : [].concat(x.any).find(t => typeof t === 'string'), x = of(a), y = of(b); if (!x || !y || n(x) === n(y) || n(now) !== n(x)) continue;
+        await Fill.put(f, b);
+      }
+    } finally { filling = false; } if (mine !== turn) return; for (const [k, r] of S.results) if (!good(r) && !r.emptied && r.result !== 'failed') S.results.delete(k); await fill();
+  })().catch(() => {}).finally(() => { renewing = null; });
   /** What is on this page, before anything is filled. -> {no: why it isn't filled, fields, far: the form may be in a frame of another website} */
   function about() {
     const F = Fields.all(), V = Fields.all$('input, select').filter(e => Fields.shown(e)), I = Fields.all$('iframe').filter(e => Fields.shown(e) && e.getBoundingClientRect().height > 20), text = e => [e.name, e.id, e.placeholder, e.getAttribute('aria-label'), e.labels?.[0]?.textContent].join(' ');
@@ -72,7 +86,7 @@ const Run = (() => {
   /** One click on Fill this page: fills it once, for the chosen job or for none. */
   async function hand(job) {
     const mine = ++turn; for (const f of Fields.all()) Fill.mark(f, false); S.results.clear(); S.learned.clear(); told.clear(); silent = false; files = {}; decide = data = null; Workday.reset(); byHand = true; gone = false; address = location.href; Object.assign(S, { job, problem: null, letter: null, stage: 'waiting' });
-    try { data = await ask({ ask: 'fill' }); if (mine !== turn) return null; decide = Answers.make(data); await fill(); } catch (e) { if (mine === turn) Object.assign(S, { stage: 'problem', problem: { kind: e.kind || 'failed', message: e.message } }); }
+    try { await latest(); if (mine !== turn) return null; await fill(); } catch (e) { if (mine === turn) Object.assign(S, { stage: 'problem', problem: { kind: e.kind || 'failed', message: e.message } }); }
     const R = [...S.results.values()]; return { filled: R.filter(r => r.result === 'filled').length, left: R.filter(r => !good(r)).length, resume: R.some(r => r.kind === 'file' && r.result === 'filled'), problem: S.problem?.message || null };
   }
   async function tick() {
@@ -83,6 +97,7 @@ const Run = (() => {
     if (known.length < F.length) return fill(); look();
   }
   chrome.runtime.onMessage.addListener((m, from, reply) => { if (m?.ask === 'busy' && filling) reply(true); }); // an update waits until this is finished
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') renew(); });
   document.addEventListener('visibilitychange', () => { if (!byHand && document.visibilityState === 'visible' && S.stage === 'problem' && S.problem.kind !== 'gone') start(); }); // Job Hunter may have been started meanwhile
   addEventListener('focusout', e => { if (e.isTrusted) learn(); }, true); for (const t of ['submit', 'pagehide']) addEventListener(t, () => learn(true), true); // Submit may follow at once
   for (const t of ['input', 'change', 'click', 'focusout']) addEventListener(t, () => { dirty = true; }, true);
@@ -95,5 +110,5 @@ const Run = (() => {
     for (const r of S.results.values()) if (/^(filled|failed)$/.test(r.result) && gave.has(r.key) && !on.some(f => f.key === r.key)) items.push({ key: r.key, kind: 'file', label: r.label, required: r.required, result: r.result, wordy: false, limit: null, gone: true, unsure: r.result === 'failed', ...gave.get(r.key) }); // the site took the file and its box away
     return { stage: filling ? 'filling' : S.stage, job: S.job, problem: S.problem, letter: S.letter, items, learned: [...S.learned].map(([key, x]) => ({ key, ...x })) };
   }
-  return { state: () => ({ ...S, results: [...S.results.values()] }), start, about, hand, view, jump, put, forget, ask, again: () => { if (byHand) return hand(S.job); files = {}; for (const [k, r] of S.results) if (!good(r) && !r.emptied && r.result !== 'failed') S.results.delete(k); decide = null; return start(); } }; // a resume that wasn't ready may be there now
+  return { state: () => ({ ...S, results: [...S.results.values()] }), start, about, hand, view, jump, put, forget, ask, back: () => byHand ? hand(S.job) : renew(), again: () => { if (byHand) return hand(S.job); files = {}; for (const [k, r] of S.results) if (!good(r) && !r.emptied && r.result !== 'failed') S.results.delete(k); decide = null; return start(); } }; // a resume that wasn't ready may be there now
 })();

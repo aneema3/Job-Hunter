@@ -22,6 +22,8 @@ FACTS = ('The material is one person’s rough notes about a job or project they
 NEED = dict(name='Full name', email='Email', phone='Phone', city='City', state='State')
 ANSWERS = dict(authorized=('Yes', 'No'), sponsorship=('Yes', 'No'))
 
+PLACES = dict(contact='name email phone street city state zip linkedin github website country', education='school degree field start end gpa', work='title org place start end', search='start',
+              answers='authorized sponsorship status onsite relocate adult license before heard preferred salary pronouns gender race asian veteran disability trans orientation') # what Settings can change, one at a time
 COMMON = ('status', 'onsite', 'relocate', 'adult', 'before', 'heard', 'pronouns', 'gender', 'race', 'veteran', 'disability') # optional, and asked by many forms
 
 def missing(s):
@@ -64,6 +66,23 @@ def start(part):
                 part.write('profile', dict(contact=s['contact'], education=s['education'], work=keep(s.get('work')), projects=keep(s.get('projects')), skills=[g for g in s.get('skills') or [] if g.get('items')], extras=s.get('extras') or [], resume=bool(s.get('resume')), saved=int(time.time())))
                 part.write('search', s['search']); part.write('answers', s['answers'])
         return r
+    def change(b):
+        """One thing, from the dashboard's Settings. What is needed can't be emptied there, so forms always get the change."""
+        p, v = str(b.get('at')).split('.'), b.get('value'); k = p[-1]
+        if len(p) != (3 if p[0] in ('education', 'work') else 2) or k not in PLACES.get(p[0], '').split(): raise ValueError('That can’t be changed here.')
+        good = lambda x: isinstance(x, str) and len(x) <= 200 and not re.search(r'[\r\n]', x)
+        if not (isinstance(v, list) and len(v) <= 20 and all(map(good, v)) if k == 'race' else good(v)): raise ValueError('Keep it on one line, up to 200 characters.')
+        v = v if k == 'race' else v.strip()
+        with lock:
+            s = state(); had = {m['at'] for m in missing(s)}
+            if len(p) == 3:
+                L = s.get(p[0]) or []
+                if not p[1].isdigit() or int(p[1]) >= len(L): raise ValueError('That isn’t in your profile any more.')
+                L[int(p[1])][k] = v
+            else: s.setdefault(p[0], {})[k] = v
+            if any(m['at'] == b['at'] and m['at'] not in had for m in missing(s)): return dict(error='Forms need this. Check that it’s complete.')
+            if isinstance(s.get('from'), dict): s['from'].pop(b['at'], None)
+            return save(dict(form=s))
     def opened(b):
         """A resume, by path or from Browse. A copy is kept, so the original is never needed again."""
         try:
@@ -110,4 +129,4 @@ def start(part):
     def common(_): # said once on the dashboard, until they have been through these questions
         s = state(); a = s.get('answers') or {}; return dict(left=0 if s.get('asked') or not tell(s)['ready'] else sum(not a.get(k) for k in COMMON))
     part.route('GET', 'common', common); part.step(20, 'Your profile', step); part.route('GET', 'form', lambda _: (lambda s: dict(form=s, **tell(s)))(state()))
-    for n, f in dict(save=save, open=opened, scan=scan, read=read, facts=facts).items(): part.route('POST', n, f)
+    for n, f in dict(save=save, set=change, open=opened, scan=scan, read=read, facts=facts).items(): part.route('POST', n, f)

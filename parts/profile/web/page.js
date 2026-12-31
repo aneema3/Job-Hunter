@@ -2,6 +2,7 @@ import { call as api, el } from '/web/api.js';
 import { foot, load, strip } from '/web/steps.js';
 import { icon } from '/web/look.js';
 import { ROLES } from '/parts/profile/roles.js';
+import { CONTACT, JOB, MUST, SCHOOL, SELF, START, WORK, press, veteran } from '/parts/profile/fields.js';
 const call = (p, b) => api('profile/' + p, b), $ = i => document.getElementById(i);
 const blank = { contact: {}, education: [{}], work: [], projects: [], skills: [], extras: [], search: { roles: [], types: [], cities: [], start: '' }, answers: {}, from: {}, confirmed: false };
 let last = true, S, missing = [], ready = false, total = 15, fresh = new Set(), reading = false;
@@ -9,9 +10,9 @@ const at = p => p.split('.').reduce((o, k) => o?.[k], S), put = (p, v) => { cons
 const btn = (t, c, f) => { const b = el('button', 'btn ' + c, t); b.type = 'button'; b.onclick = f; return b; };
 
 // Saving: every change, shortly after typing stops. The answer says what is still missing.
-let timer, chain = Promise.resolve();
+let timer, was = '', chain = Promise.resolve();
 function changed(p, ms = 350) { if (p) delete S.from[p]; clearTimeout(timer); timer = setTimeout(save, ms); }
-function save() { clearTimeout(timer); timer = null; return chain = chain.then(async () => { try { const r = await call('save', { form: S }); missing = r.missing; ready = r.ready; mark(); } catch { $('left').textContent = 'Not saved. Job Hunter isn’t answering. Trying again…'; timer = setTimeout(save, 3000); } }); }
+function save() { clearTimeout(timer); timer = null; return chain = chain.then(async () => { try { const sent = JSON.stringify(S), r = await call('save', { form: S }); was = sent; missing = r.missing; ready = r.ready; mark(); } catch { $('left').textContent = 'Not saved. Job Hunter isn’t answering. Trying again…'; timer = setTimeout(save, 3000); } }); }
 addEventListener('pagehide', () => { if (timer) save(); });
 function mark() {
   const need = new Set(missing.map(m => m.at));
@@ -64,11 +65,11 @@ function roles(p, label, o) {
   }
   i.addEventListener('input', show); f.fix = v => all.find(x => x.toLowerCase() === v.toLowerCase()) || v; f.append(more, box); show(); return f;
 }
-const PN = 'Prefer not to say';
+const asked = (M, k, more) => { const [label, o = {}] = M[k]; return o.options ? picks('answers.' + k, label, o.options, { ...o, ...more }) : text('answers.' + k, label, o); };
 function picks(p, label, options, o = {}) { // one choice, or several with o.many
   const f = el('div', 'f s6'), l = el('div', 'lab', label), box = el('div', 'picks'); f.dataset.at = p; l.id = 'i' + ++ids; box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', l.id); if (o.req) l.append(el('span', 'req', '*')); l.append(el('span', 'tag'));
   const draw = () => [...box.children].forEach((b, n) => b.setAttribute('aria-pressed', o.many ? (at(p) || []).includes(options[n]) : at(p) === options[n]));
-  for (const v of options) box.append(btn(v, 'small', () => { const c = at(p); put(p, o.many ? (c || []).includes(v) ? c.filter(x => x !== v) : v === PN ? [PN] : [...(c || []).filter(x => x !== PN), v] : c === v && !o.req ? '' : v); draw(); o.on?.(); changed(p, 0); })); draw(); f.append(l); if (o.hint) { const h = el('p', 'mute', o.hint); h.id = 'i' + ++ids; box.setAttribute('aria-describedby', h.id); f.append(h); } f.append(box);
+  for (const v of options) box.append(btn(v, 'small', () => { const c = at(p); put(p, press(c, v, o)); draw(); o.on?.(); changed(p, 0); })); draw(); f.append(l); if (o.hint) { const h = el('p', 'mute', o.hint); h.id = 'i' + ++ids; box.setAttribute('aria-describedby', h.id); f.append(h); } f.append(box);
   if (o.own) { const i = el('input'); i.type = 'text'; i.placeholder = o.own; i.setAttribute('aria-label', label + ': ' + o.own); i.style.marginTop = '8px'; const show = () => { i.value = options.includes(at(p)) ? '' : at(p) || ''; }; i.oninput = () => { put(p, i.value); draw(); changed(p); }; box.addEventListener('click', show); show(); f.append(i); } return f;
 }
 const section = (title, sub, ...kids) => { const s = el('section', 'card'); if (title) s.append(el('h2', '', title)); if (sub) s.append(el('p', 'mute', sub)); s.append(...kids); return s; }, grid = (...k) => { const g = el('div', 'grid'); g.append(...k); return g; };
@@ -76,7 +77,7 @@ const section = (title, sub, ...kids) => { const s = el('section', 'card'); if (
 function entry(kind, n) {
   const x = S[kind][n], p = `${kind}.${n}.`, job = kind === 'work', box = el('div', 'entry'), head = el('div', 'head'), acts = el('div', 'acts'), name = el('b', '', (job ? x.title || x.org : x.name) || (job ? 'New job' : 'New project')), rename = () => { name.textContent = (job ? x.title || x.org : x.name) || '…'; };
   const main = btn('Main', 'small', () => { x.main = !x.main; main.setAttribute('aria-pressed', !!x.main); changed(null, 0); }); main.setAttribute('aria-pressed', !!x.main); main.title = 'Use this first on resumes'; acts.append(main, btn('Remove', 'small plain', () => { S[kind].splice(n, 1); S.from = Object.fromEntries(Object.entries(S.from).filter(([k]) => !k.startsWith(kind + '.'))); draw(); changed(null, 0); })); head.append(name, acts);
-  const f = job ? [text(p + 'title', 'Job title', { req: true, on: rename }), text(p + 'org', 'Company', { req: true, on: rename }), text(p + 'place', 'Place', { span: 's2' }), text(p + 'start', 'Start', { span: 's2', ph: 'May 2025' }), text(p + 'end', 'End', { span: 's2' })]
+  const f = job ? Object.entries(JOB).map(([k, [l, o]]) => text(p + k, l, { ...o, ...(['title', 'org'].includes(k) ? { on: rename } : {}) }))
     : [text(p + 'name', 'Project name', { req: true, on: rename }), text(p + 'link', 'Link'), text(p + 'start', 'Start', { ph: 'Jan 2026' }), text(p + 'end', 'End'), chips(p + 'tools', 'Tools', { span: 's6', commas: true })];
   const pts = el('div'); pts.dataset.at = p + 'points'; pts.append(el('p', 'lab', 'What you did')); x.points ??= [];
   x.points.forEach((q, i) => {
@@ -90,26 +91,17 @@ function entry(kind, n) {
 function list(kind, title, sub, add) { const s = section(title, sub, ...S[kind].map((_, n) => entry(kind, n))), b = btn(add, 'small', () => { S[kind].push({ points: [] }); S.typed = true; draw(); changed(null, 0); jump(`${kind}.${S[kind].length - 1}.${kind === 'work' ? 'title' : 'name'}`); }); b.style.marginTop = '18px'; s.append(b); return s; }
 function draw() {
   if (!S.skills.length) S.skills = [{ group: 'Skills', items: [] }];
-  const e = S.education, school = n => { const p = `education.${n}.`, b = el('div', n ? 'entry' : ''), r = n === 0; b.append(grid(text(p + 'school', 'School', { req: r }), text(p + 'degree', 'Degree', { req: r, ph: 'Bachelor of Science' }), text(p + 'field', 'Major'), text(p + 'end', 'Graduation date', { req: r, ph: 'May 2027' }), text(p + 'start', 'Start'), text(p + 'gpa', 'GPA'))); if (n) b.append(btn('Remove', 'small plain', () => { e.splice(n, 1); draw(); changed(null, 0); })); return b; };
-  const c = (k, l, o) => text('contact.' + k, l, o), YN = ['Yes', 'No'], asian = picks('answers.asian', 'Which part of Asia? Some forms ask', ['East Asian', 'South Asian', 'Southeast Asian', 'Central Asian']), part = () => { asian.hidden = !(at('answers.race') || []).includes('Asian'); }; part(); if (S.answers.veteran === 'Yes') S.answers.veteran = 'Protected veteran'; // an earlier version asked only about protected
-  const job = section('About the work', '', grid(
-    picks('answers.status', 'Your status in the United States', ['U.S. citizen', 'Green card holder', 'Student visa', 'Work visa', 'Refugee or asylee', 'Other'], { hint: 'For questions about citizenship, green cards and export rules.' }),
-    picks('answers.onsite', 'Would you work in an office, full-time or some days?', YN), picks('answers.relocate', 'Would you move for a job?', YN), picks('answers.adult', 'Are you 18 or older?', YN), picks('answers.license', 'Do you have a driver’s license?', YN),
-    picks('answers.before', 'Have you worked anywhere that isn’t in this profile?', YN, { hint: 'If not, “Have you worked here before?” can be answered for you.' }),
-    picks('answers.heard', 'How do you usually hear about jobs?', ['Company website', 'Job board', 'LinkedIn', 'Indeed', 'Handshake', 'Glassdoor', 'Google search', 'University or career fair', 'Friend or employee', 'Social media'], { hint: 'Used on every form, so change it there when a job was different.' }),
-    text('answers.preferred', 'Preferred first name', { ph: 'If it isn’t your first name' }), text('answers.salary', 'Desired yearly pay', { ph: '$70,000' })));
-  const self = section('', '', grid(picks('answers.pronouns', 'Pronouns', ['She/her', 'He/him', 'They/them', PN], { own: 'Or type your own' }), picks('answers.gender', 'Gender', ['Woman', 'Man', 'Non-binary', PN]),
-    picks('answers.race', 'Race and ethnicity', ['American Indian or Alaska Native', 'Asian', 'Black or African American', 'Hispanic or Latino', 'Middle Eastern or North African', 'Native Hawaiian or Pacific Islander', 'White', PN], { many: true, on: part, hint: 'Choose all that apply. If you leave out Hispanic or Latino, forms that ask get “No”.' }), asian,
-    picks('answers.veteran', 'Military service', ['Not a veteran', 'Protected veteran', 'Veteran, but not protected', PN], { hint: 'Protected: disabled, recently separated, or with a wartime, campaign or service medal.' }), picks('answers.disability', 'Disability', ['Yes', 'No', PN], { hint: 'Now or in the past.' }),
-    picks('answers.trans', 'Are you transgender?', ['Yes', 'No', PN]), picks('answers.orientation', 'Sexual orientation', ['Straight', 'Gay', 'Lesbian', 'Bisexual', 'Pansexual', 'Queer', 'Asexual', PN])));
+  const e = S.education, school = n => { const p = `education.${n}.`, b = el('div', n ? 'entry' : ''), r = n === 0; b.append(grid(...Object.entries(SCHOOL).map(([k, [l, o]]) => text(p + k, l, { ...o, req: !!o?.req && r })))); if (n) b.append(btn('Remove', 'small plain', () => { e.splice(n, 1); draw(); changed(null, 0); })); return b; };
+  const asian = asked(SELF, 'asian'), part = () => { asian.hidden = !(at('answers.race') || []).includes('Asian'); }; part(); if (S.answers.veteran) S.answers.veteran = veteran(S.answers.veteran);
+  const job = section('About the work', '', grid(...Object.keys(WORK).map(k => asked(WORK, k)))), self = section('', '', grid(...Object.keys(SELF).map(k => k === 'asian' ? asian : asked(SELF, k, k === 'race' ? { on: part } : {}))));
   const both = el('div'); both.dataset.at = 'experience'; both.tabIndex = -1; both.append(list('work', 'Jobs and roles', 'Mark the ones that matter most as Main.', 'Add a job'), list('projects', 'Projects', '', 'Add a project'));
   const skills = section('', '', grid(...S.skills.map((g, n) => chips(`skills.${n}.items`, g.group || 'Skills', { span: 's6', commas: true })), chips('extras', 'Certifications, awards and languages', { span: 's6' })));
   const schools = section('', '', ...e.map((_, n) => school(n))), as = btn('Add a school', 'small', () => { e.push({}); draw(); changed(null, 0); }); as.style.marginTop = '16px'; schools.append(as);
   const sure = el('section', 'card'), l = el('label', 'sure'), i = el('input'), w = el('span'); sure.dataset.at = 'sure'; i.type = 'checkbox'; i.checked = S.confirmed; i.onchange = () => { S.confirmed = i.checked; changed(null, 0); }; w.append(el('b', '', 'I checked this, and it’s all true.')); l.append(i, w); const total = el('div', 'nums'), rest = el('div', 'acts'); total.id = 'sum'; rest.id = 'rest'; sure.append(total, rest, l);
   const on = (k, e) => { e.dataset.p = k; return e; };
-  $('form').replaceChildren(on('you', section('', '', grid(c('name', 'Full name', { req: true, auto: 'name' }), c('email', 'Email', { req: true, type: 'email', auto: 'email' }), c('phone', 'Phone', { req: true, type: 'tel', auto: 'tel' }), c('street', 'Street address', { auto: 'street-address' }), c('city', 'City', { req: true, span: 's2' }), c('state', 'State', { req: true, span: 's2' }), c('zip', 'ZIP code', { span: 's2' }), c('linkedin', 'LinkedIn'), c('github', 'GitHub'), c('website', 'Website'), c('country', 'Country')))), on('school', schools), on('work', both), on('skills', skills),
-    on('want', section('', '', grid(roles('search.roles', 'Roles', { req: true, span: 's6', commas: true, ph: 'Search roles or type your own' }), picks('search.types', 'Job type', ['Internship', 'Co-op', 'New grad', 'Full-time', 'Part-time'], { req: true, many: true }), chips('search.cities', 'Cities', { req: true, span: 's6', ph: 'Add a city, or Remote' }), text('search.start', 'Earliest start date', { req: true, type: 'date' })))),
-    on('ask', section('', '', grid(picks('answers.authorized', 'Are you legally allowed to work in the country where you’re applying?', ['Yes', 'No'], { req: true }), picks('answers.sponsorship', 'Will you need visa sponsorship, now or later?', ['Yes', 'No'], { req: true })))), on('ask', job), on('self', self), on('check', sure)); turn(page, false);
+  $('form').replaceChildren(on('you', section('', '', grid(...Object.entries(CONTACT).map(([k, [l, o]]) => text('contact.' + k, l, o))))), on('school', schools), on('work', both), on('skills', skills),
+    on('want', section('', '', grid(roles('search.roles', 'Roles', { req: true, span: 's6', commas: true, ph: 'Search roles or type your own' }), picks('search.types', 'Job type', ['Internship', 'Co-op', 'New grad', 'Full-time', 'Part-time'], { req: true, many: true }), chips('search.cities', 'Cities', { req: true, span: 's6', ph: 'Add a city, or Remote' }), text('search.start', ...START)))),
+    on('ask', section('', '', grid(...Object.keys(MUST).map(k => asked(MUST, k))))), on('ask', job), on('self', self), on('check', sure)); turn(page, false);
 }
 
 // Reading a resume
@@ -143,5 +135,8 @@ function resume(msg = '', bad = false) {
   file.onchange = async () => { const f = file.files[0]; if (!f) return; if (f.size > 1e7) { say.className = 'note'; say.textContent = 'That file is over 10 MB. Try a smaller one.'; return; } const u = await new Promise(r => { const x = new FileReader(); x.onload = () => r(x.result); x.readAsDataURL(f); }); read({ name: f.name, data: u.slice(u.indexOf(',') + 1) }, b); };
   acts.append(btn('Browse', '', () => file.click()), btn('I don’t have a resume', 'plain', () => { S.typed = true; changed(null, 0); turn('you'); })); b.append(el('p', 'lab', 'Paste the path to your resume, PDF or Word'), row, acts, file, say);
 }
-const got = await call('form'); S = Object.assign(structuredClone(blank), got.form); if (!S.education.length) S.education = [{}]; missing = got.missing; ready = got.ready; resume(); draw();
+const got = await call('form'); S = Object.assign(structuredClone(blank), got.form); if (!S.education.length) S.education = [{}]; missing = got.missing; ready = got.ready; was = JSON.stringify(got.form); resume(); draw();
+document.addEventListener('visibilitychange', async () => { // changed in Settings meanwhile: this page would write its old copy over it
+  if (document.hidden || timer || reading) return; await chain; const g = await call('form').catch(() => null); if (!g || timer || reading || JSON.stringify(g.form) === was) return; was = JSON.stringify(g.form); S = Object.assign(structuredClone(blank), g.form); if (!S.education.length) S.education = [{}]; missing = g.missing; ready = g.ready; draw();
+});
 const steps = await load(); last = steps.steps.filter(x => !x.done).every(x => x.part === 'profile'); strip(steps, 'profile'); if (steps.ready) foot(steps); if (location.hash.length > 1) jump(decodeURIComponent(location.hash.slice(1))); else if (!steps.ready && (S.resume || S.typed)) turn(missing.length ? pageOf(missing[0].at) || 'resume' : 'check', false); else mark();

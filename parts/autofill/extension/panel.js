@@ -61,7 +61,7 @@ li { border-top: 1px solid var(--line); padding: 7px 0; } .go { display: block; 
     V = Run.view(); const A = Applied.state(); if (!V?.items.some(i => !i.gone) && !V?.problem && V?.stage !== 'filling' && (A.mine || A.undone || A.problem)) V = { stage: 'done', job: A.job, problem: null, letter: null, items: [], learned: V?.learned || [] }; if (V) V.sent = A; if (!V) { if (host) host.style.setProperty('display', 'none', 'important'); return; } if (!host) { build(); last = ''; }
     if (!host.isConnected && back++ < 5) document.documentElement.append(host); host.style.setProperty('display', 'block', 'important'); const now = JSON.stringify(V); if (now !== last) { last = now; draw(V); } // a page that keeps removing it gets its way
   }
-  document.addEventListener('visibilitychange', () => { if (asked && document.visibilityState === 'visible') { asked = false; Run.again(); } }); // back from answering in Job Hunter: fill the rest
+  document.addEventListener('visibilitychange', () => { if (asked && document.visibilityState === 'visible') { asked = false; Run.back(); } }); // back from answering in Job Hunter: fill the rest
   const api = { root: null }; let clock = 0; chrome.storage.local.get('small').then(s => { if (innerWidth >= 700 && s.small === true) small = true; }).catch(() => {}).finally(() => { clock = setInterval(() => { try { tick(); } catch { /* the page is changing */ } }, 500); });
   return api;
 })();

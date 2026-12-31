@@ -1,5 +1,6 @@
 // The dashboard: Today, Jobs, Progress and Settings, all on one page.
 import { call, el } from '/web/api.js';
+import { fills, load as filled } from '/parts/dashboard/fills.js';
 import { LOGO, html, icon, mono, ring } from '/web/look.js';
 const DAY = 864e5, HAND = 'Manual', AUTO = 'Autofill', $ = (s, r = document) => r.querySelector(s), put = (e, ...k) => { e.append(...k.filter(x => x != null && x !== false && x !== '')); return e; }, box = (c, ...k) => put(el('div', c), ...k);
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches, s = n => n === 1 ? '' : 's', num = n => n.toLocaleString();
@@ -157,7 +158,7 @@ function settings() {
   const sw = el('input', 'switch'); sw.type = 'checkbox'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Write resumes and cover letters by themselves'); sw.checked = !!X.auto; sw.onchange = act(async () => { try { await call('tailor/auto', { on: sw.checked }); X.auto = sw.checked; } catch (e) { sw.checked = !sw.checked; throw e; } });
   const NAME = { ai: 'Your AI', profile: 'Your profile', hunt: 'Job search', autofill: 'Extension and saved answers' }, f = el('nav', 'foot'); f.setAttribute('aria-label', 'About'); for (const [t, u] of [['Setup directions', '/setup'], ['Privacy', '/privacy'], ['Uninstall', '/?uninstall']]) { const a = el('a', '', t); a.href = u; f.append(a); } f.append(el('span', '', 'Version ' + T.version));
   return [box('head', h), box('sets', ...T.steps.map(x => go(ICON[x.part] || ['gear', '#63636a', '#8a8a90'], NAME[x.part] || x.title, x.done ? x.part === 'hunt' ? 'Sources, schedule and resume folder' : x.note || 'Ready' : x.note || 'Needs your attention', x.link || '/?step=' + x.part, !x.done)),
-    H.tailor && one(['doc', '#0062cc', '#21b4ff'], 'Write resumes by themselves', 'For every new job, with a cover letter. Uses your AI plan.', sw), one(['sun', '#48484c', '#8a8a90'], 'Appearance', '', choose('Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, v => { try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch { /* storage is off */ } document.documentElement.style.colorScheme = v === 'auto' ? '' : v; draw(); }))), f];
+    H.tailor && one(['doc', '#0062cc', '#21b4ff'], 'Write resumes by themselves', 'For every new job, with a cover letter. Uses your AI plan.', sw), one(['sun', '#48484c', '#8a8a90'], 'Appearance', '', choose('Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, v => { try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch { /* storage is off */ } document.documentElement.style.colorScheme = v === 'auto' ? '' : v; draw(); }))), fills(() => { if (view === 'settings') draw(); extra(); }, toast), f];
 }
 function cheer() { // for an offer, and nothing else
   if (calm()) return; const c = box('cheer'); c.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 46; i++) { const p = el('i'); p.style.cssText = `--x:${Math.random() * 100}vw;--d:${(Math.random() * .5).toFixed(2)}s;--r:${Math.round(Math.random() * 900)}deg;--k:var(--${['applied', 'interview', 'offer', 'fit'][i % 4]})`; c.append(p); } document.body.append(c); setTimeout(() => c.remove(), 3200);
@@ -187,5 +188,9 @@ export default async function (m, status) {
   T = status; main = m; document.head.append(html('<link rel="stylesheet" href="/parts/dashboard/board.css">')); document.body.classList.add('free', 'dash'); try { later = new Set(JSON.parse(sessionStorage.getItem('later')) || []); } catch { /* storage is off */ }
   for (const i of ['title', 'sub', 'box', 'steps']) document.getElementById(i)?.remove(); main.classList.add('board'); page = el('div'); page.id = 'page'; const n = el('nav', 'bar'), a = el('a', 'home'); n.setAttribute('aria-label', 'Dashboard'); a.href = '#today'; a.append(html(LOGO), el('b', '', 'Job Hunter')); const g = box('go'); for (const [k, [t, i]] of Object.entries(VIEWS)) { const x = put(el('a'), icon(i), el('span', '', t)); x.href = '#' + k; g.append(x); } n.append(a, g); document.body.prepend(n); main.append(page);
   await refresh(); addEventListener('hashchange', go); addEventListener('visibilitychange', () => { if (!document.hidden) poll(); }); go(); timer = setTimeout(poll, H.now ? 1500 : 15000);
-  Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common')]).then(([p, e, t, c]) => { X = { place: p, ext: e, auto: t?.auto?.on, ask: c?.left }; if (view === 'today' || view === 'settings') redraw(); });
+  extra(true); addEventListener('visibilitychange', () => { if (!document.hidden) extra(); });
+}
+async function extra(first) { // what isn't about jobs, again whenever the person comes back
+  const before = JSON.stringify(X), [p, e, t, c] = await Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common'), filled()]); X = { place: p, ext: e && { ...e, seen: !!e.seen }, auto: t?.auto?.on, ask: c?.left };
+  if ((first || view === 'settings' || JSON.stringify(X) !== before) && ['today', 'settings'].includes(view) && !$('dialog[open]')) redraw();
 }
