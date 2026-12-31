@@ -1,6 +1,7 @@
 """Writes the resume for one job. The AI only words sentences and chooses; employers, titles, dates, schools and links are placed by code."""
 import importlib.util, math, os, re, sys
 _s = importlib.util.spec_from_file_location(__name__ + '_facts', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facts.py')); F_ = importlib.util.module_from_spec(_s); sys.modules[_s.name] = F_; _s.loader.exec_module(F_); tell, show = F_.tell, F_.show
+RULES = 2 # goes up when resumes are written in a new way; older ones are then written again
 PAGE, LONG = 52, 300 # lines on a page, and the longest line worth keeping
 obj = lambda **p: dict(type='object', additionalProperties=False, required=list(p), properties=p); arr = lambda x: dict(type='array', items=x); S = dict(type='string')
 LINE = obj(text=S, facts=arr(S)); ENTRIES = arr(obj(id=S, points=arr(LINE)))

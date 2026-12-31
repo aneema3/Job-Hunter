@@ -14,7 +14,7 @@
 | 5.10 Sections (revises 5.3) | **done** |
 | 5.11 Page, PDF and Word (revises 5.6) | **done** |
 | 5.12 Score (revises 5.5) | **done** |
-| 5.13 Resumes already made (extends 5.7) | next |
+| 5.13 Resumes already made (extends 5.7) | **done** |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -456,3 +456,21 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Bugs found by reading the marks:** plurals weren't matched, and a choice counted as several separate demands.
 
 **Weak:** a student's unfinished degree is marked partly. A posting that lists 20 niche words gives everyone few points for them.
+
+## 5.13 Resumes already made (`part.py`, extends 5.7)
+**Why:** without this, only new jobs would get a stronger resume.
+
+- `RULES` in `writer.py` is a number stored with every resume. When the way resumes are written changes, it goes up, and older resumes are written again by themselves.
+- **Only jobs that are open and not applied to.** Jobs without any resume go first, then the best match.
+- **What was sent stays**, word for word, also when the person applies while the new one is being written. They can still ask for a new one themselves.
+- **The old resume stays usable** until the new one is written and checked.
+- **Changes made by hand stay.**
+- A limit, a crash or a restart loses nothing. A finished draft isn't written twice.
+- With "make resumes by themselves" switched off nothing is rewritten; the page says a stronger one can be made.
+- At most three tries for a job, also when a try claims it worked.
+
+**Tests:** `Older` (26). Before the code, 12 of the first 17 failed. 10 deliberate breaks: 9 caught at once, a test added for the last.
+
+**Found by a deliberate break:** a rewrite that didn't clear its marker would have asked the AI forever. The limit of three tries now covers that.
+
+**Cost:** 4 to 5 AI requests for each open job, once. A long list can reach the subscription's limit; it then waits and goes on by itself.

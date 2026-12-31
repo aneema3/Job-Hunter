@@ -67,10 +67,15 @@ class Tailor:
     # by itself
     def keep(self, **change):
         with self.lock: self.state.update(change); self.state['queue'] = ([self.now['id']] if self.now and self.now.get('asked', True) else []) + self.queue; places.write(self.auto_file, self.state)
+    def sent(self, i): A = self.part.read('applied'); return isinstance(A, dict) and isinstance(A.get(i), dict)
+    def older(self, i):
+        """Written by earlier rules, and not sent yet. What was sent stays as it was."""
+        d = (self.all.get(i) or {}).get('done'); return bool(d) and d.get('rules') != W.RULES and not self.sent(i)
     def left(self):
-        """Every job in the list that still needs a resume, best match first. The switch is all or nothing."""
+        """Every job in the list that still needs a resume or a stronger one: first those without any, then best match first. The switch is all or nothing."""
         if not self.state['on'] or not self.part.read('profile'): return []
-        return [j['id'] for j in sorted(self.part.read('jobs') or [], key=lambda j: -(j.get('score') or 0)) if not j.get('hidden') and not ((self.all.get(j['id']) or {}).get('done') or {}).get('match') and self.state['tried'].get(j['id'], (0, 0))[0] < TRIES]
+        has = lambda i: bool(((self.all.get(i) or {}).get('done') or {}).get('match'))
+        return [j['id'] for j in sorted(self.part.read('jobs') or [], key=lambda j: (has(j['id']), -(j.get('score') or 0))) if not j.get('hidden') and (not has(j['id']) or self.older(j['id'])) and self.state['tried'].get(j['id'], (0, 0))[0] < TRIES]
     def pick(self):
         t = self.clock(); return None if t < self.state['pause'] else next((i for i in self.left() for n, last in [self.state['tried'].get(i, (0, 0))] if not n or t - last >= 3600), None)
     def automatic(self): return self.state['on']
@@ -84,7 +89,8 @@ class Tailor:
                 self.keep()
             if self.run(i): continue
             p = (self.all.get(i) or {}).get('problem')
-            if p: self.state['tried'][i] = (TRIES if p['kind'] in ('thin', 'empty') else self.state['tried'].get(i, (0, 0))[0] + 1, self.clock())
+            if p or i in self.left(): # also when it says it worked but still needs one, so it can't go on forever
+                self.state['tried'][i] = (TRIES if p and p['kind'] in ('thin', 'empty') else self.state['tried'].get(i, (0, 0))[0] + 1, self.clock())
             else: self.state['tried'].pop(i, None)
             self.keep()
     def auto(self, b):
@@ -100,14 +106,16 @@ class Tailor:
             if not p: r['problem'] = dict(message='Finish your profile first.', kind='profile', until=None); return
             c = p.get('contact') or {}; step(1)
             if (r.get('brief') or {}).get('key') != B.key(j): r['brief'] = B.make(ask, j); self.save(r)
-            again = r.get('again'); s = self.start(p, j); key = f"{s['key']} {s['pages']} {r['brief']['key']}"; done = r.get('done')
-            if not again and done and done['key'] == key and done['match'] and not r.get('recheck'): return
+            up = self.older(i) and not r.get('recheck'); again = r.get('again') or up and (r.get('draft') or {}).get('rules') != W.RULES; s = self.start(p, j); key = f"{s['key']} {s['pages']} {r['brief']['key']}"; done = r.get('done')
+            if not again and not up and done and done['key'] == key and done['match'] and not r.get('recheck'): return
             if again or not (r.get('draft') or {}).get('key') == key:
                 step(2); d = W.write(ask, r['brief'], s, c); step(3); d, fixes = K.check(ask, d, s, c)
-                r['draft'] = dict(key=key, content=d, fixes=fixes, facts={f['id']: f['text'] for f in s['facts']}, posting=r['brief']['key'], given=s['original']['given'], profile=self.start(p, j, [])['key']); r.pop('again', None); self.save(r)
+                r['draft'] = dict(rules=W.RULES, key=key, content=d, fixes=fixes, facts={f['id']: f['text'] for f in s['facts']}, posting=r['brief']['key'], given=s['original']['given'], profile=self.start(p, j, [])['key']); r.pop('again', None); self.save(r)
             step(4); same = done if done and done['content'] == r['draft']['content'] and done['key'] == key else None; m, seen = (same or {}).get('match'), (same or {}).get('seen', '') # an older explanation stays until there is a new one
             try: now = said(r); m, seen = M.make(ask, r['brief'], s, mine(r, 'draft')[0], c, r['draft']['fixes']), now; r.pop('recheck', None)
-            finally: r['done'] = {**r['draft'], 'match': m, 'seen': seen, 'made': same['made'] if same else time.time()} # the resume doesn't depend on its explanation
+            finally:
+                if up and self.sent(i): r['draft'] = {k: v for k, v in done.items() if k not in ('match', 'seen', 'made')} # applied in the meantime: what was sent stays
+                else: r['done'] = {**r['draft'], 'match': m, 'seen': seen, 'made': same['made'] if same else time.time()} # the resume doesn't depend on its explanation
         except self.part.Unavailable as e: r['problem'] = dict(message=str(e), kind=e.kind, until=e.until)
         except (B.Trouble, W.Trouble, M.Trouble) as e: r['problem'] = dict(message=str(e), kind=e.kind, until=None)
         except Exception as e: print('tailor:', type(e).__name__, flush=True); r['problem'] = dict(message='Something went wrong while making this resume. Try again.', kind='failed', until=None)
@@ -196,7 +204,7 @@ class Tailor:
         j, open_ = self.job(i); r = self.all.get(i) or {}
         if not j: return dict(status='gone')
         p = self.part.read('profile') or {}; c = p.get('contact') or {}; d = r.get('done'); stale = ''
-        if d and p: stale = 'posting' if B.key(j) != d['posting'] else 'profile' if self.start(p, j, [])['key'] != d['profile'] else ''
+        if d and p: stale = 'posting' if B.key(j) != d['posting'] else 'profile' if self.start(p, j, [])['key'] != d['profile'] else 'writer' if self.older(i) else ''
         s = self.start(p, j, []) if p else None; places_ = [n for e in s['original']['work'] for n in [F.joined(e['title'], e['org'])] if n] + [e['name'] for e in s['original']['projects'] if e['name']] if s else []
         return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
                     sheet=sheet(d, mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)

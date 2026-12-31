@@ -1048,6 +1048,57 @@ class AutoAttacks(Auto):
         for _ in range(3): a.wake.set(); time.sleep(.05)
         self.assertGreaterEqual(len(n), 2)
 for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(AutoAttacks, _n, None)
+class Older(Auto):
+    """5.13: resumes written by the earlier rules are written again by themselves. Runs only its own tests."""
+    def before(self, *scores, applied=(), **k):
+        """Jobs whose resumes were made by the earlier version."""
+        self.many(*scores, **k); a = self.app(); a.tick()
+        for r in a.all.values(): [x.pop('rules', None) for x in (r['done'], r['draft'])]; r['done']['content']['work'][0]['points'][0]['text'] = 'Old words'; r['draft']['content'] = json.loads(json.dumps(r['done']['content'])); a.save(r)
+        self.p.write('applied', {i: dict(when=1, how='site') for i in applied}); return self.app()
+    def old(self, a): return sorted(i for i, r in a.all.items() if 'Old words' in json.dumps(r['done']['content']))
+    def test_all_open_ones_best_first(self): a = self.before(60, 90, 75); order = []; self.ai.hook = lambda k: k == 'write' and order.append(a.now['id']); self.assertEqual(a.view({})['auto']['left'], 3); a.tick(); self.assertEqual((order, self.old(a), a.view({})['auto']['left']), (['j1', 'j2', 'j0'], [], 0)); n = len(self.ai.stages); a.tick(); self.assertEqual(len(self.ai.stages), n)
+    def test_a_job_without_a_resume_goes_first(self): a = self.before(90); self.p.write('jobs', self.p.read('jobs') + [dict(PJ, id='new', score=10, hidden=False)]); order = []; self.ai.hook = lambda k: k == 'write' and order.append(a.now['id']); a.tick(); self.assertEqual(order, ['new', 'j0'])
+    def test_what_was_sent_stays(self): a = self.before(90, 80, applied=['j0']); a.tick(); self.assertEqual(self.old(a), ['j0']); self.assertIn('Old words', json.dumps(self.p.read('resumes')['j0']))
+    def test_closed_and_hidden_ones_stay(self): a = self.before(90, 80, 70); self.p.write('jobs', [dict(PJ, id='j0', score=90, hidden=True), dict(PJ, id='j1', score=80, hidden=False)]); a.tick(); self.assertEqual(self.old(a), ['j0', 'j2'])
+    def test_off_means_off(self): a = self.before(90); a.auto(dict(on=False)); a.tick(); self.assertEqual(self.ai.stages, []); self.assertEqual(self.see(a, 'j0')['stale'], 'writer'); a.make(dict(job='j0')); a.tick(); self.assertEqual(self.old(a), []); self.assertEqual(self.see(a, 'j0')['stale'], '')
+    def test_the_old_one_stays_until_the_new_one_is_ready(self):
+        a = self.before(90); seen = []; self.ai.hook = lambda k: seen.append('Old words' in json.dumps(self.see(a, 'j0')['sheet']) and 'Old words' in json.dumps(self.p.read('resumes'))); a.tick(); self.assertEqual(set(seen), {True}); self.assertEqual(self.old(a), [])
+    def test_a_limit_loses_nothing(self):
+        for stage in ('write', 'check', 'match', 'explain'):
+            self.setUp(); self.t = datetime.datetime(2026, 12, 30, 9).timestamp(); a = self.before(90, 80); self.ai.fail = {stage: [server.Unavailable('x', 'limit', self.t + 600)]}; a.tick(); self.assertTrue(all(x['status'] == 'ready' for x in a.list().values()), stage); self.assertTrue(self.p.read('resumes')['j0']['resume']['work']); b = self.app(); self.t += 5000; b.tick(); self.assertEqual(self.old(b), [], stage); self.assertEqual(self.wrote(), 1 if stage in ('match', 'explain') else 2, stage)
+    def test_killed_and_started_again(self):
+        class Dies(BaseException): pass
+        for stage in ('write', 'check', 'match'):
+            self.setUp(); a = self.before(90); self.ai.fail = {stage: [Dies()]}
+            try: a.tick()
+            except Dies: pass
+            self.assertEqual('Old words' in json.dumps(self.p.read('resumes')), stage != 'match', stage); self.assertTrue(self.p.read('resumes')['j0']['resume']['work']); b = self.app(); b.tick() # once written and checked, the new one counts, scored or not; self.assertEqual(self.old(b), [], stage)
+    def test_hand_edits_stay(self): a = self.before(90); s = self.see(a, 'j0')['sheet']; q = s['work'][0]['points'][1]; a.edit(dict(job='j0', line=q['id'], was=q['text'], text='My very own words')); a.tick(); self.assertEqual(self.old(a), []); self.assertIn('My very own words', json.dumps(self.p.read('resumes')['j0']))
+    def test_comparing_an_old_one_does_not_write_it_again(self): a = self.before(90, applied=['j0']); a.compare(dict(job='j0')); a.tick(); self.assertEqual((self.ai.stages, self.old(a)), (['match', 'explain'], ['j0']))
+    def test_applied_while_it_was_being_written(self): a = self.before(90); self.ai.hook = lambda k: k == 'match' and self.p.write('applied', dict(j0=dict(when=1, how='site'))); a.tick(); self.assertEqual(self.old(a), ['j0']); self.assertIn('Old words', json.dumps(self.p.read('resumes'))); n = len(self.ai.stages); a.tick(); self.assertEqual(len(self.ai.stages), n); self.assertEqual(self.see(a, 'j0')['problem'], None)
+    def test_asked_for_after_applying(self): a = self.before(90, applied=['j0']); a.make(dict(job='j0', again=True)); a.tick(); self.assertEqual(self.old(a), [])
+    def test_no_nagging_after_applying(self): a = self.before(90, applied=['j0']); self.assertEqual(self.see(a, 'j0')['stale'], '')
+    def test_new_ones_are_marked(self): self.many(90); a = self.app(); a.tick(); self.assertEqual(a.all['j0']['done']['rules'], W.RULES); self.assertEqual(self.see(a, 'j0')['stale'], '')
+    def test_damaged_applied_file(self):
+        for bad in ([], 'x', None, dict(j0=None), dict(j0='x')): self.setUp(); a = self.before(90); self.p.write('applied', bad); a.tick(); self.assertEqual(self.old(a), [], bad)
+    def test_the_same_failure_does_not_go_on_forever(self): a = self.before(90); self.ai.d = draft(work=[dict(id='W1', points=[ln('x y', 'Q')])], projects=[], summary=ln('')); [(a.tick(), setattr(self, 't', self.t + 4000)) for _ in range(9)]; self.assertLessEqual(self.wrote(), 2 * 3); self.assertEqual(self.old(a), ['j0']); self.assertEqual(self.see(a, 'j0')['status'], 'ready')
+    def test_the_computer_lost_power_while_scoring(self): # nothing ran after the draft was saved
+        a = self.before(90); r = a.all['j0']; old = json.loads(json.dumps(r['done'])); self.ai.hook = lambda k: k == 'match' and self.cut.update(json.loads(json.dumps(a.all['j0']))); self.cut = {}; a.tick(); self.assertEqual(self.cut['done'], old); a.save(self.cut); b = self.app(); self.assertEqual(self.old(b), ['j0']); b.tick(); self.assertEqual((self.old(b), self.ai.stages), ([], ['match', 'explain']))
+    def test_applied_later_then_a_newer_version(self): self.many(90); a = self.app(); a.tick(); self.p.write('applied', dict(j0=dict(when=1))); x = json.dumps(self.p.read('resumes')); a.all['j0']['done']['rules'] = 1; n = len(self.ai.stages); a.tick(); self.assertEqual((len(self.ai.stages), json.dumps(self.p.read('resumes'))), (n, x))
+    def test_comparing_only_compares(self): a = self.before(90); a.auto(dict(on=False)); a.compare(dict(job='j0')); a.tick(); self.assertEqual((self.ai.stages, self.old(a)), (['match', 'explain'], ['j0']))
+    def test_never_asks_forever(self): # whatever goes wrong, one job can't use up the subscription
+        a = self.before(90); n = [0]
+        def older(i):
+            n[0] += 1; assert n[0] < 200, 'it goes on forever'; return True
+        a.older = older; [(a.tick(), setattr(self, 't', self.t + 4000)) for _ in range(9)]; self.assertLessEqual(self.wrote(), 3)
+    def test_no_longer_applied(self): a = self.before(90, applied=['j0']); a.tick(); self.assertEqual(self.old(a), ['j0']); self.p.write('applied', {}); a.tick(); self.assertEqual(self.old(a), [])
+    def test_damaged_number(self):
+        for bad in ('x', [], None, -1, 1.5): self.setUp(); a = self.before(90); a.all['j0']['done']['rules'] = bad; a.save(a.all['j0']); b = self.app(); b.tick(); self.assertEqual(self.old(b), [], bad)
+    def test_no_ai_connected(self): a = self.before(90); self.ai.fail = {'write': [server.Unavailable('x', 'missing', None)]}; a.tick(); self.assertEqual((self.old(a), self.see(a, 'j0')['status']), (['j0'], 'ready'))
+    def test_two_presses_while_it_is_rewriting(self): a = self.before(90); self.ai.hook = lambda k: k == 'write' and self.wrote() == 1 and [a.make(dict(job='j0')) for _ in range(3)]; a.tick(); self.assertEqual((self.old(a), self.wrote()), ([], 1))
+    def test_the_list_shows_them_as_ready_meanwhile(self): a = self.before(90, 80); self.assertEqual({x['status'] for x in a.list().values()}, {'ready'})
+    def test_many_at_once(self): a = self.before(*range(1, 45)); a.tick(); self.assertEqual((self.old(a), self.wrote()), ([], 44))
+for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(Older, _n, None)
 class EchoAI:
     """Not a real AI. Writes the facts it is given back as the resume, whatever the field. trouble(stage) may raise or return nonsense."""
     def __init__(self, trouble=None): self.sent, self.stages, self.trouble = [], [], trouble or (lambda k, a: a)
