@@ -26,6 +26,7 @@ def parts(c):
     out = [(c['summary']['id'], c['summary']['text'])] if c.get('summary') else []
     out += [(e['id'], F.joined(e['degree'], e['field'], e['school'], F.dates(e), e['gpa'] and 'GPA ' + e['gpa'])) for e in c['education']]
     for e in c['work'] + c['projects']: out += [(e['id'], F.joined(e.get('title') or e.get('name'), e.get('org'), F.dates(e), ', '.join(e.get('tools') or [])))] + [(q['id'], q['text']) for q in e['points']]
+    out += [(q['id'], q['text']) for x in c.get('sections') or [] for q in x['points']]
     return [(i, t) for i, t in out + [(f'S{n}', f"{g['group']}: {', '.join(g['items'])}") for n, g in enumerate(c['skills'], 1)] + [(x['id'], x['text']) for x in c['extras']] if t]
 def has(text, term): return bool(re.search(r'(?<![\w+#])' + re.escape(term) + r'(?![\w+#])', text, re.I))
 def tools(t): return {K.stem(w) for w in re.findall(r'[^\W_]+[+#]*', K.plain(t)) if w.casefold() in K.TECH or w[:1].isupper() and w.casefold() in K.FIRST}

@@ -11,8 +11,8 @@
 | 5.7 Automatic runs | **done** |
 | 5.8 Fact check, new rule (revises 5.4) | **done** |
 | 5.9 Writer (revises 5.3) | **done** |
-| 5.10 Sections (revises 5.3) | next |
-| 5.11 Page, PDF and Word (revises 5.6) | |
+| 5.10 Sections (revises 5.3) | **done** |
+| 5.11 Page, PDF and Word (revises 5.6) | next |
 | 5.12 Score (revises 5.5) | |
 | 5.13 Resumes already made (extends 5.7) | |
 
@@ -390,3 +390,28 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Live (Claude Code, 22 requests):** six real public postings with made-up people: software, marketing, finance, medical assistant, warehouse, and one hopeless match. No invented tool, number, employer, title or degree came out. Three lines were corrected by the check. For the hopeless match (a stocker and a motion design internship) the resume stayed short and didn't pretend.
 
 **Weak:** a new point says what such work normally involves, which may not be true for this person. The page tells them to read it (5.11).
+
+## 5.10 Sections (`writer.py` and `check.py`, revises 5.3)
+**Purpose:** let the AI choose which sections there are, what they are called and in which order.
+
+**New in the content:**
+- `sections`: up to 3 of the AI's own, [{id: Z1, title, points}], with 1 to 5 points each, from anywhere in the facts.
+- `titles`: {section: heading} for renamed main sections. Empty when nothing was renamed.
+- `order` may name both kinds.
+
+**What code decides:**
+- Every job, the education and the skills always stay. The summary stays on top. Other sections go when the AI leaves them empty.
+- A section the AI forgets in its order is still shown. An order that names fewer than two real sections isn't used; the usual order is.
+- A heading may only use plain words that say what kind of thing follows. "Leadership", "Relevant Coursework", "Certifications", "Volunteer Experience" and "Honors" need a fact that shows them. Anything else falls back to the usual heading, and an own section with such a heading isn't made.
+- The heading over the jobs can't name a field, because every job stands under it.
+- A line in an own section is checked like any other. If it fails, it is removed. An extra it had replaced comes back, and an empty section disappears.
+- An extra moves into an own section only if the new line still tells most of it, so a certificate can't get lost.
+- Courses are never made up. The writer, the check and the code all say so.
+
+**Tests:** `Sections` (26) and `SectionAttacks` (17). Before the code, 20 of the first 26 failed. 14 deliberate breaks: 10 caught at once, tests added for the other 4. One line of code turned out to do nothing and was removed.
+
+**Bugs found and fixed:** a new section vanished when the order named only that one; an extra came back although another line already told it; a vague line could push out a certificate.
+
+**Live (Claude Code, 10 requests):** software: Relevant Coursework, Software Projects, Technical Skills, Volunteer Experience. Marketing: Events and Leadership, Relevant Coursework. Medical assistant: the certification moved to the top. Finance: reordered only. "Technical Support Experience" over all jobs was refused, as intended.
+
+**Weak:** jobs can't be split into two headings such as "Marketing Experience" and "Other Experience".
