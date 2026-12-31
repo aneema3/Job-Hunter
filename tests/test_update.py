@@ -100,6 +100,18 @@ class Real(unittest.TestCase):
             offer('99.2.0', lambda d: open(d + '/run.py', 'w').write('raise SystemExit("broken on purpose")')); req('POST', '/api/update/check', {}, **key()); req('POST', '/api/update/install', {}, **key()) # one that can't start: the old one comes back
             self.assertTrue(until(lambda: '99.2.0' == open(H + '/base/VERSION').read(), 30), 'it was tried'); self.assertTrue(until(lambda: '99.1.0' in req('GET', '/ping'), 120), 'the version that worked is back'); s = json.loads(req('GET', '/api/update', **key())); self.assertIn('99.2.0', s['problem']); self.assertEqual(json.load(open(H + '/data/shared/mine.json')), {'name': 'Sam'})
         finally: subprocess.run([sys.executable, '-c', 'from base import service; service.remove()'], cwd=ROOT, env=env, capture_output=True)
+class Patience(unittest.TestCase):
+    def test_a_file_that_is_busy_for_a_moment(self):
+        n, real = [0], os.name
+        def f():
+            n[0] += 1
+            if n[0] < 4: raise PermissionError
+            return 'ok'
+        with self.assertRaises(PermissionError) if real != 'nt' else self.subTest(): self.assertEqual(places.patient(f), 'ok')
+        class Win: name = 'nt'
+        old, places.os = places.os, Win
+        try: n[0] = 0; self.assertEqual(places.patient(f), 'ok'); self.assertRaises(PermissionError, places.patient, lambda: (_ for _ in ()).throw(PermissionError()))
+        finally: places.os = old
 if __name__ == '__main__':
     try: unittest.main(warnings='ignore')
     finally: os.chdir(ROOT); shutil.rmtree(T, ignore_errors=True)

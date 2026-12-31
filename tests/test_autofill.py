@@ -1,6 +1,6 @@
 """The autofill extension: Job Hunter's side, and the extension's own code when node and a test browser are on this computer.
 Everyone here is made up. Run: python3 tests/test_autofill.py"""
-import base64, contextlib, glob, hashlib, http.client, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time, unittest
+import base64, contextlib, glob, hashlib, http.client, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading, time, unittest
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.environ['JOBHUNTER_HOME'] = tempfile.mkdtemp(prefix='jh autofill '); sys.path.insert(0, ROOT); sys.dont_write_bytecode = True
 from base import places, server
@@ -161,7 +161,7 @@ class Hand(Served):
         for u in ALLOW: self.assertIsNone(self.m.S.refused(u), u)
         self.assertTrue(self.ask('page', dict(url=REFUSE[0]))[1]['refused'])
     def test_the_same_list_in_the_extension(self):
-        r = subprocess.run([NODE, '--input-type=module', '-e', "import {refused} from '%s'; const [R,A]=%s; console.log(JSON.stringify([R.filter(u=>!refused(u)),A.filter(u=>refused(u))]))" % ('file://' + os.path.join(EXT, 'refuse.js').replace(' ', '%20'), json.dumps([REFUSE, ALLOW]))], capture_output=True, text=True); self.assertEqual(r.stdout.strip(), '[[],[]]', r.stderr)
+        r = subprocess.run([NODE, '--input-type=module', '-e', "import {refused} from '%s'; const [R,A]=%s; console.log(JSON.stringify([R.filter(u=>!refused(u)),A.filter(u=>refused(u))]))" % (pathlib.Path(EXT, 'refuse.js').resolve().as_uri(), json.dumps([REFUSE, ALLOW]))], capture_output=True, text=True); self.assertEqual(r.stdout.strip(), '[[],[]]', r.stderr)
     def test_page_lists_jobs_that_have_a_resume(self):
         s, a = self.ask('page', dict(url=self.P)); self.assertEqual(s, 200); self.assertEqual([j['id'] for j in a['jobs']], [JOBS[0]]); self.assertEqual(sorted(a['jobs'][0]), ['applied', 'company', 'id', 'title']); self.assertIsNone(a['pick']); self.assertIs(a['auto'], False); self.assertIs(a['ready'], True)
     def test_page_knows_the_job(self):
@@ -289,9 +289,9 @@ NODE = shutil.which('node')
 @unittest.skipUnless(NODE, 'needs node')
 class Extension(unittest.TestCase):
     """The extension's own tests, tests/extension/*.mjs."""
-    def test_code(self): r = subprocess.run([NODE, '--test', *sorted(glob.glob(HERE + '/extension/*.test.mjs'))], capture_output=True, text=True, timeout=120); self.assertEqual(r.returncode, 0, r.stdout[-6000:])
+    def test_code(self): r = subprocess.run([NODE, '--test', *sorted(glob.glob(HERE + '/extension/*.test.mjs'))], capture_output=True, text=True, encoding='utf-8', timeout=120); self.assertEqual(r.returncode, 0, r.stdout[-6000:])
     def test_in_a_browser(self):
-        find = subprocess.run([NODE, '-e', f"import({json.dumps('file://' + HERE + '/extension/lab.mjs')}).then(m => process.stdout.write(m.browser() || ''))"], capture_output=True, text=True).stdout
+        find = subprocess.run([NODE, '-e', f"import({json.dumps(pathlib.Path(HERE, 'extension', 'lab.mjs').resolve().as_uri())}).then(m => process.stdout.write(m.browser() || ''))"], capture_output=True, text=True).stdout
         if not find: self.skipTest('needs Chrome for Testing')
         run = lambda f: (os.path.basename(f), subprocess.run([NODE, f], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=150)); first = ('whole', 'panel', 'hand', 'workday', 'setup', 'applied')
         with ThreadPoolExecutor(4) as t: R = list(t.map(run, sorted(glob.glob(HERE + '/extension/*.browser.mjs'), key=lambda f: next((n for n, x in enumerate(first) if x in os.path.basename(f)), 9)))) # a few at a time: too many browsers at once make each other late

@@ -213,7 +213,7 @@ class Files(unittest.TestCase):
         self.many(1); open_write(places.DATA + '/documents/auto.json', b'{"pause": "x", "tried": [1]}'); self.a = R.Documents(self.p); self.a.tick(); self.assertEqual(self.lettered(), ['j0']); server.OFFERS.pop('tailor.auto'); self.p.write('jobs', None); self.p.write('resumes', None); self.a.tick()
     # the student's own folder
     def saving(self, n=1, **k): self.many(n, **k); R_ = self.p.read('resumes'); [x.update(company=f'Acme {i}', title='Sales: A/B') for i, x in R_.items()]; self.p.write('resumes', R_); self.out = os.path.join(tempfile.mkdtemp(), 'My resumes'); self.a.folder(dict(path=self.out)); self.a.tick()
-    def tree(self): return sorted(os.path.relpath(os.path.join(d, n), self.out) for d, _, x in os.walk(self.out) for n in x)
+    def tree(self): return sorted(os.path.relpath(os.path.join(d, n), self.out).replace(os.sep, '/') for d, _, x in os.walk(self.out) for n in x)
     def rewrite(self, **k): R_ = self.p.read('resumes'); R_['j0']['resume'] = resume(**k); self.p.write('resumes', R_); self.a.tick()
     def test_nothing_is_saved_outside_until_a_folder_is_chosen(self): self.many(1); self.a.tick(); s = self.a.place({}); self.assertEqual((s['path'], s['problem']), (None, None)); self.assertTrue(s['suggested'].endswith('Job Hunter Resumes')); self.assertFalse(os.path.exists(s['suggested']) and not EXISTED)
     def test_a_folder_for_each_job(self): self.saving(2); D_ = 'Acme j0 - Sales A B'; self.assertEqual([x for x in self.tree() if 'j0' in x], [f'{D_}/Maya Okonkwo {n}' for n in ('Cover Letter.docx', 'Cover Letter.pdf', 'Resume.docx', 'Resume.pdf')]); self.assertEqual(len(self.tree()), 8); self.assertEqual(self.a.place({})['path'], self.out)

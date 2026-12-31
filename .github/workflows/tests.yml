@@ -38,7 +38,7 @@ jobs:
       - name: The command from START HERE, then uninstall
         shell: powershell
         run: |
-          $env:JOBHUNTER_QUIET = '1'; $d = "$env:RUNNER_TEMP\Job Hunter (1)"; New-Item -ItemType Directory $d | Out-Null; git archive HEAD | tar -x -C $d
+          $env:JOBHUNTER_QUIET = '1'; $d = "$env:RUNNER_TEMP\Job Hunter (1)"; New-Item -ItemType Directory $d | Out-Null; git archive -o a.zip HEAD; Expand-Archive a.zip $d
           powershell -ExecutionPolicy Bypass -File "$d\install.ps1"; if ($LASTEXITCODE) { exit 1 }
           $v = (Invoke-RestMethod http://127.0.0.1:4747/ping).version; if (-not $v) { exit 1 }; "running $v"
           if (Test-Path "$d\setup.py") { 'the download was left behind'; exit 1 }
@@ -50,5 +50,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
+        with: { node-version: '24' }
       - run: node --test 'tests/extension/*.test.mjs'

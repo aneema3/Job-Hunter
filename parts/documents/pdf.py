@@ -1,5 +1,6 @@
 """6.2 Makes the PDF with the person's own Chrome or Edge, invisibly, in a throwaway profile. Never touches the browser they have open."""
 import copy, importlib.util, os, re, shutil, subprocess, sys, tempfile, time
+from base import places
 _s = importlib.util.spec_from_file_location(__name__ + '_layout', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'layout.py')); L = importlib.util.module_from_spec(_s); sys.modules[_s.name] = L; _s.loader.exec_module(L)
 MARK, WAIT = 'jobhunter-pdf-', 30
 class Trouble(Exception):
@@ -33,7 +34,7 @@ def save(page, out):
             if not b: time.sleep(.1)
         if not b: raise Trouble('The PDF could not be made this time. Try again.', 'print')
         with open(out + '.tmp', 'wb') as f: f.write(b)
-        os.replace(out + '.tmp', out); return pages(b)
+        places.swap(out + '.tmp', out); return pages(b)
     finally:
         if p and p.poll() is None:
             p.terminate()
@@ -81,5 +82,5 @@ def make(c, r, out):
         r, level, gone, n = fit(c, r, count); page = L.html(L.resume(c, r), level, title)
         if last[0] != page: save(page, f) # the last try wasn't the one chosen
         with open(f, 'rb') as x, open(out + '.tmp', 'wb') as y: y.write(x.read())
-        os.replace(out + '.tmp', out); return r, level, gone, n
+        places.swap(out + '.tmp', out); return r, level, gone, n
     finally: shutil.rmtree(d, ignore_errors=True)

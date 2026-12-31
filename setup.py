@@ -43,17 +43,17 @@ def move_in():
     service.stop(); done = []
     try:
         for n in KEEP:
-            if os.path.exists(os.path.join(H, n)): os.replace(os.path.join(H, n), os.path.join(old, n))
+            if os.path.exists(os.path.join(H, n)): places.swap(os.path.join(H, n), os.path.join(old, n))
             done.append(n)
-            if n in names: os.replace(os.path.join(new, n), os.path.join(H, n))
+            if n in names: places.swap(os.path.join(new, n), os.path.join(H, n))
     except OSError: put_back(done, names); raise
     return done, names
 def put_back(done, names):
     """Puts the version that worked back."""
     H = places.HOME; new, old = os.path.join(H, '.new'), os.path.join(H, '.old'); os.makedirs(new, exist_ok=True)
     for n in done:
-        if n in names and os.path.exists(os.path.join(H, n)): os.replace(os.path.join(H, n), os.path.join(new, n))
-        if os.path.exists(os.path.join(old, n)): os.replace(os.path.join(old, n), os.path.join(H, n))
+        if n in names and os.path.exists(os.path.join(H, n)): places.swap(os.path.join(H, n), os.path.join(new, n))
+        if os.path.exists(os.path.join(old, n)): places.swap(os.path.join(old, n), os.path.join(H, n))
 def tidy():
     for d in ('.new', '.old'): shutil.rmtree(os.path.join(places.HOME, d), ignore_errors=True)
     if not set(os.listdir(SRC)) - set(KEEP) - set(REST): os.chdir(os.path.expanduser('~')); shutil.rmtree(SRC, ignore_errors=True) # only a plain download: with anything else in it, it stays
@@ -118,4 +118,6 @@ def uninstall():
     print('\nJob Hunter was removed.' if not os.path.exists(H) else f'\nJob Hunter was removed, except for what is left in:\n{H}')
     print('The extension was removed from your browser. If you added it to another browser, remove it there too.' if gone else 'If the extension is still in your browser, remove “Job Hunter Autofill” at chrome://extensions.')
     if saved: print(f'\nYour resumes and cover letters are in:\n{saved}')
-if __name__ == '__main__': uninstall() if 'uninstall' in sys.argv else install()
+if __name__ == '__main__':
+    for s in (sys.stdout, sys.stderr): s and s.reconfigure(errors='replace') # a name this window can't show must not stop it
+    uninstall() if 'uninstall' in sys.argv else install()

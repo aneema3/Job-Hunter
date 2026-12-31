@@ -2,6 +2,7 @@
 Use: part.call('ai.ask', instructions, material, shape) -> the answer, in exactly that shape. Raises part.Unavailable when it can't.
 There are no prompts here. Each part keeps its own."""
 import importlib.util, os, sys, threading, time
+from base import places
 _s = importlib.util.spec_from_file_location(__name__ + '_tools', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools.py')); T = importlib.util.module_from_spec(_s); sys.modules[_s.name] = T; _s.loader.exec_module(T)
 TEST = dict(type='object', additionalProperties=False, required=['reply'], properties=dict(reply=dict(type='string')))
 
@@ -37,7 +38,7 @@ class Connection:
             if change:
                 c.update(change)
                 with open(self.path + '.tmp', 'w') as f: json.dump(c, f)
-                os.replace(self.path + '.tmp', self.path)
+                places.swap(self.path + '.tmp', self.path)
             return c
     def look(self, n):
         """ready is only said once it has really answered; 'signed in' alone can be out of date."""

@@ -773,7 +773,7 @@ class AutoAttacks(Auto):
     def test_full_disk_does_not_use_up_the_ai(self):
         self.many(90); a = self.app(); real = places.write
         def full(path, value):
-            if 'resumes/' in path: raise OSError(28, 'No space left')
+            if 'resumes/' in path.replace(os.sep, '/'): raise OSError(28, 'No space left')
             real(path, value)
         places.write = full
         try:

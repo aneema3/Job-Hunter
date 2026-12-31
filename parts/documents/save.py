@@ -59,7 +59,7 @@ class Saver:
             t = os.path.join(d, '.saving')
             try:
                 with open(t, 'wb') as f: f.write(b)
-                os.replace(t, os.path.join(d, n))
+                places.swap(t, os.path.join(d, n))
             finally:
                 if os.path.exists(t): os.remove(t)
             if ours and old['name'] != n: os.remove(was) # our own older file, for example under an older name

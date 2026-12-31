@@ -14,11 +14,11 @@ def whole(): return dict(contact=dict(name='Sam Lee', email='sam@example.com', p
 class Paths(unittest.TestCase):
     def test_pasted_paths(self):
         d = tempfile.mkdtemp() + "/My Resume's"; os.mkdir(d); f = d + '/cv (1).txt'; open(f, 'w').write(TEXT); u = 'file://' + f.replace(' ', '%20').replace("'", '%27')
-        for p in (f, f'"{f}"', f"'{f}'", f'  {f}\n', f.replace(' ', '\\ ').replace("'", "\\'").replace('(', '\\(').replace(')', '\\)'), u): self.assertEqual(post('open', path=p).get('name'), 'cv (1).txt', p)
-        os.environ['HOME'], old = d, os.environ['HOME']
+        for p in (f, f'"{f}"', f"'{f}'", f'  {f}\n', *([] if os.name == 'nt' else [f.replace(' ', '\\ ').replace("'", "\\'").replace('(', '\\(').replace(')', '\\)')]), u): self.assertEqual(post('open', path=p).get('name'), 'cv (1).txt', p)
+        H = 'USERPROFILE' if os.name == 'nt' else 'HOME'; os.environ[H], old = d, os.environ[H]
         try: self.assertEqual(post('open', path='~/cv (1).txt').get('name'), 'cv (1).txt')
-        finally: os.environ['HOME'] = old
-        self.assertEqual(oct(os.stat(part.data() + '/resume.txt').st_mode)[-3:], '600')
+        finally: os.environ[H] = old
+        os.name == 'nt' or self.assertEqual(oct(os.stat(part.data() + '/resume.txt').st_mode)[-3:], '600')
     def test_problems_are_explained(self):
         d = tempfile.mkdtemp(); [open(d + '/' + n, 'w').write('x') for n in ('a.doc', 'a.pdf', 'a.docx', 'a.png')]; os.mkdir(d + '/b.pdf')
         for p, say in {'': 'Paste', 'cv.pdf': 'full path', d + '/no.pdf': 'No file', d + '/a.doc': 'save it as PDF', d + '/a.png': 'PDF or Word', d + '/a.pdf': 'real PDF', d + '/a.docx': 'could not be read', d + '/b.pdf': 'folder'}.items(): self.assertIn(say, post('open', path=p)['error'], p)

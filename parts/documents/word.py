@@ -1,5 +1,6 @@
 """6.3 Writes the same blocks as a Word file. A .docx is a ZIP of text files, so nothing has to be installed."""
 import importlib.util, os, sys, zipfile
+from base import places
 from xml.sax.saxutils import escape, quoteattr
 _s = importlib.util.spec_from_file_location(__name__ + '_layout', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'layout.py')); L = importlib.util.module_from_spec(_s); sys.modules[_s.name] = L; _s.loader.exec_module(L)
 NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'; HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'; OFF = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/'
@@ -39,6 +40,6 @@ def save(B, level, out, title='Resume'):
          'word/_rels/document.xml.rels': f'{HEAD}{rel}<Relationship Id="S" Type="{OFF}styles" Target="styles.xml"/><Relationship Id="N" Type="{OFF}numbering" Target="numbering.xml"/>' + ''.join(f'<Relationship Id="L{n}" Type="{OFF}hyperlink" Target={quoteattr(u)} TargetMode="External"/>' for n, u in enumerate(links, 1)) + '</Relationships>'}
     try:
         with zipfile.ZipFile(out + '.tmp', 'w', zipfile.ZIP_DEFLATED) as x: [x.writestr(n, t) for n, t in F.items()]
-        os.replace(out + '.tmp', out)
+        places.swap(out + '.tmp', out)
     finally:
         if os.path.exists(out + '.tmp'): os.remove(out + '.tmp')
