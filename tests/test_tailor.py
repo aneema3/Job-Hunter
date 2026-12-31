@@ -679,7 +679,10 @@ class App(unittest.TestCase):
     def test_a_new_phone_number_is_not_a_new_resume(self): a = self.made(); self.p.write('profile', person(contact=dict(PERSON['contact'], phone='(415) 555-0199'))); v = self.see(a); self.assertEqual((v['stale'], v['contact']['phone']), ('', '(415) 555-0199'))
     def test_street_and_answers_are_not_on_the_page(self): t = json.dumps(self.see(self.made())); self.assertNotIn('Elm St', t); self.assertNotIn('Woman', t)
     def test_list_for_other_parts(self): a = self.made(); self.p.offer('list', a.list); self.assertEqual(server.Part('hunt').call('tailor.list'), {PJ['id']: dict(status='ready', before=75, after=75)}); self.assertEqual([x['company'] for x in a.view({})['all']], ['Northwind'])
-    def test_routes(self): server.OFFERS.pop('tailor.list', None); R.start(self.p); self.assertEqual(server.Part('hunt').call('tailor.list'), {}); self.assertTrue({('GET', '/api/tailor/state'), ('POST', '/api/tailor/make'), ('POST', '/api/tailor/add'), ('POST', '/api/tailor/remove')} <= set(server.ROUTES))
+    def test_routes(self):
+        from unittest import mock; server.OFFERS.pop('tailor.list', None)
+        with mock.patch.object(R.threading, 'Thread') as T: R.start(self.p) # a real one would wake up every 30 seconds in the middle of later tests
+        self.assertEqual(T.call_args.kwargs['target'].__name__, 'loop'); T.return_value.start.assert_called_once(); self.assertEqual(server.Part('hunt').call('tailor.list'), {}); self.assertTrue({('GET', '/api/tailor/state'), ('POST', '/api/tailor/make'), ('POST', '/api/tailor/add'), ('POST', '/api/tailor/remove')} <= set(server.ROUTES))
 class AppAttacks(App):
     """Runs only its own tests, with App's helpers."""
     def test_many_clicks_from_many_tabs(self):

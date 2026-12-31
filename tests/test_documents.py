@@ -252,7 +252,10 @@ class Files(unittest.TestCase):
     def test_only_a_letter_that_is_there(self):
         x = self.a.files(J, 'kept'); self.assertEqual((x['letter'], x['writing'], len(self.ai.sent)), (None, False, 0)); self.a.writing[J] = True; self.assertIs(self.a.files(J, 'kept')['writing'], True); self.a.writing.clear()
         self.a.files(J, letter=True); x = self.a.files(J, 'kept'); self.assertIn('Dear', x['letter']['text']); self.assertTrue(os.path.isfile(x['letter']['pdf'])); self.assertEqual(len(self.ai.sent), 1)
-    def test_routes(self): R.start(self.p); self.assertIn('documents.files', server.OFFERS); self.assertTrue({('GET', '/api/documents/state'), ('GET', '/api/documents/file'), ('POST', '/api/documents/letter'), ('POST', '/api/documents/letteredit'), ('GET', '/api/documents/place'), ('POST', '/api/documents/folder'), ('POST', '/api/documents/choose')} <= set(server.ROUTES))
+    def test_routes(self):
+        from unittest import mock
+        with mock.patch.object(R.threading, 'Thread') as T: R.start(self.p) # a real one would wake up in the middle of later tests
+        self.assertEqual(T.call_args.kwargs['target'].__name__, 'loop'); T.return_value.start.assert_called_once(); self.assertIn('documents.files', server.OFFERS); self.assertTrue({('GET', '/api/documents/state'), ('GET', '/api/documents/file'), ('POST', '/api/documents/letter'), ('POST', '/api/documents/letteredit'), ('GET', '/api/documents/place'), ('POST', '/api/documents/folder'), ('POST', '/api/documents/choose')} <= set(server.ROUTES))
 REAL = R.P.save; EXISTED = os.path.exists(os.path.expanduser('~/Job Hunter Resumes'))
 def open_write(p, b):
     with open(p, 'wb') as f: f.write(b)
