@@ -87,7 +87,8 @@ class RealPdf(unittest.TestCase):
     def test_what_a_crash_left_behind_goes_later(self):
         a, b = (tempfile.mkdtemp(prefix=P.MARK) for _ in range(2)); other = tempfile.mkdtemp(prefix='somebody-elses-'); [os.utime(x, (1, 1)) for x in (a, other)]; P.sweep(); self.assertEqual([os.path.exists(x) for x in (a, b, other)], [False, True, True]); os.rmdir(b); os.rmdir(other)
     def test_nothing_of_ours_keeps_running_and_no_folder_stays(self):
-        import glob; ours = lambda: set(glob.glob(os.path.join(tempfile.gettempdir(), P.MARK + '*'))); had = ours(); f = os.path.join(tempfile.mkdtemp(), 'a.pdf'); P.save('x', f); self.assertEqual(ours() - had, set()) # one that was there before belongs to a program that was stopped
+        import glob; was, tempfile.tempdir = tempfile.tempdir, tempfile.mkdtemp(); self.addCleanup(setattr, tempfile, 'tempdir', was) # other tests make PDFs at the same time
+        ours = lambda: set(glob.glob(os.path.join(tempfile.gettempdir(), P.MARK + '*'))); had = ours(); f = os.path.join(tempfile.mkdtemp(), 'a.pdf'); P.save('x', f); self.assertEqual(ours() - had, set()) # one that was there before belongs to a program that was stopped
 class Pdf(unittest.TestCase):
     def test_no_browser_is_said(self):
         old, P.browser = P.browser, lambda: None
