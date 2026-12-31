@@ -48,6 +48,8 @@ HELPED = re.compile(r'\b(help|assist|support|contribut|shadow|aid)\w*', re.I); M
 # in a resume, the AI judges these instead of the word list
 FREE = re.compile(r'(?i)led|leading|head(ed|ing)|spearhead\w*|manag(e|es|ed|ing)|direct(ed|ing)|launched|pioneer\w*|established|originated|initiated|architect(ed|ing)?|improv\w*|optimi[sz]\w*|streamlin\w*|enhanc\w*|\w+ly|successful|real[- ]time|full[- ]stack|end[- ]to[- ]end|cross[- ]functional\w*|scalable|production|point[- ]of[- ]sale')
 RUNS = re.compile(r'(?i)led|leading|head(ed|ing)|manag(e|es|ed|ing)|direct(ed|ing)'); CREW = re.compile(r'(?i)^\W*(?:[\w’\'-]+\W+){0,4}?(?:teams?|staff|employees|engineers|developers|colleagues|workers|members|crew|interns|analysts|nurses|associates|sellers|volunteers)\b') # leading people, not a piece of work
+# the same, for a whole unit of an organization
+NEVER_UNIT = re.compile(r'(?i)\b(?:led|headed|directed|managed|ran|oversaw|supervised) (?:an?|the|its|their)(?: [\w-]+){0,2} (?:department|division|branch|office|company|clinic|store|restaurant|school)\b(?! (?:inbox|calendar|phone|email|supplies|website|page|account))')
 # what a resume may not claim unless the same thing stands in the facts
 NEVER = [(re.compile(a, re.I), re.compile(b, re.I), w) for a, b, w in [
     (r'\b(tech(nical)?|team|project|shift|group|squad|engineering|product|lead)[- ]lead(er)?\b|\blead (engineer|developer|designer|analyst|\w+er)\b', r'\blead\w*|\bled\b|\bhead\b|\bcaptain\b', 'a leading role'), (r'\bhead (of|\w+er\b)', r'\bhead\b|\bdirector\b|\bchief\b', 'a leading role'),
@@ -57,6 +59,11 @@ NEVER = [(re.compile(a, re.I), re.compile(b, re.I), w) for a, b, w in [
 NEVER += [(re.compile(r'(?i)\b(people|team|staff|employee|personnel) (management|supervision)\b|\bstaff supervisor\b'), re.compile(r'(?i)\bmanag|\bsupervis|\bled\b|\blead'), 'managing people'),
     (re.compile(r'(?i)\bbachelor|\bmaster[’\']s\b|\bmba\b|\bph\.?d\b|\bdegree\b|\bdiploma\b'), re.compile(r'(?i)\bbachelor|\bmaster|\bmba\b|\bph\.?d\b|\bdegree\b|\bdiploma\b|\b[ba]\.?[sa]\.?\b|\bbba\b'), 'a degree')]
 NEVER += [(re.compile(rf'(?i)\b{x}\b'), re.compile(rf'(?i)\b{x}\b'), 'a language') for x in 'english spanish french german italian portuguese mandarin cantonese chinese japanese korean arabic hindi urdu bengali russian ukrainian polish vietnamese tagalog turkish dutch hebrew greek swahili farsi persian punjabi tamil telugu'.split()]
+NEVER += [(NEVER_UNIT, re.compile(r'(?i)\bmanag|\bsupervis|\bled\b|\blead|\bdirect(ed|or)|\bhead\b|\bran\b|\brun\b|\boversaw|\bowner|\bin charge'), 'running a department'),
+    (re.compile(r'(?i)\b(in|by) half\b|\bhalf the (time|cost|work|errors)\b|\bby (a|one|two) (third|quarter|fifth)s?\b'), re.compile(r'(?i)\bhal(f|v)|\bthird|\bquarter|\bfifth|50 ?%'), 'a result'),
+    (re.compile(r'(?i)\b(several|many|multiple|some) years\b|\bdecades?\b|\byears of (\w+ ){0,3}experience\b'), re.compile(r'(?i)\byears?\b|\bdecade'), 'years of experience'),
+    (re.compile(r'(?i)\bpublish\w* (?:[\w-]+ ){0,3}?(papers?|articles?|research|stud(y|ies)|books?)\b|\bjournal article|\b(at|to) an? (\w+ ){0,2}conference\b'), re.compile(r'(?i)\bpublish|\bauthor|\bjournal\b|\bconference\b'), 'a publication'),
+    (re.compile(r'(?i)\bco-?author\w*'), re.compile(r'(?i)\bauthor|\bpaper|\barticle|\bjournal|\bpublish|\bwr(ote|itten|iting)\b'), 'a publication')]
 NEVER += [(re.compile(r'(?i)\bcourse(s|work)\b'), re.compile(r'(?i)\bcourse|\bclass(es)?\b|\bstudied\b'), 'courses')]
 ITS = re.compile(r'(?i)\band (?:its|their|the|his|her) (?:\w+ ){0,2}?(?:teams?|staff|employees|engineers|developers|workers|crew|people)\b')
 GENERAL = set('api apis rest restful ui ux crud oop seo qa kpi kpis crm sdlc agile http json'.split()) # kinds of thing, not products

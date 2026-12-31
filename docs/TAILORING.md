@@ -474,3 +474,33 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Found by a deliberate break:** a rewrite that didn't clear its marker would have asked the AI forever. The limit of three tries now covers that.
 
 **Cost:** 4 to 5 AI requests for each open job, once. A long list can reach the subscription's limit; it then waits and goes on by itself.
+
+## Final round for 5.8 to 5.13
+**Ten real public postings, made-up people, the connected Claude Code.** Nothing here was tuned to look better.
+
+| Person | Posting | Before | After |
+|---|---|---|---|
+| Communication student | Internal communications intern | 39 | 77 |
+| Computer science student | Software intern (Figma) | 38 | 70 |
+| Computer science student | Software intern (Stripe) | 40 | 47 |
+| Medical assistant | Medical assistant, entry level | 31 | 43 |
+| Medical assistant | Certified medical assistant | 25 | 42 |
+| Finance student, bank teller | Fraud operations associate | 25 | 40 |
+| Finance student, bank teller | Finance associate, 2+ years asked | 26 | 35 |
+| Communication student | Marketing intern, French asked | 21 | 32 |
+| Finance student, bank teller | Corporate finance intern | 18 | 22 |
+| Warehouse worker, no resume | Seasonal fulfillment associate | no score | no score |
+
+- **Every scored resume went up, by 16 points on average. Two of nine reach 70.** The aim of 70 to 80 is met only where the person has done most of what is asked.
+- What keeps the others low is mostly real: AI tools, Slack, an electronic record system or EKGs that the person never named. Adding them would be inventing. The page lists them under what is missing, and "I have this" adds them when they are true.
+- One posting named no requirement that can be marked, so it has no score.
+- The same resume can score a few points differently when it is written and marked again.
+- No invented employer, title, degree, tool, number or result was found on the ten resumes, read line by line.
+
+**Tried and taken out:** telling the writer to compare its lines with every search word once more. 40 became 38 and 42 became 44, so no real difference.
+
+**Last attempts to break it:** 40 planted lies, without the AI judge. 36 were stopped by code; "in half", "several years of experience", "published a paper" and "directed a department" were not. All 40 are now, and none of the 109 lines the AI really wrote is stopped by the new rules.
+
+**Live AI requests:** 79 of the 80 allowed.
+
+**Not proven:** real students, Codex for these sub-parts, and whether employers' own software counts the same way.

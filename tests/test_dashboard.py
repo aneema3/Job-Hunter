@@ -73,6 +73,6 @@ class Ready(unittest.TestCase):
 class Pages(unittest.TestCase):
     """The pages in a real browser."""
     def test_browser(self):
-        if os.name == 'nt' and not os.environ.get('TEST_BROWSER'): self.skipTest('needs TEST_BROWSER')
+        if not os.environ.get('TEST_BROWSER') and not os.path.isdir(os.path.expanduser('~/Library/Caches/ms-playwright')): self.skipTest('needs a test browser') # GitHub's own computers; there the pages are tested in their own job
         r = subprocess.run(['node', ROOT + '/tests/pages.mjs'], capture_output=True, text=True, encoding='utf-8', timeout=240); self.assertEqual(r.returncode, 0, r.stdout[-5000:] + r.stderr[-1500:])
 if __name__ == '__main__': unittest.main()
