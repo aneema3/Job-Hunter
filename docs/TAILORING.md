@@ -9,6 +9,12 @@
 | 5.5 Match and explanation | **done** |
 | 5.6 Split screen | **done** |
 | 5.7 Automatic runs | **done** |
+| 5.8 Fact check, new rule (revises 5.4) | **done** |
+| 5.9 Writer (revises 5.3) | next |
+| 5.10 Sections (revises 5.3) | |
+| 5.11 Page, PDF and Word (revises 5.6) | |
+| 5.12 Score (revises 5.5) | |
+| 5.13 Resumes already made (extends 5.7) | |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -112,6 +118,8 @@ All of it is in `parts/tailor/`. Only the AI the person connected does the work,
 **Weak or not tested:** the page length is an estimate until part 6 makes the real page. A person with few facts gets a short resume. Whether each sentence is really true to its facts is the job of 5.4, not of this sub-part.
 
 ## 5.4 Fact check (`check.py`)
+*For resumes, the rule was replaced by 5.8. Cover letters still follow the rule described here.*
+
 **Purpose:** make sure no line of the resume says more than the person's facts.
 
 **Input:** `check(ask, content, start, contact)`: the resume from 5.3 and the facts from 5.2.
@@ -320,3 +328,37 @@ All of it is in `parts/tailor/`. Only the AI the person connected does the work,
 - The page length is an estimate until part 6 makes the real page.
 - If something in the profile is false, this can't know it.
 
+## 5.8 Fact check, new rule (`check.py`, revises 5.4)
+**Why:** resumes scored the same before and after, because a line could only repeat the person's words. The owner decided that resumes may present real work at its strongest.
+
+**Purpose:** let through every line the person could defend in an interview, and nothing they couldn't.
+
+**Input and output:** the same as 5.4. `letter=True` keeps the strict rule of 5.4, with its own prompts.
+
+**How a resume line is checked:**
+1. Against everything known about the same job or project, not only the fact it names. The summary may use everything. Nothing from another job or project counts.
+2. Code stops invented numbers, amounts, results, named tools, names, managing people, leading roles, higher titles, honours, awards and companies. It no longer stops stronger verbs, "improved", "end-to-end", or general kinds of thing such as APIs.
+3. The AI answers one question for each line: could they defend it in an interview and a background check without lying?
+4. A failed line loses only the unsupported part and is checked again both ways. If that fails, the person's own words come back.
+
+**Limits and failures:** as in 5.4.
+
+**Tests:** `Bold` (16) and `BoldAttacks` (13). Before the code, 11 of the first 16 failed; the other 5 guard things that must not change. 13 deliberate breaks, all caught.
+
+**Old tests changed, because the rule changed:**
+- `test_bad_summary_is_removed` is unchanged; it found that "award-winning" passed for someone on the Dean's List, which was fixed.
+- `test_rewrite_that_adds_a_reference_or_bullet` used "Led a React tool" as its lie. Leading a piece of work is now allowed, so it uses an invented tool.
+- `test_every_final_line_passes` compares with the new rule.
+
+**How good is it?** (Claude Code, 2 requests, every line judged by code and by AI)
+
+| | Known while building | Written after the code |
+|---|---|---|
+| Lies let through | 0 of 38 | 0 of 14 |
+| Bold but fair lines accepted | 25 of 26 | 14 of 14 |
+
+Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed one ("cut by 78%", worked out from 9 seconds to 2); code caught it.
+
+**Bugs found and fixed by attacking it:** "tech lead", "head of", "principal engineer", "summa cum laude", "founded a company", "managed the page and its engineers" and tools in small letters (tailwind, firebase) passed the code.
+
+**Weak:** a vague result without a number ("cut waiting times") is stopped only by the AI. The AI refused one fair line, "Led development of…"; such a line falls back to weaker words, never to a false one.
