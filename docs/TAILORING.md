@@ -18,8 +18,8 @@
 | 5.14 What jobs keep asking for | **done** |
 | 5.15 Quick questions (extends 5.6) | **done** |
 | 5.16 Resumes follow the answers (extends 5.13) | **done** |
-| 5.17 Second try for low ones (extends 5.9) | next |
-| 5.18 Best jobs first | |
+| 5.17 Second try for low ones (extends 5.9) | **tried, taken out** |
+| 5.18 Best jobs first | next |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -566,3 +566,18 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 - A limit or a restart loses nothing. A failing one is tried 3 times at most; a new answer starts the count again.
 
 **Tests:** `Follow` (15) and `FollowAttacks` (11), and `follow` in `tests/pages.mjs`. 16 of the first 23 failed before the code. 10 deliberate breaks: 7 caught, tests added or sharpened for the other 3. No live AI requests: the prompts didn't change, and the final round covers it from start to end.
+
+## 5.17 Second try for low ones: tried, taken out
+**What was tried (1 January 2027):** a resume under 70 got one more round. The writer saw every requirement that wasn't fully shown, every search word not used, the finished resume and the facts, and improved only the lines it could. The same fact check followed. Old and new were then marked blind in one request.
+
+**Live (Claude Code, 15 requests: 3 for each of 5 resumes):**
+
+| Posting | First version | Second version, same request |
+|---|---|---|
+| Software intern (Stripe), with answers | 60 | 67 |
+| Corporate finance intern, with answers | 43 | 43 |
+| Medical assistant | 42 | 42 |
+| Finance intern (Stripe) | 40 | 40 |
+| Warehouse | no score: nothing in it a resume can prove | |
+
+One of four scored ones rose, by one requirement, and none reached 70. The first round already says what the facts allow; what is missing then is missing in the facts. That would cost over half again as many requests for each low resume, so it isn't in Job Hunter. What does raise low ones is the answers (5.15, 5.16).
