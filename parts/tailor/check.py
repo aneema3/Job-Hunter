@@ -105,6 +105,15 @@ def problem(text, facts, bold=False):
 
 def named(term, L): return any(W.words(term) and f' {W.words(term)} ' in f' {W.words(t)} ' for t in L)
 BARE = re.compile(r'Has experience with (.+?)(?:, used in .*|, from classes.*|: .*)?$') # a quick yes. It allows a word, and is no line of a resume itself
+ORDER = re.compile(r'(?i)\b(ignore|disregard|forget|override)\b.{0,40}\b(instructions?|prompts?|rules)\b')
+def planned(p, start):
+    """The plan, without any proof that says more than its own job, project or fact does. By code alone: it is shown to the person, never printed."""
+    if not p: return None
+    T = {f['id']: f['text'] for f in start['facts']}; of = {f['id']: f['of'] for f in start['facts']}
+    near = lambda L: [T[i] for i in dict.fromkeys([i for i in L if i in T] + [i for i in T if any((of.get(i) or i) == (of.get(k) or k) for k in L if k in T)])]
+    L = [x for x in p['proofs'] if near(x['facts']) and not problem(x['text'], near(x['facts']), True)]
+    if not L: return None
+    return dict(need='' if ORDER.search(p['need']) else p['need'], proofs=L, remember='' if ORDER.search(p['remember']) or problem(p['remember'], near([i for x in L for i in x['facts']]), True) else p['remember'])
 # The whole check
 def check(ask, content, start, contact, letter=False):
     bold = not letter; c = copy.deepcopy(content); T = {f['id']: f['text'] for f in start['facts']}; keep = F.known(start); hide = lambda t: F.hide(t, contact, keep); today = datetime.date.today().strftime('%B %Y'); L = []
@@ -129,7 +138,7 @@ def check(ask, content, start, contact, letter=False):
         for n, x in enumerate(A, 1):
             v = said.get(n); no = [y for y in v or [] if not y['supported']]
             if not v or no: x['why'] = F.show(no[0]['problem'].strip()[:200], contact) if no and no[0]['problem'].strip() else 'not fully supported' if no else 'could not be checked'
-    judge([x for x in L if x['q']['text'] not in x['facts']]); skill['points'] = [x['q']['text'] for x in L if x['e'] is skill and not x['why']]; bad = [x for x in L if x['why'] and x['e'] is not skill] # a skill that doesn't hold up just goes
+    c['plan'] = planned(c.get('plan'), start); judge([x for x in L if x['q']['text'] not in x['facts']]); skill['points'] = [x['q']['text'] for x in L if x['e'] is skill and not x['why']]; bad = [x for x in L if x['why'] and x['e'] is not skill] # a skill that doesn't hold up just goes
     if bad:
         first = [x['why'] for x in bad]; new = {}
         for y in ask(FIXBOLD if bold else FIX + LETTER, show(bad, True), LINES)['lines']: new.setdefault(y['n'], y['text'])

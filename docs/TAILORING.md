@@ -21,8 +21,8 @@
 | 5.17 Second try for low ones (extends 5.9) | **tried, taken out** |
 | 5.18 Best jobs first | **done** |
 | 5.19 Your stories | **done** |
-| 5.20 A plan for each job (revises 5.3) | next |
-| 5.21 Points built from the plan (revises 5.9) | |
+| 5.20 A plan for each job (revises 5.3) | **done** |
+| 5.21 Points built from the plan (revises 5.9) | next |
 | 5.22 The five-second look (revises 5.11) | |
 | 5.23 The recruiter test | |
 
@@ -659,3 +659,19 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 **Live** (4 requests, made-up people: computer science, marketing, finance, medical assistant): 50 questions, 48 kept, and the 2 dropped ones got the fixed question. They name the real work: "How did your Course Finder page find out about seat changes and show them to students?"
 
 **Not known yet:** whether the answers make resumes better in practice. 5.21 and the final round measure that.
+
+## 5.20 A plan for each job (`writer.py`, `check.py`, `part.py`, `web/page.js`)
+**What the person sees:** on the resume page, under the reasons: what they need done, what they should remember, and the strongest proof. A proof lights up its lines.
+
+**In the writing request, decided before the rest:** `plan` = `need`, `proofs` (up to 3, each with facts), `remember`. No extra request.
+
+**Rules**
+- Code decides with it: a point that carries a proof stands first in its entry, the project with the strongest proof stands first, and what proves nothing is cut first. Jobs keep their order by date.
+- Each proof is held against the facts of its own job or project, by code. One that says more is dropped; without any left there is no plan. `remember` may only use the facts of the proofs.
+- It is never printed on the resume or in the shared file. A resume written earlier has none.
+
+**Tests:** `Plan` (16), `PlanPage` (2), and `tailor` in `tests/pages.mjs`. 16 of the first 17 failed before the code; the other only says what may not happen. 8 deliberate breaks: 7 caught at once, 1 after a new test.
+
+**Live** (4 postings, 10 requests, people with stories): every proof rested on facts and matched the job. Fraud operations: "Catches forged checks and shares the warning signs with teammates". The separate planning request was not built, because these were good enough.
+
+**Weak:** a bare yes can still become an empty line, such as "Used AI in the stock pitch". 5.21 looks at it.

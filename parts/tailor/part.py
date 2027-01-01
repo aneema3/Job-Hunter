@@ -316,7 +316,7 @@ class Tailor:
         if d and p: stale = 'posting' if B.key(j) != d['posting'] else 'profile' if self.start(p, j, [])['key'] != d['profile'] else 'writer' if self.older(i) else 'answers' if self.follows(i) else ''
         s = self.start(p, j, []) if p else None; places_ = [n for e in s['original']['work'] for n in [F.joined(e['title'], e['org'])] if n] + [e['name'] for e in s['original']['projects'] if e['name']] if s else []
         return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
-                    sheet=sheet(d, mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
+                    sheet=sheet(d, mine(r)[0]) if d else None, plan=idea(mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
 def points(c): return [q for q in [c.get('summary')] + [q for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points']] + list(c.get('extras') or []) if q]
 SPAN = re.compile(r'(?i)^(?:at least |a minimum of |minimum (?:of )?)?\d+\s*(?:\+|plus|or more|(?:-|–|to)\s*\d+)?\s*(?:years|yrs)\b(?:[’\']? (?:of )?(?:[\w-]+ )?experience)?')
 def lacks(r):
@@ -359,6 +359,9 @@ def said(r): return hashlib.sha256(json.dumps(sorted((e['was'], e['text']) for e
 def told(r):
     """The explanation, where the person's own lines are called theirs."""
     m = r['done']['match']; own = {x['id'] for x in spots(*(mine(r)[0], {})) if x['q'].get('own')}; return m and {**m, 'changed': [{**x, 'what': 'yours', 'reason': ''} if x['line'] in own else x for x in m['changed']]}
+def idea(c):
+    """The plan behind a resume, with the lines that carry each proof."""
+    p = c.get('plan'); return p and dict(need=p['need'], remember=p['remember'], proofs=[dict(text=x['text'], lines=[q['id'] for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points'] if set(q.get('facts') or []) & set(x['facts'])]) for x in p['proofs']])
 def sheet(d, c):
     """The resume with an id on every part, and under each line the person's own words it rests on."""
     T = d['facts']; spots(c, T); q = lambda x: dict(id=x['id'], text=x['text'], own=bool(x.get('own')), **{'from': [T[i] for i in x.get('facts') or [] if i in T]}); e = lambda x: {**x, 'points': [q(y) for y in x['points']]}
