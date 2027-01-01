@@ -3,7 +3,7 @@ Stages: brief.py reads the posting, facts.py numbers what is true, writer.py wri
 import copy, datetime, hashlib, importlib.util, json, os, re, secrets, sys, threading, time
 from base import places
 def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s); sys.modules[s.name] = m; s.loader.exec_module(m); return m
-B, M = _load('brief'), _load('match'); K = M.K; W, F = K.W, K.F
+B, Q = _load('brief'), _load('asks'); M = Q.M; K = M.K; W, F = K.W, K.F
 SHOWN = ('name', 'email', 'phone', 'city', 'state', 'linkedin', 'github', 'website') # what a resume shows; the street stays out
 
 TRIES = 3 # how often a failing job is tried
@@ -125,6 +125,14 @@ class Tailor:
             self.wake.wait(30); self.wake.clear() # clock time, so what was due while the computer slept runs soon after it wakes
             try: self.tick()
             except Exception as e: print('tailor:', type(e).__name__, flush=True)
+
+    # what the jobs keep asking for
+    def asks(self):
+        """What the open jobs ask for that the person never told, the most useful first. Asks the AI nothing."""
+        p = self.part.read('profile')
+        if not p: return []
+        L = [dict(id=i, company=j.get('company'), title=j.get('title'), rows=m.get('rows'), words=m.get('words')) for j in self.part.read('jobs') or [] if not j.get('hidden') for i in [j['id']] for m in [((self.all.get(i) or {}).get('done') or {}).get('match')] if m and not self.sent(i)]
+        return Q.gather(L, '\n'.join(f['text'] for f in self.start(p, {})['facts']))
 
     # I have this
     def add(self, b):

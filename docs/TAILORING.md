@@ -15,6 +15,11 @@
 | 5.11 Page, PDF and Word (revises 5.6) | **done** |
 | 5.12 Score (revises 5.5) | **done** |
 | 5.13 Resumes already made (extends 5.7) | **done** |
+| 5.14 What jobs keep asking for | **done** |
+| 5.15 Quick questions (extends 5.6) | next |
+| 5.16 Resumes follow the answers (extends 5.13) | |
+| 5.17 Second try for low ones (extends 5.9) | |
+| 5.18 Best jobs first | |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -506,3 +511,21 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Not proven:** real students, Codex for these sub-parts, and whether employers' own software counts the same way.
 
 **Found by the tests on GitHub:** in light mode the unselected "Cover letter" tab was slightly too faint (4.4, needs 4.5). It is darker now, and the page is checked in light and dark whatever the computer is set to. Three faults were in the tests, not the app: a page test on a Mac without a test browser, a letter test that relied on waiting times, and a script that left a file in the folder Job Hunter installs from.
+
+## 5.14 What jobs keep asking for (`asks.py`)
+**Why:** on 35 of the resumes made so far only 185 of 665 search words were found, and half of what is asked was shown only partly. Often the person has it and never said so.
+
+**Input:** `gather(resumes, known, answered)`. The marks of finished resumes, everything the person gave as one text, and what was answered before. In the app: `Tailor.asks()`, only for jobs that are open, not hidden and not applied to.
+
+**Output:** [{key, term, kind, jobs, points}], the most useful first. `kind` is word (a search word) or line (a requirement no search word stands for). `points` is what one step better would add to the scores of all these jobs together, counted with the same formula as the score.
+
+**How it works:** code only, no AI request.
+- The same thing is put together: "CRM" and "CRM systems", "Knowledge of Docker" and "Docker". "Project management" and "project management software" stay apart.
+- Left out: years, degrees, personal qualities, the company, the job title, orders hidden in a posting, requirements over 120 characters, what the person already told, and what was answered before.
+- Certificates are kept. Only the person can say they have one.
+
+**Tests:** `Asks` (19) and `AsksAttacks` (10). Before the code all of the first 25 failed. 18 deliberate breaks: 17 caught, a test added for the last.
+
+**Found with ten real postings:** personal qualities written as requirements ("You also have an eye for great copy") came through at first.
+
+**Weak:** some words only make sense in their posting ("queue", "All Hands"). They rank low.

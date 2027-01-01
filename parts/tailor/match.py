@@ -23,13 +23,16 @@ class Trouble(Exception):
     def __init__(self, message, kind): super().__init__(message); self.kind = kind
 
 WORTH = dict(shown=1, partly=.5, missing=0)
-def score(rows, words=()):
-    """70 of 100 for the requirements, 30 for the posting's words. Must-haves count three times in both. The same marks always give the same score."""
+def exact(rows, words=()):
+    """70 of 100 for the requirements, 30 for the posting's words. Must-haves count three times in both."""
     rows = [r for r in rows if r['kind'] != 'trait'] # a resume can hardly prove a personal quality
     part = lambda L, k, worth: sum((3 if x['must'] else 1) * worth(x[k]) for x in L) / sum(3 if x['must'] else 1 for x in L)
     groups = {} # where one of several is enough, they count as one
     for n, w in enumerate(words): g = groups.setdefault(w.get('of') or n, dict(must=False, before=False, after=False)); [g.update({k: g[k] or w[k]}) for k in g]
-    words = list(groups.values()); return {k: int(100 * (part(rows, k, WORTH.get) * (.7 if words else 1) + (.3 * part(words, k, float) if words else 0)) + .5 + 1e-9) for k in ('before', 'after')} if rows else None
+    words = list(groups.values()); return {k: 100 * (part(rows, k, WORTH.get) * (.7 if words else 1) + (.3 * part(words, k, float) if words else 0)) for k in ('before', 'after')} if rows else None
+def score(rows, words=()):
+    """In whole points. The same marks always give the same score."""
+    x = exact(rows, words); return x and {k: int(v + .5 + 1e-9) for k, v in x.items()}
 def flip(key):
     """Which of the two the AI sees first. Always the same for the same resume, but it can't tell which is which."""
     return hashlib.sha256(key.encode()).digest()[0] % 2 == 1
