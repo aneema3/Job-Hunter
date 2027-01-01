@@ -1047,9 +1047,11 @@ class AutoAttacks(Auto):
     def test_nothing_private_in_the_saved_state(self): self.many(90); a = self.app(); a.tick(); t = open(a.auto_file).read(); self.assertNotIn('Okonkwo', t); self.assertNotIn('Woman', t)
     def test_the_thread_survives_anything(self):
         import time; self.many(90); a = self.app(); n = []; a.tick = lambda: (n.append(1), 1 / 0)
-        __import__('threading').Thread(target=a.loop, daemon=True).start()
+        T = __import__('threading').Thread(target=a.loop, daemon=True); T.start()
         for _ in range(3): a.wake.set(); time.sleep(.05)
         self.assertGreaterEqual(len(n), 2)
+        def end(): raise SystemExit
+        a.tick = end; a.wake.set(); T.join(5); self.assertFalse(T.is_alive()) # left running, it would wake up in the middle of a later test and ask that one's AI
 for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(AutoAttacks, _n, None)
 class Older(Auto):
     """5.13: resumes written by the earlier rules are written again by themselves. Runs only its own tests."""
