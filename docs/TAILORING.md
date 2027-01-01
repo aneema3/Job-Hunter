@@ -23,8 +23,8 @@
 | 5.19 Your stories | **done** |
 | 5.20 A plan for each job (revises 5.3) | **done** |
 | 5.21 Points built from the plan (revises 5.9) | **done** |
-| 5.22 The five-second look (revises 5.11) | next |
-| 5.23 The recruiter test | |
+| 5.22 The five-second look (revises 5.11) | **done** |
+| 5.23 The recruiter test | next |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -702,3 +702,20 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 - **Without stories there is hardly any gain.** The first version even lost one and cost 11 points of match; that is why thin facts keep the older rule. Match afterwards: 77 to 75, 22 to 22. With stories, Figma went from 70 to 68.
 - The judge often called the skills list keyword stuffing. Hence the lower limit. The list stays, because employers' software searches it.
 - The prompts were changed after seeing some of these postings, so the final round has to use others as well.
+
+## 5.22 The five-second look (`writer.py`, `check.py`, `part.py`, `web/page.js`, `parts/documents/layout.py`, `word.py`)
+**What the person sees:** under the name one line with the strongest proof ("Finance student and bank teller who caught two forged checks in one month"); under each project what it is; and in the strongest half of the points 2 to 6 words in bold. The same on the page, in the PDF and in Word. Each can be changed or taken out by hand and survives a rewrite. While changing a line, bold words stand between two stars.
+
+**Rules**
+- The headline has 4 to 14 words. A title in it, such as "data scientist", must be one the person had, word for word. It is held against the facts by code and by the AI.
+- A project's line rests on that project's own facts and has at most 14 words.
+- A headline or project line that doesn't hold up goes; it isn't corrected. The resume is complete without it.
+- Bold words must stand in the line, make up at most 60% of it, and go when the line is corrected without them.
+- The match and the explanation see the new lines. Resumes from before print exactly as they did.
+- `RULES` is now 3: unsent resumes are written again once.
+
+**Tests:** `Glance` (19), `GlancePage` (5), `Look` (7) in `tests/test_documents.py`, and `tailor` in `tests/pages.mjs`. 21 of the first 23 failed before the code. 9 deliberate breaks: 8 caught at once, 1 after a new test.
+
+**Live** (3 postings, 6 requests): all headlines and project lines held up, every resume stayed on one page. Looked at as pictures.
+
+**Weak:** the AI sometimes bolds soft words, such as "clear, quick brief".

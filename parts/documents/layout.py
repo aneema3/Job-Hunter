@@ -18,7 +18,10 @@ def top(c):
     e = clean(c.get('email')); L = [(joined(c.get('city'), c.get('state')), None), (clean(c.get('phone')), None), (e, 'mailto:' + e if re.match(r'[^\s@?&]+@[^\s@?&]+$', e) else None)] + [(short(c.get(k)), link(c.get(k))) for k in ('linkedin', 'github', 'website')]
     return [('name', clean(c.get('name'))), ('contact', [x for x in L if x[0]])]
 def resume(c, r):
-    B = top(c); dates = lambda x: ' – '.join(x for x in (clean(x.get('start')), clean(x.get('end'))) if x); points = lambda x: [('bullet', [(clean(p), False, None)]) for p in x.get('points') or [] if clean(p)]
+    B = top(c); B[1:1] = [('tag', clean(r.get('headline')))] if clean(r.get('headline')) else []; dates = lambda x: ' – '.join(x for x in (clean(x.get('start')), clean(x.get('end'))) if x); 
+    def runs(p, b): # the words that should catch the eye
+        p, b = clean(p), clean(b); i = p.find(b) if b else -1; return [(p, False, None)] if i < 0 else [(t, t is b, None) for t in (p[:i], b, p[i + len(b):]) if t]
+    points = lambda x: [('bullet', runs(p, (x.get('bold') or [])[n:n + 1] and x['bold'][n])) for n, p in enumerate(x.get('points') or []) if clean(p)]
     def entry(x, a, b, url=None): return [('row', [(a, True, url)] + ([((', ' if a else '') + b, False, None)] if b else []), dates(x))]
     def draw(k):
         if k == 'summary': return [('para', [(clean(r['summary']), False, None)])] if clean(r['summary']) else []
@@ -28,7 +31,7 @@ def resume(c, r):
         for x in r[k]:
             if k == 'education': d = joined(x.get('degree'), x.get('field'), x.get('gpa') and 'GPA ' + clean(x['gpa'])); out += entry(x, clean(x.get('school')), clean(x.get('place'))) + ([('para', [(d, False, None)])] if d else [])
             elif k == 'work': out += entry(x, clean(x.get('title') or x.get('org')), joined(x.get('title') and x.get('org'), x.get('place'))) + points(x)
-            else: out += entry(x, clean(x.get('name')), joined(*(x.get('tools') or [])), link(x.get('link'))) + points(x)
+            else: out += entry(x, clean(x.get('name')), joined(*(x.get('tools') or [])), link(x.get('link'))) + ([('para', [(clean(x['about']), False, None)])] if clean(x.get('about')) else []) + points(x)
         return out
     own = {x['key']: x for x in r.get('sections') or []}
     for k in r['order']:
@@ -36,7 +39,7 @@ def resume(c, r):
         if b: B += [('head', t.upper())] + b
     return B
 def text(b):
-    if b[0] in ('name', 'head'): return b[1]
+    if b[0] in ('name', 'head', 'tag'): return b[1]
     if b[0] == 'contact': return '  |  '.join(t for t, _ in b[1])
     return '' if b[0] == 'gap' else ''.join(t for t, _, _ in b[1]) + ('\t' + b[2] if b[0] == 'row' and b[2] else '')
 def html(B, level=0, title='Resume'):
@@ -47,6 +50,7 @@ def html(B, level=0, title='Resume'):
             if not ul: out.append('<ul>'); ul = True
             out.append(f'<li>{runs(b[1])}</li>')
         elif b[0] == 'name': out.append(f'<h1>{E(b[1])}</h1>')
+        elif b[0] == 'tag': out.append(f'<p class=t>{E(b[1])}</p>')
         elif b[0] == 'contact': out.append(f'<p class=c>{"&nbsp; | &nbsp;".join(a(*x) for x in b[1])}</p>')
         elif b[0] == 'head': out.append(f'<h2>{E(b[1])}</h2>')
         elif b[0] == 'row': out.append(f'<p class=r><span>{runs(b[1])}</span><span>{E(b[2])}</span></p>')
@@ -54,7 +58,7 @@ def html(B, level=0, title='Resume'):
         elif b[0] == 'gap': out.append('<p class=g></p>')
         else: raise ValueError(b[0])
     z, l, g = s['size'], s['size'] * s['line'], s['gap']
-    css = f'@page{{size:8.5in 11in;margin:{EDGE["top"]}in {EDGE["side"]}in {EDGE["bottom"]}in}}body{{margin:0;font:{z}pt/{l:.2f}pt {FONT},"Times New Roman",serif;color:#000;overflow-wrap:anywhere}}h1{{font-size:{z * 1.8:.1f}pt;line-height:{z * 2.2:.1f}pt;text-align:center;margin:0}}h2{{font-size:{z}pt;letter-spacing:.06em;margin:{g}pt 0 {g * .3:.1f}pt;border-bottom:.75pt solid #777;break-after:avoid}}p{{margin:0}}a{{color:inherit;text-decoration:none}}.c{{text-align:center;font-size:{z - 1}pt}}.r{{display:flex;justify-content:space-between;gap:12pt;margin-top:{g * .35:.1f}pt;break-after:avoid}}.r span+span{{flex:none}}h2+.r{{margin-top:0}}ul{{margin:0;padding-left:14pt}}.g{{height:{l:.2f}pt}}'
+    css = f'@page{{size:8.5in 11in;margin:{EDGE["top"]}in {EDGE["side"]}in {EDGE["bottom"]}in}}body{{margin:0;font:{z}pt/{l:.2f}pt {FONT},"Times New Roman",serif;color:#000;overflow-wrap:anywhere}}h1{{font-size:{z * 1.8:.1f}pt;line-height:{z * 2.2:.1f}pt;text-align:center;margin:0}}h2{{font-size:{z}pt;letter-spacing:.06em;margin:{g}pt 0 {g * .3:.1f}pt;border-bottom:.75pt solid #777;break-after:avoid}}p{{margin:0}}a{{color:inherit;text-decoration:none}}.t{{text-align:center;font-weight:bold;margin:{g * .15:.1f}pt 0 {g * .3:.1f}pt}}.c{{text-align:center;font-size:{z - 1}pt}}.r{{display:flex;justify-content:space-between;gap:12pt;margin-top:{g * .35:.1f}pt;break-after:avoid}}.r span+span{{flex:none}}h2+.r{{margin-top:0}}ul{{margin:0;padding-left:14pt}}.g{{height:{l:.2f}pt}}'
     return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>{E(clean(title))}</title><style>{css}</style></head><body>' + ''.join(out) + ('</ul>' if ul else '') + '</body></html>'
 def filename(c, what, ext):
     n = clean(re.sub(r'[\\/:*?"<>|\x00-\x1f\x7f]', ' ', str(c.get('name') or ''))).strip('. ')[:70].strip('. '); return f'{n} {what}.{ext}'.strip()

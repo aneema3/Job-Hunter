@@ -1501,6 +1501,58 @@ class Strong(unittest.TestCase):
     def test_thin_facts_still_get_full_points(self): self.assertIn('facts are thin', W.ASK)
     def test_told_what_makes_a_point_strong(self):
         for x in ('any applicant', 'what was made or done', 'for whom', 'what it changed', 'reword', 'different job', 'starting point'): self.assertIn(x, W.ASK)
+def pt(text, *facts, bold=''): return dict(ln(text, *facts), bold=bold)
+class Glance(unittest.TestCase):
+    """5.22: what five seconds show. A headline, one line that says what each project is, and a few words in bold."""
+    H = ln('Computer science student whose tracking page 40 dispatchers use every day', 'E1', 'W1.1'); AB = ln('Tide alerts by text message for a group of friends', 'P1.1')
+    def made(self, ai=None, p=None, **k): return checked(draft(**k), ai, p)
+    def proj(self, about=None, *pts): return [dict(id='P1', about=about or self.AB, points=list(pts) or [ln('Made a tide alert app that texts 12 friends', 'P1.1')])]
+    def test_headline(self): c, _, _ = self.made(headline=self.H); self.assertEqual((c['headline']['text'], c['headline']['facts']), (self.H['text'], ['E1', 'W1.1'])); self.assertEqual(W.visible(c)['headline'], self.H['text'])
+    def test_a_long_or_empty_headline_goes(self):
+        for t in ('', 'word ' * 15, 'Student'): self.assertIsNone(self.made(headline=ln(t, 'E1'))[0]['headline'], t)
+        self.assertIsNone(self.made(headline=ln('Computer science student who builds tools'))[0]['headline']) # it names no facts
+    def test_no_title_they_never_held(self):
+        for t in ('Software engineer who built a tracking page for 40 dispatchers', 'Product manager for internal tools used by 40 dispatchers', 'Data scientist who cut report time from 9 seconds to 2', 'Certified nurse who served 200 customers a day', 'Aspiring software developer with a page 40 dispatchers use', 'Marketing specialist and barista', 'Full-stack developer, React and TypeScript'): self.assertIsNone(self.made(headline=ln(t, 'W1.1'))[0]['headline'], t)
+        for t in ('Software engineering intern whose tracking page 40 dispatchers use', 'Barista and computer science student who cut report time to 2 seconds'): self.assertEqual(self.made(headline=ln(t, 'W1.1'))[0]['headline']['text'], t)
+    def test_an_invented_headline_goes(self):
+        for t in ('Computer science student whose page 4,000 dispatchers use', 'Award-winning computer science student', 'Kubernetes expert and student'): self.assertIsNone(self.made(headline=ln(t, 'E1', 'W1.1'))[0]['headline'], t)
+    def test_the_ai_checks_it_too(self): c, ch, ai = self.made(PretendChecker(bad=['every day']), headline=self.H); self.assertIsNone(c['headline']); self.assertTrue(any('every day' in x[1] for x in ai.sent))
+    def test_one_line_says_what_a_project_is(self): c, _, _ = self.made(projects=self.proj()); self.assertEqual(c['projects'][0]['about']['text'], self.AB['text']); self.assertEqual(W.visible(c)['projects'][0]['about'], self.AB['text'])
+    def test_a_false_project_line_goes_and_the_project_stays(self):
+        for t in ('Tide alerts used by 5,000 surfers', 'A Kubernetes platform for tides', 'x ' * 80): c, _, _ = self.made(projects=self.proj(ln(t, 'P1.1'))); self.assertIsNone(c['projects'][0]['about'], t); self.assertTrue(c['projects'][0]['points'])
+        self.assertIsNone(self.made(projects=self.proj(ln('Tracking for dispatchers', 'W1.1')))[0]['projects'][0]['about'])
+    def test_it_never_repeats_the_first_point(self): self.assertIsNone(self.made(projects=self.proj(ln('Made a tide alert app that texts 12 friends', 'P1.1')))[0]['projects'][0]['about'])
+    def bolds(self, *L, **k): c, _, _ = self.made(work=[dict(id='W1', points=list(L)), dict(id='W2', points=[ln('Served 200 customers a day', 'W2.1')])], projects=[], **k); return [q.get('bold') or '' for q in c['work'][0]['points']]
+    R = 'Built a React tracking page that 40 dispatchers use'
+    def test_bold_words(self): self.assertEqual(self.bolds(pt(self.R, 'W1.1', bold='40 dispatchers')), ['40 dispatchers'])
+    def test_bold_must_be_in_the_line(self):
+        for b in ('400 dispatchers', 'React Native', self.R, 'x', 'use', 'Built a React tracking page that 40', '40 disp', None, 5, ['a']): self.assertEqual(self.bolds(pt(self.R, 'W1.1', bold=b)), [''], b)
+    def test_most_of_a_line_is_never_bold(self): self.assertEqual(self.bolds(pt('Ran the slow report for dispatchers', 'W1.1', bold='slow report for dispatchers')), [''])
+    def test_bold_as_it_stands_there(self): self.assertEqual(self.bolds(pt(self.R, 'W1.1', bold='react Tracking page')), ['React tracking page'])
+    def test_not_every_line_is_bold(self): self.assertEqual(self.bolds(pt(self.R, 'W1.1', bold='40 dispatchers'), pt('Cut report load time from 9 seconds to 2', 'W1.2', bold='9 seconds to 2'), pt('Rebuilt the shipment view with the dispatchers in the room', 'W1.1', bold='shipment view')), ['40 dispatchers', '9 seconds to 2', ''])
+    def test_a_corrected_line_loses_words_that_are_gone(self): c, _, _ = self.made(PretendChecker(bad=['every'], fix={'every': 'Built a React page for dispatchers'}), work=[dict(id='W1', points=[pt('Built a React page that every dispatcher uses', 'W1.1', bold='every dispatcher')])]); self.assertEqual(c['work'][0]['points'][0].get('bold') or '', '')
+    def test_visible_says_which_words(self): c, _, _ = self.made(work=[dict(id='W1', points=[pt(self.R, 'W1.1', bold='40 dispatchers'), pt('Cut report load time from 9 seconds to 2', 'W1.2')])]); v = W.visible(c)['work'][0]; self.assertEqual((v['points'][0], v['bold']), (self.R, ['40 dispatchers', '']))
+    def test_an_older_answer_still_works(self): c, _, _ = self.made(); self.assertIsNone(c['headline']); self.assertIsNone(c['projects'][0]['about']); v = W.visible(c); self.assertEqual((v['headline'], v['projects'][0]['about']), ('', ''))
+    def test_still_one_page(self): c, _, _ = self.made(headline=self.H, projects=self.proj()); self.assertGreater(W.length(c), W.length({**c, 'headline': None})); self.assertGreater(W.length(c), W.length({**c, 'projects': [{**c['projects'][0], 'about': None}]}))
+    def test_it_is_written_again_once(self): self.assertEqual(W.RULES, 3)
+    def test_the_match_sees_them(self): c, _, _ = self.made(headline=self.H, projects=self.proj()); t = [x for _, x in M.parts(c)]; self.assertIn(self.H['text'], t); self.assertIn(self.AB['text'], t)
+class GlancePage(App):
+    def d(self): return draft(headline=Glance.H, projects=[dict(id='P1', about=Glance.AB, points=[ln('Made a tide alert app that texts 12 friends', 'P1.1')])], work=[dict(id='W1', points=[pt(Glance.R, 'W1.1', bold='40 dispatchers'), ln('Cut report load time from 9 seconds to 2', 'W1.2')]), dict(id='W2', points=[ln('Served 200 customers a day', 'W2.1')])])
+    def line(self, a, pick): s = self.see(a)['sheet']; return pick(s)
+    def put(self, a, q, text): a.edit(dict(job=PJ['id'], line=q['id'], was=q['text'], text=text))
+    def test_on_the_page_with_what_they_rest_on(self): s = self.see(self.made(d=self.d()))['sheet']; self.assertEqual(s['headline']['text'], Glance.H['text']); self.assertTrue(s['headline']['from']); self.assertEqual(s['projects'][0]['about']['text'], Glance.AB['text']); self.assertEqual(s['work'][0]['points'][0]['bold'], '40 dispatchers')
+    def test_changed_by_hand_and_kept_after_a_rewrite(self):
+        a = self.made(d=self.d()); self.put(a, self.line(a, lambda s: s['headline']), 'I build **tools people use**'); self.put(a, self.line(a, lambda s: s['projects'][0]['about']), 'Tides by text'); self.put(a, self.line(a, lambda s: s['work'][0]['points'][0]), 'Built a page **40 people** love')
+        for again in (False, True):
+            if again: self.ai.d = {**self.d(), 'headline': ln('Student who cut report time from 9 seconds to 2', 'W1.2', 'E1')}; a.make(dict(job=PJ['id'], again=True)); a.work()
+            s = self.see(a)['sheet']; self.assertEqual((s['headline']['text'], s['headline']['own'], s['projects'][0]['about']['text']), ('I build tools people use', True, 'Tides by text')); q = s['work'][0]['points'][0]; self.assertEqual((q['text'], q['bold']), ('Built a page 40 people love', '40 people'))
+        v = self.p.read('resumes')[PJ['id']]['resume']; self.assertEqual((v['headline'], v['work'][0]['bold'][0]), ('I build tools people use', '40 people')); self.assertNotIn('**', json.dumps(v))
+    def test_taken_out_by_hand(self): a = self.made(d=self.d()); self.put(a, self.line(a, lambda s: s['headline']), ''); self.put(a, self.line(a, lambda s: s['projects'][0]['about']), ''); s = self.see(a)['sheet']; self.assertIsNone(s['headline']); self.assertIsNone(s['projects'][0]['about']); self.assertTrue(s['projects'][0]['points'])
+    def test_only_the_bold_taken_away(self): a = self.made(d=self.d()); q = self.line(a, lambda s: s['work'][0]['points'][0]); self.put(a, q, q['text']); got = self.line(a, lambda s: s['work'][0]['points'][0]); self.assertEqual((got['text'], got['bold'], got['own']), (q['text'], '', True)); self.put(a, got, '**'.join(['Built a React tracking page that ', '40 dispatchers', ' use'])); got = self.line(a, lambda s: s['work'][0]['points'][0]); self.assertEqual((got['bold'], got['own']), ('40 dispatchers', False))
+    def test_stray_stars(self):
+        a = self.made(d=self.d())
+        for t, want in (('Built ** a page', 'Built a page'), ('**Built a page**', 'Built a page'), ('Built ****a page', 'Built a page'), ('a **b** c **d** e', 'a b c d e')): self.put(a, self.line(a, lambda s: s['work'][0]['points'][1]), t); self.assertEqual(self.line(a, lambda s: s['work'][0]['points'][1])['text'], want, t)
+for _n in [n for n in dir(App) if n.startswith('test_')]: setattr(GlancePage, _n, None)
 class Honest(unittest.TestCase):
     def test_no_test_is_switched_off_by_its_name(self): # a class that runs only its own tests silences the names it inherits, and a new test with such a name would never run
         import ast

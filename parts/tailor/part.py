@@ -252,13 +252,15 @@ class Tailor:
         t = b.get('text')
         if not isinstance(t, str): raise ValueError('Nothing was typed.')
         with self.lock:
-            r = self.of(b); c, _ = mine(r); L = [x for x in spots(c, r['done']['facts']) if x['id'] == b.get('line')]; t = F.tidy(t); most = 450 if L and L[0]['kind'] in ('summary', 'skill') else W.LONG
+            r = self.of(b); c, _ = mine(r); L = [x for x in spots(c, r['done']['facts']) if x['id'] == b.get('line')]; bold = F.tidy((re.search(r'\*\*(.+?)\*\*', t) or [0, ''])[1]); t = F.tidy(t.replace('**', '')); most = 450 if L and L[0]['kind'] in ('summary', 'skill') else 120 if L and L[0]['kind'] in ('headline', 'about') else W.LONG
             if not L or L[0]['text'] != b.get('was'): raise ValueError('This line has changed since you opened it. Try again.')
             if len(t) > most: raise ValueError(f'Keep it under {most} characters.')
             x = L[0]
             if x['kind'] == 'skill': t = ', '.join(i for i in map(str.strip, t.split(',')) if i)
             old = next((e for e in r.get('edits') or [] if e['id'] == x['q'].get('edit')), None); was = old['was'] if old else x['text']; E = [e for e in r.get('edits') or [] if e is not old]
-            if t != was: E.append(dict(id=old['id'] if old else secrets.token_hex(6), kind=x['kind'], at=x['at'], facts=old['facts'] if old else x['facts'], was=was, text=t))
+            thick = (old.get('thick') or '') if old else x['q'].get('bold') or ''
+            if x['kind'] != 'point': bold = thick = ''
+            if t != was or bold != thick: E.append(dict(bold=bold, thick=thick, id=old['id'] if old else secrets.token_hex(6), kind=x['kind'], at=x['at'], facts=old['facts'] if old else x['facts'], was=was, text=t))
             r['edits'] = E; self.save(r)
         return self.view(b)
     def undo(self, b):
@@ -317,7 +319,7 @@ class Tailor:
         s = self.start(p, j, []) if p else None; places_ = [n for e in s['original']['work'] for n in [F.joined(e['title'], e['org'])] if n] + [e['name'] for e in s['original']['projects'] if e['name']] if s else []
         return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
                     sheet=sheet(d, mine(r)[0]) if d else None, plan=idea(mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
-def points(c): return [q for q in [c.get('summary')] + [q for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points']] + list(c.get('extras') or []) if q]
+def points(c): return [q for q in [c.get('headline'), c.get('summary')] + [e.get('about') for e in c.get('projects') or []] + [q for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points']] + list(c.get('extras') or []) if q]
 SPAN = re.compile(r'(?i)^(?:at least |a minimum of |minimum (?:of )?)?\d+\s*(?:\+|plus|or more|(?:-|–|to)\s*\d+)?\s*(?:years|yrs)\b(?:[’\']? (?:of )?(?:[\w-]+ )?experience)?')
 def lacks(r):
     """The most important thing the finished resume doesn't show, in a few words."""
@@ -329,6 +331,9 @@ def posting(j): L = [x for x in (F.tidy(x) for x in re.split(r'\n+', str(j.get('
 def spots(c, T):
     """Every line that can be changed by hand, and what it can be recognized by after the resume is written again."""
     out = []; add = lambda q, kind, at, text, facts: out.append(dict(q=q, id=q['id'], kind=kind, at=at, text=text, facts=sorted(T[i] for i in facts if i in T)))
+    if c.get('headline'): add(c['headline'], 'headline', '', c['headline']['text'], [])
+    for e in c['projects']:
+        if e.get('about'): add(e['about'], 'about', e['name'], e['about']['text'], [])
     if c['summary']: add(c['summary'], 'summary', '', c['summary']['text'], [])
     for k in ('work', 'projects'):
         for e in c[k]: [add(q, 'point', F.joined(e.get('title') or e.get('name'), e.get('org')), q['text'], q['facts']) for q in e['points']]
@@ -348,9 +353,14 @@ def mine(r, which='done'):
             x = max(fits, key=lambda x: (x['text'] == e['was'], alike(x['text'], e['was']), len(set(x['facts']) & set(e['facts'])))); q = x['q']; used[id(q)] = e['id']; q.update(own=True, edit=e['id'])
             if not e['text']: gone.add(id(q))
             elif e['kind'] == 'skill': q['items'] = e['text'].split(', ')
-            else: q['text'] = e['text']
+            else:
+                q['text'] = e['text']; q.pop('bold', None)
+                if e.get('bold') and e['bold'] in q['text']: q['bold'] = e['bold']
     if c['summary'] and id(c['summary']) in gone: c['summary'] = None
-    for e in c['work'] + c['projects']: e['points'] = [q for q in e['points'] if id(q) not in gone]
+    if c.get('headline') and id(c['headline']) in gone: c['headline'] = None
+    for e in c['work'] + c['projects']:
+        e['points'] = [q for q in e['points'] if id(q) not in gone]
+        if e.get('about') and id(e['about']) in gone: e['about'] = None
     for k in ('extras', 'skills'): c[k] = [x for x in c[k] if id(x) not in gone]
     for x in c.get('sections') or []: x['points'] = [q for q in x['points'] if id(q) not in gone]
     if c.get('sections'): c['sections'] = [x for x in c['sections'] if x['points']]
@@ -364,8 +374,8 @@ def idea(c):
     p = c.get('plan'); return p and dict(need=p['need'], remember=p['remember'], proofs=[dict(text=x['text'], lines=[q['id'] for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points'] if set(q.get('facts') or []) & set(x['facts'])]) for x in p['proofs']])
 def sheet(d, c):
     """The resume with an id on every part, and under each line the person's own words it rests on."""
-    T = d['facts']; spots(c, T); q = lambda x: dict(id=x['id'], text=x['text'], own=bool(x.get('own')), **{'from': [T[i] for i in x.get('facts') or [] if i in T]}); e = lambda x: {**x, 'points': [q(y) for y in x['points']]}
-    return dict(order=c['order'], pages=c['pages'], summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=c.get('titles') or {})
+    T = d['facts']; spots(c, T); q = lambda x: x and dict(id=x['id'], text=x['text'], bold=x.get('bold') or '', own=bool(x.get('own')), **{'from': [T[i] for i in x.get('facts') or [] if i in T]}); e = lambda x: {**x, 'points': [q(y) for y in x['points']], **({'about': q(x['about'])} if x.get('about') else {'about': None})}
+    return dict(order=c['order'], pages=c['pages'], headline=q(c.get('headline')), summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=c.get('titles') or {})
 
 def start(part):
     t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('GET', 'stories', t.stories); part.route('POST', 'interview', t.interview); part.route('POST', 'story', t.story); part.route('POST', 'storied', t.storied); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)

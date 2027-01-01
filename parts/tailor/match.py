@@ -39,9 +39,9 @@ def flip(key):
 
 def parts(c):
     """[(id, text)] of everything on a resume that can prove something."""
-    out = [(c['summary']['id'], c['summary']['text'])] if c.get('summary') else []
+    out = [(q['id'], q['text']) for q in (c.get('headline'), c.get('summary')) if q]
     out += [(e['id'], F.joined(e['degree'], e['field'], e['school'], F.dates(e), e['gpa'] and 'GPA ' + e['gpa'])) for e in c['education']]
-    for e in c['work'] + c['projects']: out += [(e['id'], F.joined(e.get('title') or e.get('name'), e.get('org'), F.dates(e), ', '.join(e.get('tools') or [])))] + [(q['id'], q['text']) for q in e['points']]
+    for e in c['work'] + c['projects']: out += [(e['id'], F.joined(e.get('title') or e.get('name'), e.get('org'), F.dates(e), ', '.join(e.get('tools') or [])))] + [(q['id'], q['text']) for q in ([e['about']] if e.get('about') else []) + e['points']]
     out += [(q['id'], q['text']) for x in c.get('sections') or [] for q in x['points']]
     return [(i, t) for i, t in out + [(f'S{n}', f"{g['group']}: {', '.join(g['items'])}") for n, g in enumerate(c['skills'], 1)] + [(x['id'], x['text']) for x in c['extras']] if t]
 def has(text, term):
@@ -69,7 +69,7 @@ def make(ask, brief, start, content, contact, fixes=(), today=None):
             mark, L = limited[other]; twin = [same.get((s, at[n][1])) for n in L]
             if L and all(twin) and WORTH[mark] > WORTH[limited[s][0]]: limited[s] = (mark, twin)
         rows.append(dict(id=r['id'], text=r['text'], must=r['must'], kind=r['kind'], before=limited[OLD][0], after=limited[NEW][0], lines=[at[n][0] for n in limited[NEW][1]], was=[at[n][0] for n in limited[OLD][1]]))
-    job = 'JOB: ' + flat(brief['title']) + ('\nWHO THEY WANT: ' + flat(brief['who']) if brief['who'] else ''); alter = {c['line']: c['was'] for c in first if c['what'] in ('reworded', 'new point', 'summary')}; gap = [r for r in rows if r['after'] != 'shown']
+    job = 'JOB: ' + flat(brief['title']) + ('\nWHO THEY WANT: ' + flat(brief['who']) if brief['who'] else ''); alter = {c['line']: c['was'] for c in first if c['what'] in ('reworded', 'new point', 'summary', 'headline')}; gap = [r for r in rows if r['after'] != 'shown']
     a = ask(EXPLAIN, '\n\n'.join([job, 'WHAT THEY ASK FOR:\n' + '\n'.join('- ' + flat(r['text']) for r in R), 'RESUME:\n' + '\n'.join(f'{n}: {flat(hide(t))}' for n, _, t in B), 'CHANGED:\n' + '\n'.join(f"{n}, was: {flat(hide(alter[i]))}" if alter[i] else f'{n}, new' for n, i, _ in B if i in alter), 'NOT SHOWN:\n' + '\n'.join(f"{r['id']} {flat(r['text'])}" for r in gap)]), TELL)
     head = {q['id']: e['id'] for e in content['work'] + content['projects'] for q in e['points']}; text = dict(parts(content))
     def said(L, most):
@@ -114,6 +114,8 @@ def changes(start, c):
     """What is different from the original, found by comparing, not by asking."""
     o, T = start['original'], {f['id']: f['text'] for f in start['facts']}; points = {p['id']: p['text'] for k in ('work', 'projects') for e in o[k] for p in e['points']}; out = []; used = set(); told = set(); facts = '\n'.join(T.values())
     add = lambda what, line='', was='', now='': out.append(dict(what=what, line=line, was=was, now=now))
+    if c.get('headline'): add('headline', c['headline']['id'], '', c['headline']['text'])
+    [add('project line', e['about']['id'], '', e['about']['text']) for e in c['projects'] if e.get('about')]
     if c['summary']: add('summary', c['summary']['id'], '', c['summary']['text'])
     for e in c['work'] + c['projects']:
         for q in e['points']:

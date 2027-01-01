@@ -44,6 +44,17 @@ class Layout(unittest.TestCase):
         self.assertEqual(L.filename(C, 'Resume', 'pdf'), 'Maya Okonkwo Resume.pdf'); self.assertEqual(L.filename({}, 'Resume', 'pdf'), 'Resume.pdf'); self.assertEqual(L.filename(dict(name='José Ñúñez-O’Neil'), 'Cover Letter', 'docx'), 'José Ñúñez-O’Neil Cover Letter.docx'); self.assertEqual(L.filename(dict(name='李 明'), 'Resume', 'pdf'), '李 明 Resume.pdf')
         n = L.filename(dict(name='../../a:b*c?"<>|\\\n.' + 'x' * 400), 'Resume', 'pdf'); self.assertIsNone(re.search(r'[\\/:*?"<>|\n]', n)); self.assertLess(len(n), 100); self.assertFalse(n.startswith('.'))
 
+class Look(unittest.TestCase):
+    """The headline, what a project is, and words in bold: the same in the PDF and in Word."""
+    def r(self, **k): r = resume(headline='Student whose page 40 dispatchers use', **k); r['projects'][0].update(about='Tide alerts <for> surfers', bold=['tide alert']); r['work'][0]['bold'] = ['40 dispatchers', '']; return r
+    def word(self, r): d = tempfile.mkdtemp(); D.save(L.resume(C, r), 0, d + '/x.docx'); return zipfile.ZipFile(d + '/x.docx').read('word/document.xml').decode('utf-8')
+    def test_where_they_stand(self): B = L.resume(C, self.r()); self.assertEqual([b[0] for b in B[:3]], ['name', 'tag', 'contact']); t = flat(B).split('\n'); n = next(i for i, x in enumerate(t) if x.startswith('Tidepool')); self.assertEqual(t[n + 1:n + 3], ['Tide alerts <for> surfers', 'Made a tide alert app'])
+    def test_bold_in_the_line(self): b = next(b for b in L.resume(C, self.r()) if b[0] == 'bullet'); self.assertEqual(b[1], [('Built a tracking page in React for ', False, None), ('40 dispatchers', True, None)]); self.assertEqual(L.text(b), 'Built a tracking page in React for 40 dispatchers')
+    def test_html(self): h = L.html(L.resume(C, self.r())); [self.assertIn(x, h) for x in ('<p class=t>Student whose page 40 dispatchers use</p>', '<b>40 dispatchers</b>', 'Made a <b>tide alert</b> app', 'Tide alerts &lt;for&gt; surfers')]
+    def test_word(self): x = self.word(self.r()); self.assertRegex(x, r'<w:b/></w:rPr><w:t xml:space="preserve">40 dispatchers'); self.assertIn('Student whose page', x); self.assertIn('Tide alerts &lt;for&gt; surfers', x); __import__('xml.dom.minidom').dom.minidom.parseString(x)
+    def test_a_resume_from_before(self): self.assertEqual(L.resume(C, resume()), L.resume(C, resume(headline='', projects=[dict(resume()['projects'][0], about='', bold=[''])]))); self.assertNotIn('tag', [b[0] for b in L.resume(C, resume())])
+    def test_bold_that_is_not_there(self): r = self.r(); r['work'][0]['bold'] = ['moon', 'sun', 'x']; self.assertEqual(len(next(b for b in L.resume(C, r) if b[0] == 'bullet')[1]), 1)
+    def test_still_fits_one_page_and_keeps_bold_with_its_line(self): r = big(3, 9); r['headline'] = 'Student'; [x.update(bold=['thing number'] * 9) for x in r['work']]; x, _, out, n = P.fit(C, r, lambda B, level: 1 if len(B) < 25 else 2); self.assertEqual(n, 1); self.assertTrue(out); self.assertEqual(x['headline'], 'Student')
 class Fit(unittest.TestCase):
     """A pretend printer: pages are counted from the amount of text and its size."""
     def printer(self, room): self.seen = []; return lambda blocks, level: self.seen.append(level) or max(1, -(-int(sum(1 + len(L.text(b)) // 100 for b in blocks) * L.LEVELS[level]['size'] * L.LEVELS[level]['line'] * 10) // room))

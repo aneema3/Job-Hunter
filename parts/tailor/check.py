@@ -114,6 +114,15 @@ def planned(p, start):
     L = [x for x in p['proofs'] if near(x['facts']) and not problem(x['text'], near(x['facts']), True)]
     if not L: return None
     return dict(need='' if ORDER.search(p['need']) else p['need'], proofs=L, remember='' if ORDER.search(p['remember']) or problem(p['remember'], near([i for x in L for i in x['facts']]), True) else p['remember'])
+ROLE = re.compile(r'(?i)(?:([\w’\'+#-]+)[ -])?\b(engineer|developer|programmer|manager|analyst|scientist|designer|architect|consultant|specialist|strategist|nurse|teacher|tutor|accountant|auditor|banker|marketer|writer|editor|administrator|assistant|associate|coordinator|director|technician|researcher|planner|recruiter|founder|intern|officer|representative|expert|professional|leader)\b')
+def role(t, start):
+    """A title in the headline that the person never had, or ''."""
+    had = plain(' ; '.join(f['text'] for f in start['facts'] if not f['of'])).casefold()
+    for m in ROLE.finditer(plain(t)):
+        a, b = (m.group(1) or '').casefold(), m.group(2).casefold()
+        if m.start() and a in ('a', 'an', 'the', 'each', 'every', 'their', 'its', 'by', 'for', 'to', 'with'): continue # someone else
+        if not re.search(rf'\b{re.escape(b)}\b', had) or a and a not in ('and', 'as', 'former') and not re.search(rf'\b{re.escape(a)}[ -]{re.escape(b)}\b', had): return f'the title {m.group().strip()}'
+    return ''
 # The whole check
 def check(ask, content, start, contact, letter=False):
     bold = not letter; c = copy.deepcopy(content); T = {f['id']: f['text'] for f in start['facts']}; keep = F.known(start); hide = lambda t: F.hide(t, contact, keep); today = datetime.date.today().strftime('%B %Y'); L = []
@@ -124,9 +133,10 @@ def check(ask, content, start, contact, letter=False):
         named = [i for i in q['facts'] if i in T]
         if not bold or not named: return [T[i] for i in named]
         return [T[i] for i in dict.fromkeys(named + [i for i in T if e is None or e['id'] and of.get(i) == e['id'] or (e is skill or e in own_) and any(of.get(i) == (of.get(k) or k) for k in named)])]
+    top = [dict(q=c['headline'], e=None, under='', facts=base(None, c['headline']), was=c['headline']['text'], why='', drop=True)] if c.get('headline') else []; top += [dict(q=e['about'], e=e, under=T.get(e['id'], ''), facts=base(e, e['about']), was=e['about']['text'], why='', drop=True) for e in c['projects'] if e.get('about')]; L += top
     for e in [None] + c['work'] + c['projects'] + [more, skill] + own_:
-        for q in ([c['summary']] if c['summary'] else []) if e is None else e['points']: L.append(dict(q=q, e=e, under=T.get(e['id'], '') if e else '', facts=base(e, q), was=q['text'], why=''))
-    code = lambda x: problem(x['q']['text'], x['facts'] + [x['under']], bold) if x['facts'] else 'no fact'
+        for q in ([c['summary']] if c['summary'] else []) if e is None else e['points']: L.append(dict(q=q, e=e, under=T.get(e['id'], '') if e else '', facts=base(e, q), was=q['text'], why='', drop=e is skill))
+    code = lambda x: role(x['q']['text'], start) if x['q'] is c.get('headline') and role(x['q']['text'], start) else problem(x['q']['text'], x['facts'] + [x['under']], bold) if x['facts'] else 'no fact'
     show = lambda L, why=False: f'Today is {today}.\n\n' + '\n\n'.join('\n'.join([f"LINE {n}: {'listed in the skills section: ' if x['e'] is skill else ''}{hide(x['q']['text'])}"] + ([f"PROBLEM: {hide(x['why'])}"] if why else []) + ([f"STANDS UNDER: {hide(x['under'])}"] if x['under'] else []) + ['FACTS:'] + ['- ' + hide(f) for f in x['facts']]) for n, x in enumerate(L, 1))
     def judge(L):
         """Sets why on every line that isn't fully supported."""
@@ -138,7 +148,10 @@ def check(ask, content, start, contact, letter=False):
         for n, x in enumerate(A, 1):
             v = said.get(n); no = [y for y in v or [] if not y['supported']]
             if not v or no: x['why'] = F.show(no[0]['problem'].strip()[:200], contact) if no and no[0]['problem'].strip() else 'not fully supported' if no else 'could not be checked'
-    c['plan'] = planned(c.get('plan'), start); judge([x for x in L if x['q']['text'] not in x['facts']]); skill['points'] = [x['q']['text'] for x in L if x['e'] is skill and not x['why']]; bad = [x for x in L if x['why'] and x['e'] is not skill] # a skill that doesn't hold up just goes
+    c['plan'] = planned(c.get('plan'), start); judge([x for x in L if x['q']['text'] not in x['facts']]); skill['points'] = [x['q']['text'] for x in L if x['e'] is skill and not x['why']]; bad = [x for x in L if x['why'] and not x['drop']] # a skill, a headline or a project's line that doesn't hold up just goes
+    for x in top:
+        if x['why'] and x['e']: x['e']['about'] = None
+        elif x['why']: c['headline'] = None
     if bad:
         first = [x['why'] for x in bad]; new = {}
         for y in ask(FIXBOLD if bold else FIX + LETTER, show(bad, True), LINES)['lines']: new.setdefault(y['n'], y['text'])
@@ -173,4 +186,7 @@ def check(ask, content, start, contact, letter=False):
         if g: g['items'] += skill['points']
         else: c['skills'].append(dict(group='Skills', items=skill['points']))
         if 'skills' not in c['order']: c['order'].append('skills')
+    for e in c['work'] + c['projects']:
+        for q in e['points']:
+            if q.get('bold') and q['bold'] not in q['text']: q.pop('bold') # the line was corrected
     return W.trim(c), changes

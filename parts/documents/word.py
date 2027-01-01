@@ -20,6 +20,7 @@ def save(B, level, out, title='Resume'):
     for b in B:
         k = b[0]
         if k == 'name': body.append(para(run(b[1]), '<w:pStyle w:val="Title"/>'))
+        elif k == 'tag': body.append(para(run(b[1], True), gap(g * .15, g * .3) + '<w:jc w:val="center"/>'))
         elif k == 'contact': body.append(para(''.join((run('  |  ') if n else '') + runs([(t, False, u)]) for n, (t, u) in enumerate(b[1])), '<w:pStyle w:val="Contact"/>'))
         elif k == 'head': body.append(para(run(b[1]), '<w:pStyle w:val="Heading1"/>'))
         elif k == 'row': body.append(para(runs(b[1]) + (f'<w:r><w:tab/></w:r>{run(b[2])}' if b[2] else ''), f'<w:keepNext/><w:tabs><w:tab w:val="right" w:pos="{width}"/></w:tabs>' + gap(0 if was == 'head' else g * .35)))
