@@ -103,7 +103,9 @@ class Hunt:
         todo = sorted((j for j in self.jobs.values() if j['score'] is None and not j['hidden']), key=lambda j: (not j.get('mine'), -j.get('role', 1), not j['autofill'], -(j['posted'] or 0)))[:ASK]; self.log['note'] = ''
         if not todo: return
         self.now.update(step='Your AI is comparing them with your profile', done=0, total=len(todo)); line = lambda x, a, b: f"{x.get(a) or ''}, {x.get(b) or ''} ({x.get('start') or ''} to {x.get('end') or ''}): " + ' '.join(x.get('points') or [])
-        me = '\n'.join(['CANDIDATE', 'Wants: ' + ', '.join(q['roles']) + ' | ' + ', '.join(q['types']), *(f"Education: {e.get('degree', '')} {e.get('field', '')}, {e.get('school', '')}, graduates {e.get('end', '')}" for e in p['education']), *('Work: ' + line(x, 'title', 'org') for x in p['work']), *(f"Project: {x.get('name', '')} [{', '.join(x.get('tools') or [])}]: " + ' '.join(x.get('points') or []) for x in p['projects']), *(f"{g['group']}: {', '.join(g['items'])}" for g in p['skills']), 'Also: ' + ', '.join(p.get('extras') or [])])[:9000]
+        try: told = [str(x)[:400] for x in self.part.call('tailor.told') if isinstance(x, str)][:60]
+        except Exception: told = [] # the hunt works without the resume part
+        me = '\n'.join(['CANDIDATE', 'Wants: ' + ', '.join(q['roles']) + ' | ' + ', '.join(q['types']), *(f"Education: {e.get('degree', '')} {e.get('field', '')}, {e.get('school', '')}, graduates {e.get('end', '')}" for e in p['education']), *(['Told later: ' + '; '.join(told)[:2500]] if told else []), *('Work: ' + line(x, 'title', 'org') for x in p['work']), *(f"Project: {x.get('name', '')} [{', '.join(x.get('tools') or [])}]: " + ' '.join(x.get('points') or []) for x in p['projects']), *(f"{g['group']}: {', '.join(g['items'])}" for g in p['skills']), 'Also: ' + ', '.join(p.get('extras') or [])])[:9000]
         def ask(L):
             a = self.part.call('ai.ask', SCORE, me + ''.join(f"\n\nPOSTING {n}\n{j['title']} at {j['company']}\n{(j['text'] or '')[:4500]}" for n, j in enumerate(L, 1)), SHAPE)
             with self.lock:

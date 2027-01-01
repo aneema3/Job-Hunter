@@ -897,7 +897,7 @@ class App(unittest.TestCase):
         a = self.made(); self.p.write('profile', person(extras=['New award'])); self.assertEqual(self.see(a)['stale'], 'profile'); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.see(a)['stale'], ''); self.p.write('jobs', [dict(PJ, text=PJ['text'] + ' Knowledge of Kubernetes')]); self.assertEqual(self.see(a)['stale'], 'posting'); a.make(dict(job=PJ['id'])); a.work(); self.assertEqual(self.see(a)['stale'], '')
     def test_a_new_phone_number_is_not_a_new_resume(self): a = self.made(); self.p.write('profile', person(contact=dict(PERSON['contact'], phone='(415) 555-0199'))); v = self.see(a); self.assertEqual((v['stale'], v['contact']['phone']), ('', '(415) 555-0199'))
     def test_street_and_answers_are_not_on_the_page(self): t = json.dumps(self.see(self.made())); self.assertNotIn('Elm St', t); self.assertNotIn('Woman', t)
-    def test_list_for_other_parts(self): a = self.made(); self.p.offer('list', a.list); self.assertEqual(server.Part('hunt').call('tailor.list'), {PJ['id']: dict(status='ready', before=83, after=83)}); self.assertEqual([x['company'] for x in a.view({})['all']], ['Northwind'])
+    def test_list_for_other_parts(self): a = self.made(); self.p.offer('list', a.list); self.assertEqual(server.Part('hunt').call('tailor.list'), {PJ['id']: dict(status='ready', before=83, after=83, gap='Knowledge of Docker')}); self.assertEqual([x['company'] for x in a.view({})['all']], ['Northwind'])
     def test_routes(self):
         from unittest import mock; server.OFFERS.pop('tailor.list', None)
         with mock.patch.object(R.threading, 'Thread') as T: R.start(self.p) # a real one would wake up every 30 seconds in the middle of later tests
@@ -1190,6 +1190,9 @@ class AnswersAttacks(Answers):
         for again in ('Cut report load time from 9 seconds to 2', 'Cut the report load time from 9 seconds to 2'):
             d = draft(work=[dict(id='W1', points=[ln('Cut report load time from 9 seconds to 2', 'W1.2'), ln('Ran 900 servers for the reports', 'W1.1')])]); s = F.make(person(), dict(title='x'), [], TODAY); c = W.write(PretendAI(d), BRIEF, s, {}); ai = lambda i, m, sh: dict(verdicts=[dict(n=n, supported=True, problem='') for n in range(1, 40)]) if 'verdicts' in sh['properties'] else dict(lines=[dict(n=1, text=again)]); out, ch = K.check(ai, c, s, {}); self.assertEqual([q['text'] for q in out['work'][0]['points'] if 'load time' in q['text']], ['Cut report load time from 9 seconds to 2'], again); self.assertNotEqual(ch[0]['how'], 'reworded')
         ai = lambda i, m, sh: dict(verdicts=[dict(n=n, supported=True, problem='') for n in range(1, 40)]) if 'verdicts' in sh['properties'] else dict(lines=[dict(n=1, text='Built a tracking tool in React')]); self.assertIn('Built a tracking tool in React', json.dumps(K.check(ai, c, s, {})[0]), 'a new thing stays')
+    def test_a_bare_yes_is_named_once_by_corrected_lines(self):
+        s = F.make(person(), dict(title='x'), [dict(text='Has experience with Docker, used in Software Engineering Intern, Lumen Freight', about='Software Engineering Intern, Lumen Freight')], TODAY); d = draft(work=[dict(id='W1', points=[ln('Ran 900 servers in Docker', 'A1'), ln('Doubled the speed of Docker', 'A1'), ln('Won an award for Docker', 'A1')])])
+        c = W.write(PretendAI(d), BRIEF, s, {}); new = ['Used Docker on the tool dispatchers open daily', 'Applied Docker to a React and TypeScript page', 'Worked with Docker around slow reports']; ai = lambda i, m, sh: dict(verdicts=[dict(n=n, supported=True, problem='') for n in range(1, 40)]) if 'verdicts' in sh['properties'] else dict(lines=[dict(n=n, text=t) for n, t in enumerate(new, 1)]); out, ch = K.check(ai, c, s, {}); self.assertEqual(sum('Docker' in q['text'] for q in out['work'][0]['points']), 1)
     def test_the_writer_is_told(self): self.assertIn('Has experience with', W.ASK)
     def test_only_what_was_asked(self):
         a = self.ready_()
@@ -1248,6 +1251,20 @@ class FollowAttacks(Follow):
 for _c in (Follow, FollowAttacks):
     for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(_c, _n, None)
 for _n in [n for n in dir(Follow) if n.startswith('test_') and getattr(Follow, n)]: setattr(FollowAttacks, _n, None)
+class Best(Auto):
+    """5.18: best jobs first. Runs only its own tests."""
+    def gap(self, *missing): self.many(90); a = self.app(); a.tick(); a.all['j0']['done']['match']['missing'] = [dict(id='r', text=t, must=m, mark=k, ask='') for t, m, k in missing]; return a.list()['j0']['gap']
+    def test_why_it_is_low(self): self.assertEqual(self.gap(('Knowledge of Docker', True, 'missing'), ('SQL', False, 'missing')), 'Knowledge of Docker')
+    def test_years_in_short(self): self.assertEqual(self.gap(('3+ years of experience building and shipping web software in a fast team', True, 'missing')), '3+ years of experience')
+    def test_missing_before_partly(self): self.assertEqual(self.gap(('Writes well', True, 'partly'), ('Forklift', True, 'missing')), 'Forklift'); self.setUp(); self.assertEqual(self.gap(('Writes well', True, 'partly'), ('Forklift', False, 'missing')), 'Writes well')
+    def test_long_ones_end_at_a_word(self): t = self.gap(('Experience ' + 'with many different things ' * 9, True, 'missing')); self.assertLessEqual(len(t), 91); self.assertRegex(t, r'\w…$')
+    def test_nothing_missing(self): self.assertEqual(self.gap(), '')
+    def test_without_a_resume(self): self.many(90); a = self.app(); a.make(dict(job='j0')); self.assertEqual(a.list()['j0']['gap'], '')
+    def test_damaged(self):
+        self.many(90); a = self.app(); a.tick()
+        for bad in (None, 5, 'x', [1], [dict()], [dict(text=5)]): a.all['j0']['done']['match']['missing'] = bad; self.assertEqual(a.list()['j0']['gap'], '', bad)
+    def test_the_hunt_can_ask_what_was_told(self): self.many(90); a = self.app(); a.add(dict(job='j0', text='Maya Okonkwo ran Docker for class')); t = a.extra(); self.assertEqual(len(t), 1); self.assertIn('Docker', t[0]); self.assertNotIn('Okonkwo', t[0])
+for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(Best, _n, None)
 class EchoAI:
     """Not a real AI. Writes the facts it is given back as the resume, whatever the field. trouble(stage) may raise or return nonsense."""
     def __init__(self, trouble=None): self.sent, self.stages, self.trouble = [], [], trouble or (lambda k, a: a)

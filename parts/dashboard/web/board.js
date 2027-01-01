@@ -13,8 +13,9 @@ const STAGES = [['applied', 'Applied'], ['interview', 'Interview'], ['offer', 'O
 let T, H, D, X = {}, main, view, page, tab = 'auto', query = '', sort = 'fit', band = null, weak = false, range = 30, shown = 60, last = '', timer, clicked = null, later = new Set(), first = true;
 
 // What the numbers come from
-const open = () => H.jobs.filter(j => !j.hidden && !D.same[j.id]), fits = j => j.score == null || j.score >= 40 || j.mine, ready = j => j.resume?.status === 'ready', place = j => j.places[0] || (j.remote ? 'Remote' : ''), fresh = j => Date.now() / 1000 - (j.posted || j.found) < 2 * 86400;
-const worth = j => (j.score ?? 30) + (ready(j) ? 8 : 0) + (j.autofill ? 4 : 0) + (fresh(j) ? 4 : 0), queue = () => open().filter(j => j.apply && fits(j)).sort((a, b) => later.has(a.id) - later.has(b.id) || worth(b) - worth(a));
+const open = () => H.jobs.filter(j => !j.hidden && !D.same[j.id]), made = j => j.resume?.after ?? null, match = j => made(j) ?? j.score, fits = j => j.score == null || j.score >= 40 || made(j) >= 40 || j.mine, best = (a, b) => (made(b) != null) - (made(a) != null) || match(b) - match(a), // a finished resume says more than the first look
+  low = j => match(j) != null && match(j) < 60 && (made(j) != null ? j.resume.gap : j.gap) || '', ready = j => j.resume?.status === 'ready', place = j => j.places[0] || (j.remote ? 'Remote' : ''), fresh = j => Date.now() / 1000 - (j.posted || j.found) < 2 * 86400;
+const worth = j => (made(j) != null ? 1000 : 0) + (match(j) ?? 30) + (ready(j) ? 8 : 0) + (j.autofill ? 4 : 0) + (fresh(j) ? 4 : 0), queue = () => open().filter(j => j.apply && fits(j)).sort((a, b) => later.has(a.id) - later.has(b.id) || worth(b) - worth(a));
 const since = t => D.applied.filter(a => a.when * 1000 >= t).length, quiet = () => D.applied.filter(a => a.stage === 'applied' && Date.now() - a.when * 1000 > 21 * DAY);
 const get = (p, d) => call(p).catch(() => d);
 async function refresh() { [H, D] = await Promise.all([get('hunt/state', H || { jobs: [], settings: {}, counts: {}, added: [], profile: true, off: true }), get('dashboard/state', D || { applied: [], same: {}, goal: 5, name: '' })]); }
@@ -22,7 +23,7 @@ const api = async (p, b) => { const r = await call('dashboard/' + p, b); D = r; 
 
 // Pieces
 const pill = (t, i, c = '') => put(el('span', 'pill ' + c), i && icon(i), el('span', '', t));
-const fit = (j, size, width) => ring(j.score, 100, { size, width, text: j.score ?? '…', label: j.score == null ? 'Not compared with your profile yet' : `Fits you ${j.score} out of 100` });
+const fit = (j, size, width) => ring(match(j), 100, { size, width, text: match(j) ?? '…', label: match(j) == null ? 'Not compared with your profile yet' : made(j) != null ? `Your resume shows ${made(j)} out of 100 of what they ask for` : `First look: fits you ${j.score} out of 100` });
 const tile = (c, title, i, ...k) => { const e = el('section', 'tile ' + c); if (title) e.append(put(el('h2'), i && icon(i), title)); return put(e, ...k); };
 function count(e, to) { // counts up once, when the page opens
   if (calm() || !first || to < 2) { e.textContent = num(to); return e; } const t0 = performance.now(), f = t => { const p = Math.min(1, (t - t0) / 900); e.textContent = num(Math.round(to * (1 - (1 - p) ** 4))); if (p < 1) requestAnimationFrame(f); }; e.textContent = '0'; requestAnimationFrame(f); setTimeout(() => { e.textContent = num(to); }, 1100); return e;
@@ -32,7 +33,7 @@ const wrong = e => toast(e.message || 'Something went wrong. Try again.');
 const act = f => async (...a) => { try { await f(...a); } catch (e) { wrong(e); } };
 function choose(name, options, value, f) { const g = el('div', 'seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', name); for (const [v, t, n] of options) { const b = put(el('button'), t, n != null && el('span', 'n', num(n))); b.type = 'button'; b.setAttribute('aria-pressed', v === value); b.onclick = () => f(v); g.append(b); } return g; }
 function state(j) { // where the resume stands, as one small picture
-  const r = j.resume?.status; if (!H.tailor) return ''; return r === 'ready' ? pill('Resume ready', 'doc', 'good') : r === 'waiting' || r === 'working' ? pill('Writing resume', 'doc', 'busy') : r === 'failed' ? pill('Resume failed', 'alert', 'warn') : '';
+  const r = j.resume?.status; if (!H.tailor) return ''; return r === 'ready' ? pill('Resume ready', 'doc', 'good') : r === 'waiting' || r === 'working' ? pill('Writing resume', 'doc', 'busy') : r === 'failed' ? pill('Resume failed', 'alert', 'warn') : j.score != null ? pill('No resume yet', 'doc') : '';
 }
 function resume(j, c = '') {
   if (!H.tailor) return ''; const r = j.resume?.status, to = '/tailor?job=' + encodeURIComponent(j.id);
@@ -99,12 +100,13 @@ const today = () => [hello(), care(), box('bento', next(), week(), tile('daily',
 // Jobs
 function row(j) {
   const a = el('article', 'job'), t = el('button', 'open', j.title); t.type = 'button'; t.onclick = () => sheet(j); const meta = el('p', 'mute', [j.company, place(j)].filter(Boolean).join(' · ')), acts = box('acts'); a.dataset.id = j.id; if (D.same[j.id]) a.classList.add('done'); if (j.apply) acts.append(apply(j, 'small')); else acts.append(btn('Details', 'small', () => sheet(j)));
-  acts.append(only('hide', 'Hide ' + j.title, e => hide(j, e.currentTarget))); return put(a, mono(j.company), box('what', put(el('h3'), t), meta), box('pills', fresh(j) && pill(ago(j.posted || j.found), 'clock', 'new'), state(j)), fit(j, 50, 5), acts, D.same[j.id] && pill('Applied', 'check', 'good')); // everything keeps its size, so the rows below don't move
+  acts.append(only('hide', 'Hide ' + j.title, e => hide(j, e.currentTarget))); return put(a, mono(j.company), box('what', put(el('h3'), t), meta, low(j) && el('p', 'mute gap', 'Asks for ' + low(j))), box('pills', fresh(j) && pill(ago(j.posted || j.found), 'clock', 'new'), state(j)), fit(j, 50, 5), acts, D.same[j.id] && pill('Applied', 'check', 'good')); // everything keeps its size, so the rows below don't move
 }
 const rows = new Map(), kept = j => { const s = JSON.stringify([j, ago(j.posted || j.found), D.same[j.id]]), r = rows.get(j.id); if (r?.s === s) return r.n; const n = row(j); rows.set(j.id, { s, n }); return n; };
+const inside = (j, lo) => match(j) != null && match(j) >= lo && match(j) < (lo === 90 ? 101 : lo ? lo + 10 : 40);
 function spread(L) { // how many jobs fit how well; a bar shows only those
-  const B = [40, 50, 60, 70, 80, 90].map(lo => ({ lo, n: L.filter(j => j.score >= lo && (j.score < lo + 10 || lo === 90)).length })), top = Math.max(1, ...B.map(b => b.n)), g = box('spread'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Show only jobs that fit this well');
-  for (const b of B) { const e = el('button'), i = el('i'); e.type = 'button'; i.style.height = b.n ? Math.max(6, b.n / top * 100) + '%' : '3px'; e.append(el('span', 'n', b.n || ''), box('col', i), el('small', '', b.lo + '+')); e.disabled = !b.n; e.setAttribute('aria-pressed', band === b.lo); e.setAttribute('aria-label', `${b.n} job${s(b.n)} from ${b.lo} to ${b.lo === 90 ? 100 : b.lo + 9}`); e.onclick = () => { band = band === b.lo ? null : b.lo; list(); }; g.append(e); } return g;
+  const B = [0, 40, 50, 60, 70, 80, 90].map(lo => ({ lo, n: L.filter(j => inside(j, lo)).length })), top = Math.max(1, ...B.map(b => b.n)), g = box('spread'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Show only jobs that fit this well');
+  for (const b of B) { const e = el('button'), i = el('i'); e.type = 'button'; i.style.height = b.n ? Math.max(6, b.n / top * 100) + '%' : '3px'; e.append(el('span', 'n', b.n || ''), box('col', i), el('small', '', b.lo ? b.lo + '+' : '<40')); e.disabled = !b.n; e.setAttribute('aria-pressed', band === b.lo); e.setAttribute('aria-label', `${b.n} job${s(b.n)} from ${b.lo} to ${b.lo === 90 ? 100 : b.lo ? b.lo + 9 : 39}`); e.onclick = () => { band = band === b.lo ? null : b.lo; list(); }; g.append(e); } return g;
 }
 function jobs() {
   const i = el('input'), f = el('label', 'find'); i.type = 'search'; i.placeholder = 'Search'; i.value = query; i.setAttribute('aria-label', 'Search jobs'); i.oninput = () => { query = i.value; shown = 60; list(); }; f.append(icon('search'), i); const h = el('h1', '', 'Jobs'); h.id = 'title';
@@ -112,9 +114,9 @@ function jobs() {
 }
 function list() {
   const L = $('.list'); if (!L) return; const here = new Set([...L.children].map(c => c.dataset.id)), all = H.jobs.filter(j => !j.hidden && (!D.same[j.id] || here.has(j.id))), A = all.filter(j => j.autofill), B = all.filter(j => !j.autofill), W = query.toLowerCase().split(/\s+/).filter(Boolean), mine = tab === 'auto' ? A : B, good = j => fits(j), n = x => x.filter(j => good(j) && !D.same[j.id]).length; // one that was just applied to stays in its place, so nothing moves under the pointer
-  $('.tabs').replaceChildren(choose('How you apply', [['auto', AUTO, n(A)], ['hand', HAND, n(B)]], tab, v => { tab = v; band = null; shown = 60; list(); })); $('.order').replaceChildren(choose('Order', [['fit', 'Best fit'], ['new', 'Newest']], sort, v => { sort = v; list(); }));
-  const G = mine.filter(good); $('.fits .here').replaceChildren(spread(G.filter(j => !D.same[j.id]))); $('.fits').hidden = !G.some(j => j.score != null);
-  const has = j => W.every(w => `${j.title} ${j.company} ${j.places.join(' ')} ${j.remote ? 'remote' : ''}`.toLowerCase().includes(w)), hit = G.filter(j => has(j) && (band == null || j.score >= band && (j.score < band + 10 || band === 90))), bad = mine.filter(j => !good(j) && has(j)); if (sort === 'new') hit.sort((a, b) => (b.posted || b.found) - (a.posted || a.found));
+  $('.tabs').replaceChildren(choose('How you apply', [['auto', AUTO, n(A)], ['hand', HAND, n(B)]], tab, v => { tab = v; band = null; shown = 60; list(); })); $('.order').replaceChildren(choose('Order', [['fit', 'Best match'], ['new', 'Newest']], sort, v => { sort = v; list(); }));
+  const G = mine.filter(good); $('.fits .here').replaceChildren(spread(G.filter(j => !D.same[j.id]))); $('.fits').hidden = !G.some(j => match(j) != null);
+  const has = j => W.every(w => `${j.title} ${j.company} ${j.places.join(' ')} ${j.remote ? 'remote' : ''}`.toLowerCase().includes(w)), hit = G.filter(j => has(j) && (band == null || inside(j, band))), bad = mine.filter(j => !good(j) && has(j)); hit.sort(best); if (sort === 'new') hit.sort((a, b) => (b.posted || b.found) - (a.posted || a.found));
   const N = hit.slice(0, shown).map(kept), sure = new Set(N); for (const c of [...L.children]) if (!sure.has(c)) c.remove(); N.forEach((n, i) => { if (L.children[i] !== n) L.insertBefore(n, L.children[i] || null); }); // rows that didn't change are never touched, so a click on one always counts
   if (hit.length > shown) L.append(btn(`Show ${Math.min(60, hit.length - shown)} more`, '', () => { shown += 60; list(); }));
   if (!hit.length) L.append(box('nothing', el('p', '', W.length || band != null ? 'No jobs match that.' : H.now ? 'Jobs appear here as they’re found.' : 'Nothing here yet.'), W.length || band != null ? btn('Show all', 'small', () => { query = ''; band = null; $('.find input').value = ''; list(); }) : link('Look for more roles', 'small', '/profile#search.roles', 'plus')));
@@ -124,7 +126,7 @@ function sheet(j) { // everything about one job
   $('dialog.sheet')?.remove(); const d = el('dialog', 'sheet'), r = j.resume, shut = only('x', 'Close', () => d.close(), 'shut'), h = el('h2', 'big', j.title); h.id = 'sheet'; d.setAttribute('aria-labelledby', 'sheet');
   const say = (i, c, t) => t && box('say ' + c, icon(i), el('p', '', t)), bar = (t, v, c) => { const w = box('cmp ' + c), k = el('div', 'track'), i = el('i'); i.style.transform = `scaleX(${v / 100})`; k.append(i); return put(w, el('span', '', t), el('b', '', v), k); };
   put(d, shut, box('who', mono(j.company, 'huge'), box('', el('p', 'mute', j.company), h)), box('pills', ...j.places.slice(0, 4).map(p => pill(p, 'pin')), j.places.length > 4 && pill(`${j.places.length - 4} more`, 'pin'), !j.places.length && j.remote && pill('Remote', 'pin'), pill((j.posted ? 'Posted ' : 'Found ') + ago(j.posted || j.found), 'clock'), pill(j.autofill ? AUTO : HAND, j.autofill ? 'puzzle' : 'user')),
-    box('match', fit(j, 96, 10), box('', el('b', '', j.score == null ? 'Not compared yet' : j.score >= 80 ? 'Strong fit' : j.score >= 60 ? 'Good fit' : j.score >= 40 ? 'A stretch' : 'Weak fit'), say('check', 'yes', j.why), say('dot', 'no', j.gap && 'Not on your profile: ' + j.gap))),
+    box('match', fit(j, 96, 10), box('', el('b', '', match(j) == null ? 'Not compared yet' : match(j) >= 80 ? 'Strong fit' : match(j) >= 60 ? 'Good fit' : match(j) >= 40 ? 'A stretch' : 'Weak fit'), say('check', 'yes', j.why), say('dot', 'no', made(j) != null ? j.resume.gap && 'Asks for ' + j.resume.gap : j.gap && 'Not on your profile: ' + j.gap))),
     j.unknown && say('alert', 'warn', `This is on ${j.unknown}. Make sure it’s really the company’s website, and never pay to apply.`), r?.status === 'ready' && r.after != null && box('compare', el('h3', '', 'Your resume for this job'), r.before != null && bar('Before', r.before, ''), bar('Tailored', r.after, 'now')),
     box('acts', j.apply && apply(j, 'big'), resume(j, 'big')), box('minor', D.same[j.id] ? pill('Applied', 'check', 'good') : btn('I applied', 'plain', () => did(j), 'check'), j.url && link(j.via ? 'View on ' + j.via : 'Posting', 'plain', j.url, 'open', true), btn('Hide', 'plain', () => hide(j), 'hide')));
   d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); document.body.append(d); d.showModal();

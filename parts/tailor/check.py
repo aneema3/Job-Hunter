@@ -103,7 +103,8 @@ def problem(text, facts, bold=False):
             if name and not spelled and (len(w) > 1 or w not in 'AI') and not (first and n == 0 and w[1:] == w[1:].lower() and not re.search(r'\d', w)) and not any(x in known for x in map(stem, MAKERS.get(w.casefold(), '').split())): return w
     return ''
 
-BARE = re.compile(r'Has experience with ') # a quick yes. It allows a word, and is no line of a resume itself
+def named(term, L): return any(W.words(term) and f' {W.words(term)} ' in f' {W.words(t)} ' for t in L)
+BARE = re.compile(r'Has experience with (.+?)(?:, used in .*|, from classes.*|: .*)?$') # a quick yes. It allows a word, and is no line of a resume itself
 # The whole check
 def check(ask, content, start, contact, letter=False):
     bold = not letter; c = copy.deepcopy(content); T = {f['id']: f['text'] for f in start['facts']}; keep = F.known(start); hide = lambda t: F.hide(t, contact, keep); today = datetime.date.today().strftime('%B %Y'); L = []
@@ -138,7 +139,8 @@ def check(ask, content, start, contact, letter=False):
     for x in bad: # a corrected line that says nothing the lines around it don't say already is one too many
         if bold and x['e'] and not x['why'] and x['q']['text'] != x['was']:
             a, rest = sense(x['q']['text']), set().union(*[sense(y['q']['text']) for y in L if y['e'] is x['e'] and y is not x and not y['why']])
-            if len(a & rest) >= .7 * len(a): x['why'] = 'says again what another line says'
+            bare = [m.group(1) for i in x['q']['facts'] for m in [BARE.match(T.get(i, ''))] if m]; others = [y['q']['text'] for y in L if y['e'] is x['e'] and y is not x and not y['why']]
+            if len(a & rest) >= .7 * len(a) or any(named(t, others) for t in bare): x['why'] = 'says again what another line says'
     changes = []
     for i, x in enumerate(bad): 
         if not x['why']: changes.append(dict(was=x['was'], now=x['q']['text'], why=first[i], how='reworded'))

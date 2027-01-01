@@ -47,6 +47,14 @@ class Scanning(unittest.TestCase):
         boards['acme'] = [J(1)]; h = hunt(); h.run(); self.assertEqual((h.view()['tailor'], h.view()['jobs'][0]['resume']), (False, None)); one = dict(status='ready', before=60, after=70); server.OFFERS['tailor.list'] = lambda: {'greenhouse:acme:1': one}
         try: self.assertEqual((h.view()['tailor'], h.view()['jobs'][0]['resume']), (True, one)); server.OFFERS['tailor.list'] = lambda: 1 / 0; self.assertFalse(h.view()['tailor'])
         finally: del server.OFFERS['tailor.list']
+    def test_what_the_person_told_later_counts(self):
+        boards['acme'] = [J(1)]; h = hunt(); server.OFFERS['tailor.told'] = lambda: ['Has experience with Docker', 'x' * 20000]
+        try: h.run(); self.assertIn('Has experience with Docker', sent[0]); self.assertIn('\nPOSTING 1', sent[0]); self.assertLess(len(sent[0]), 16000)
+        finally: del server.OFFERS['tailor.told']
+        for broken in (lambda: 1 / 0, lambda: None, lambda: [5]):
+            boards['acme'] = [J(1)]; h = hunt(); server.OFFERS['tailor.told'] = broken
+            try: h.run(); self.assertEqual(h.view()['jobs'][0]['score'], 80)
+            finally: del server.OFFERS['tailor.told']
     def test_needs_a_profile(self): h = hunt(); os.remove(places.SHARED + '/profile.json'); self.assertRaises(ValueError, h.begin, {}); self.assertFalse(h.set['on'])
 class Pace(unittest.TestCase):
     """The remote job sites say how often they may be asked."""

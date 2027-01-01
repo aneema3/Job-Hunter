@@ -19,7 +19,7 @@
 | 5.15 Quick questions (extends 5.6) | **done** |
 | 5.16 Resumes follow the answers (extends 5.13) | **done** |
 | 5.17 Second try for low ones (extends 5.9) | **tried, taken out** |
-| 5.18 Best jobs first | next |
+| 5.18 Best jobs first | **done** |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -581,3 +581,50 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 | Warehouse | no score: nothing in it a resume can prove | |
 
 One of four scored ones rose, by one requirement, and none reached 70. The first round already says what the facts allow; what is missing then is missing in the facts. That would cost over half again as many requests for each low resume, so it isn't in Job Hunter. What does raise low ones is the answers (5.15, 5.16).
+
+## 5.18 Best jobs first (`part.py`, `parts/hunt/part.py`, `parts/dashboard/web/board.js`)
+**What the person sees:** Jobs and Today start with the job whose finished resume matches best. A job's number is that match. Jobs without a resume come after them, in the order of the hunt's first look, and say "No resume yet". Under 60 a job says in one line what it asks for that the resume doesn't show, such as "Asks for 5+ years of experience".
+
+**Rules**
+- The two numbers measure different things, so they are never mixed in one order.
+- No job disappears because its resume scores low; a bar for under 40 shows those. One the first look called weak comes back into the list when its resume reaches 40.
+- Nothing is called a chance or a guarantee.
+- The first look at new jobs now also knows what the person told here (`tailor.told`), with name and contact details hidden. Earlier first looks aren't repeated; the finished resume replaces them anyway.
+
+**Tests:** `Best` (8), one in `tests/test_hunt.py`, and `best` in `tests/pages.mjs`. All but the ones about what may not happen failed before the code. 4 deliberate breaks, all caught. The `today` and `jobs` browser tests now switch automatic writing off, because they test the order without resumes. No live AI requests.
+
+## Final round for 5.14 to 5.18 (1 January 2027)
+**Measured live** (Claude Code, one run each) on 10 real public postings with 5 made-up people. What each person truly has was written down before the questions of this round were made, and code matched it to the 20 questions each of them got. They said yes to 1 to 4 of 20.
+
+| Posting | Own resume | After 5.13 | After the answers |
+|---|---|---|---|
+| Software intern (Figma) | 38 | 70 | 57 |
+| Software intern (Stripe) | 40 | 47 | 60 |
+| Marketing and CRM intern (Airbnb) | 21 | 32 | 59 |
+| Internal communications intern (Robinhood) | 39 | 77 | 80 |
+| Finance associate (Brex) | 26 | 35 | 49 |
+| Corporate finance intern (Robinhood) | 18 | 22 | 43 |
+| Fraud operations associate (Stripe) | 25 | 40 | 42 |
+| Medical assistant (One Medical) | 31 | 43 | 46 |
+| Certified medical assistant (One Medical) | 25 | 42 | 43 |
+| Warehouse (HelloFresh) | no score | no score | no score |
+| **Average of 9** | **29** | **45** | **53** |
+| **70 or more** | 0 | 2 | 1 |
+
+- The answers add 8 points on average. **The aim of 70 is not reached for most postings.** What is still missing are things these people don't have: years, licenses, tools, work of that kind.
+- Two runs of the same resume differ. Figma fell from 70 to 57 although the answers added three search words: one requirement went from shown to partly, and the word "algorithms" wasn't used this time. So single numbers are rough; the average says more.
+- The second try (5.17) brought one of four up by 7 points and isn't in Job Hunter.
+- The marking itself was not changed to reach better numbers.
+
+**Trying to get something invented past the check, live:** 11 false lines and a false summary built on bare yeses (servers in production, a workshop, an award-like claim, a capstone project, administering Salesforce). None got through: 7 lines and the summary came back saying only what was told, 4 went. Found and fixed test-first: corrected lines could say "used Docker" several times in one place; now one names it.
+
+**Start to end in a real browser:** `whole way` in `tests/pages.mjs`, with a usage limit, an answer that can't be saved, no internet while rewriting, and an AI that lies every time.
+
+**AI requests:** 68 live ones in this loop, of at most 80. One resume still takes about 5, or 7 with the cover letter. Answers cost none; each resume they help is written once more.
+
+**Everything in 5.14 to 5.18**
+- [x] 5.14 What jobs keep asking for, counted from finished resumes without AI
+- [x] 5.15 Up to 20 quick questions, Yes or No, changeable in Settings; a yes proves only the thing itself
+- [x] 5.16 One press rewrites every resume the answers help; taking a yes back rewrites the ones that used it
+- [x] 5.17 Tried, measured, taken out
+- [x] 5.18 Best finished resumes first, with one line why a match is low

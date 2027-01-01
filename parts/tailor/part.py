@@ -247,6 +247,10 @@ class Tailor:
         fixed = {f['now'] for f in fixes if f['how'] == 'reworded'}; right = lambda q: q['text'] not in fixed or bool(ME.search(q['text'])) != any(k in C for k in q['facts']) # a corrected sentence about the person still says I
         out = [[{'text': q['text'] + ('' if q['text'][-1:] in '.!?' else '.'), 'from': [T[k] for k in q['facts'] if k in T]} for q in e['points'] if re.fullmatch(r'Q\d+', q['id']) and q['text'] not in raw and right(q)] for e in d['projects']]; out = [x for x in out if x]; return out, total - sum(map(len, out))
 
+    def extra(self):
+        """What the person told here and not in their profile, without name and contact details. For the first look at a job."""
+        return [self.hide(t) for t, _, _ in self.told()]
+
     # what the page shows
     def status(self, i):
         if self.now and self.now['id'] == i: return 'working'
@@ -254,7 +258,7 @@ class Tailor:
         if i in self.queue and not r.get('problem'): return 'waiting'
         return 'ready' if r.get('done') else 'failed' if r.get('problem') else 'none'
     def later(self, i): return i in self.queue and self.status(i) != 'waiting'
-    def list(self): return {i: dict(status='waiting' if self.later(i) and self.status(i) == 'failed' else self.status(i), **((((x or {}).get('done') or {}).get('match') or {}).get('score') or dict(before=None, after=None))) for i in {*self.all, *self.queue} for x in [self.all.get(i)]}
+    def list(self): return {i: dict(status='waiting' if self.later(i) and self.status(i) == 'failed' else self.status(i), **((((x or {}).get('done') or {}).get('match') or {}).get('score') or dict(before=None, after=None)), gap=lacks(x)) for i in {*self.all, *self.queue} for x in [self.all.get(i)]}
     def view(self, b):
         i = b.get('job')
         if not i: return dict(auto=dict(on=self.state['on'], left=len(self.left()), wait=self.state['wait'] if self.clock() < self.state['pause'] else None), all=[dict(id=k, title=x['job']['title'], company=x['job']['company'], made=(x.get('done') or {}).get('made'), **self.list()[k]) for k, x in sorted(self.all.items(), key=lambda x: -((x[1].get('done') or {}).get('made') or 0))])
@@ -266,6 +270,12 @@ class Tailor:
         return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
                     sheet=sheet(d, mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
 def points(c): return [q for q in [c.get('summary')] + [q for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points']] + list(c.get('extras') or []) if q]
+SPAN = re.compile(r'(?i)^(?:at least |a minimum of |minimum (?:of )?)?\d+\s*(?:\+|plus|or more|(?:-|–|to)\s*\d+)?\s*(?:years|yrs)\b(?:[’\']? (?:of )?(?:[\w-]+ )?experience)?')
+def lacks(r):
+    """The most important thing the finished resume doesn't show, in a few words."""
+    L = (((r or {}).get('done') or {}).get('match') or {}).get('missing'); L = [x for x in L if isinstance(x, dict) and isinstance(x.get('text'), str) and x['text'].strip()] if isinstance(L, list) else []
+    if not L: return ''
+    t = F.tidy(min(L, key=lambda x: (not x.get('must'), x.get('mark') != 'missing'))['text']).rstrip('.'); y = SPAN.match(t); t = y.group() if y else t; return t if len(t) <= 90 else re.sub(r'\W*\s\S*$', '', t[:90]) + '…'
 ME = re.compile(r'(?i)\b(I|my|me|mine|myself)\b')
 def posting(j): L = [x for x in (F.tidy(x) for x in re.split(r'\n+', str(j.get('text') or ''))) if len(x) > 3]; return {f'C{n}': x[:400] for n, x in enumerate(L[:120], 1)}
 def spots(c, T):
@@ -308,5 +318,5 @@ def sheet(d, c):
 
 def start(part):
     t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)
-    part.route('POST', 'edit', t.edit); part.route('POST', 'undo', t.undo); part.route('POST', 'compare', t.compare); part.offer('ground', t.ground); part.offer('prove', t.prove); part.offer('hide', t.hide); part.offer('auto', t.automatic)
+    part.route('POST', 'edit', t.edit); part.route('POST', 'undo', t.undo); part.route('POST', 'compare', t.compare); part.offer('ground', t.ground); part.offer('prove', t.prove); part.offer('hide', t.hide); part.offer('auto', t.automatic); part.offer('told', t.extra)
     threading.Thread(target=t.loop, daemon=True).start()

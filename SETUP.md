@@ -22,7 +22,7 @@ You can stop at any point. Open **START HERE** or your bookmark again, and it ta
 
 ## Resumes
 **Write resumes by themselves** is a switch in **Settings**.
-- **On:** every new job gets a resume and a cover letter, whatever its match. This uses about 7 requests of your AI plan for each job. After an update that writes better resumes, jobs you haven’t applied to get theirs written again. What you already sent stays as it was. At a usage limit it waits and goes on by itself.
+- **On:** every new job gets a resume and a cover letter, whatever its match. This uses about 7 requests of your AI plan for each job. After an update that writes better resumes, jobs you haven’t applied to get theirs written again. So do the ones your answers to the quick questions help. What you already sent stays as it was. At a usage limit it waits and goes on by itself.
 - **Off:** nothing is made until you click **Write my resume** on a job.
 
 After a minute or two you see the resume on the right and the reasons on the left. **Read it before you apply:** it is written boldly, with points and sections you didn’t write yourself. Be ready to talk about every line, and change what doesn’t fit you. If something is missing that you really have, click **I have this** and say what you did. When jobs keep asking for the same things, **Today** shows a few quick questions: answer Yes or No. When you press **Done**, the resumes it can help are written again by themselves. Ones you already sent stay as they were. Change your answers in **Settings**.
