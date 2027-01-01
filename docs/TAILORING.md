@@ -22,8 +22,8 @@
 | 5.18 Best jobs first | **done** |
 | 5.19 Your stories | **done** |
 | 5.20 A plan for each job (revises 5.3) | **done** |
-| 5.21 Points built from the plan (revises 5.9) | next |
-| 5.22 The five-second look (revises 5.11) | |
+| 5.21 Points built from the plan (revises 5.9) | **done** |
+| 5.22 The five-second look (revises 5.11) | next |
 | 5.23 The recruiter test | |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
@@ -675,3 +675,30 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 **Live** (4 postings, 10 requests, people with stories): every proof rested on facts and matched the job. Fraud operations: "Catches forged checks and shares the warning signs with teammates". The separate planning request was not built, because these were good enough.
 
 **Weak:** a bare yes can still become an empty line, such as "Used AI in the stock pitch". 5.21 looks at it.
+
+## 5.21 Points built from the plan (`writer.py`)
+**What changed in the instructions:** a point starts from the employer's need, then says what was made and for whom, how, and what it changed or how big it was. The person's decisions, problems solved and numbers come before everything else. Only where the facts are thin is a point still built from what such work normally involves (the old rule for everyone).
+
+**What code now guarantees**
+- At most 4 points for a job or project when there are more than two of them.
+- A short line that opens with "Used", "Worked on", "Communicated" and the like, without a number, goes when two others stay, unless it carries a proof or is the only place for a search word.
+- A skill from the person's own list that the employer asks for is never left out.
+- At most 6 general skills (was 8), and none that a point already says.
+
+**Tests:** `Strong` (12). 6 of the first 9 failed before the code, the others say what may not happen. 8 deliberate breaks, all caught. Three older tests were changed: one asked for the old rule, two used "Tested and debugged pages" as a good line.
+
+**Live, blind comparison with the 1.1.0 resume** (a recruiter's role, no labels, both orders, 41 requests in this part):
+
+| Person, posting | Stories | Both orders |
+|---|---|---|
+| Software intern (Stripe) | yes | new, new |
+| Marketing and CRM intern (Airbnb) | yes | new, new |
+| Fraud operations (Stripe) | yes | new, new |
+| Medical assistant (One Medical) | yes | new, new |
+| Software intern (Figma) | yes | new, new |
+| Internal communications (Robinhood) | no | tie, new |
+| Corporate finance (Robinhood) | no | tie, tie |
+
+- **Without stories there is hardly any gain.** The first version even lost one and cost 11 points of match; that is why thin facts keep the older rule. Match afterwards: 77 to 75, 22 to 22. With stories, Figma went from 70 to 68.
+- The judge often called the skills list keyword stuffing. Hence the lower limit. The list stays, because employers' software searches it.
+- The prompts were changed after seeing some of these postings, so the final round has to use others as well.
