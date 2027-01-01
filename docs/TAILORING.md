@@ -24,7 +24,7 @@
 | 5.20 A plan for each job (revises 5.3) | **done** |
 | 5.21 Points built from the plan (revises 5.9) | **done** |
 | 5.22 The five-second look (revises 5.11) | **done** |
-| 5.23 The recruiter test | next |
+| 5.23 The recruiter test | tried, not built |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -719,3 +719,50 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 **Live** (3 postings, 6 requests): all headlines and project lines held up, every resume stayed on one page. Looked at as pictures.
 
 **Weak:** the AI sometimes bolds soft words, such as "clear, quick brief".
+
+## 5.23 The recruiter test: tried, not built
+**The idea:** a separate request sees only the top third and says whether it would read on; if not, the top is written once more.
+
+**What was measured first** (10 postings, 10 requests): it would read on for 8 of 10. The two it put aside lack experience, not wording ("The missing two years can't be fixed by wording"). So at most 2 of 10 resumes could gain, where 8 were asked for, and every resume would cost one more request. Not built, so there is no code to take out and no test for it.
+
+## Final round for 5.19 to 5.23 (1 January 2027)
+**Blind comparison** with the 1.1.0 resume of the same made-up person: no labels, both orders, an AI in the role of a recruiter, each resume written with the finished code.
+
+| Posting | Stories | Who would you call (two orders) | Match, 1.1.0 | Match, now |
+|---|---|---|---|---|
+| Software intern (Stripe) | yes | new, new | 47 | 58 |
+| Fraud operations (Stripe) | yes | new, new | 40 | 38 |
+| Marketing and CRM intern (Airbnb) | yes | new, new | 32 | 57 |
+| Software intern (Figma) | yes | new, new | 70 | 70 |
+| Medical assistant (One Medical) | yes | new, new | 43 | 59 |
+| Finance associate (Brex) | yes | new, new | 35 | 45 |
+| Certified medical assistant (One Medical) | yes | new, new | 42 | 45 |
+| Corporate finance intern (Robinhood) | no | tie, tie | 22 | 22 (5.21) |
+| Internal communications (Robinhood) | no | tie, new | 77 | 75 (5.21) |
+| Warehouse (HelloFresh) | no | new, new | no score | no score |
+| **Together** | | **8 wins, 1 slight edge, 1 tie, 0 losses** | **44** (the 7 with stories) | **53** |
+
+**How far this can be trusted**
+- The judge is the same kind of AI that wrote the resumes, not a real recruiter.
+- The new resumes of the first seven had stories and the quick answers, the old ones had neither. Most of the gain comes from that. Without stories it is small.
+- The instructions were changed after seeing seven of these postings. Brex, the second One Medical one and HelloFresh were not used for that; the new one won all three.
+- The stories were written by the same hand that built this, as good answers. Short or vague answers will give less.
+- Most scores stay under 70: years, licenses and tools the person doesn't have.
+
+**Trying to get something invented past it, live:** a story with orders in it and a Google job, one that boasts of millions of users, one that vaguely "managed the whole thing": nothing of them reached the resume or the plan. 8 planted headlines stopped by code, a subtle one and two project lines by the AI check.
+
+**Start to end in a real browser:** `whole way`, now also with a story told without internet, an AI that lies in the headline, the project line and the plan, and the finished PDF and Word files.
+
+**AI requests:** still about 5 for a resume, 7 with the letter, plus one for the questions of all jobs and projects together. 118 live ones in this loop, of at most 120.
+
+**Still weak**
+- The skills list reads as a pile of keywords to the judge. It stays, because employers' software searches it.
+- "Supported a team of 3 doctors who relied on this work": an answer to "who relied on it" sometimes becomes a line of its own.
+- A quick yes with nothing behind it still shows now and then ("Brings experience with email campaigns").
+
+**Everything in 5.19 to 5.23**
+- [x] 5.19 A short interview about each job and project, one question at a time; answers are facts, word for word
+- [x] 5.20 A plan for each job in the same request: the need, up to three proofs, the one thing to remember
+- [x] 5.21 Points built from the need; hollow lines go; the person's own skills the employer asks for always stay
+- [x] 5.22 A headline, a line for each project, words in bold, on the page, in the PDF and in Word
+- [x] 5.23 Measured, not built
