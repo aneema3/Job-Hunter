@@ -61,6 +61,10 @@ def fact(a):
     """What a yes says, in one line. Nothing more than the person tapped and typed."""
     t = a['term'] if a['kind'] == 'line' or PAPER.search(a['term']) else 'Has experience with ' + a['term']; return t + (', from classes' if a['about'] == CLASS else ', used in ' + a['about'] if a['about'] else '') + (': ' + a['words'] if a['words'] else '')
 CLASS = '*class'
+def helps(text, term, match):
+    """Could this new fact make this finished resume fit better? term: what a quick yes was about."""
+    told = set(plain(text)); all_in = lambda k: bool(k) and set(k.split()) <= told; j = read(dict(id='', rows=match.get('rows'), words=match.get('words')))
+    return any(not w['after'] and all_in(key(w['term'])) for w in j['words']) or any(r['after'] != 'shown' and r['kind'] not in ('trait', 'eligibility') and (all_in(key(core(PLUS.sub('', r['text'])))) or bool(term) and M.has(r['text'], term)) for r in j['rows'])
 def saved(x):
     """The answers file, without anything damaged. -> answers {key: {term, kind, yes, about, words, when}}, keys the card was closed on"""
     x = x if isinstance(x, dict) else {}; A = x.get('answers'); shut = x.get('shut'); good = lambda a: isinstance(a, dict) and all(isinstance(a.get(k), str) for k in ('term', 'kind', 'about', 'words')) and a['term'].strip() and type(a.get('yes')) is bool and isinstance(a.get('when'), (int, float))

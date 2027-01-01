@@ -6,6 +6,7 @@ def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.p
 B, Q = _load('brief'), _load('asks'); M = Q.M; K = M.K; W, F = K.W, K.F
 SHOWN = ('name', 'email', 'phone', 'city', 'state', 'linkedin', 'github', 'website') # what a resume shows; the street stays out
 
+QUIET = 600 # seconds without another answer before the resumes follow, when Done wasn't pressed
 MOST = 20 # questions at once
 TRIES = 3 # how often a failing job is tried
 PAUSE = dict(limit=3600, offline=300, signin=600, setup=600, missing=600) # the AI itself is unavailable: everything waits this long, unless it says when
@@ -16,8 +17,9 @@ class Tailor:
         try: self.added = places.read(self.file, [])
         except ValueError: self.added = []
         self.answers_file = os.path.join(part.data(), 'answers.json')
-        try: self.answers, self.shut = Q.saved(places.read(self.answers_file, {}))
-        except ValueError: self.answers, self.shut = {}, []
+        try: x = places.read(self.answers_file, {}); self.answers, self.shut = Q.saved(x); t = x.get('open') if isinstance(x, dict) else 0
+        except ValueError: self.answers, self.shut, t = {}, [], 0
+        self.open = t if type(t) in (int, float) and t < time.time() + 86400 else 0; self.news = 0 # when they last answered something and didn't press Done; how often what they told changed
         self.state = dict(on=True, queue=[], tried={}, pause=0, wait=None)
         try: old = places.read(self.auto_file, {})
         except ValueError: old = {}
@@ -35,7 +37,8 @@ class Tailor:
     def job(self, i):
         """The job as it is now, or as it was when it closed."""
         j = next((j for j in self.part.read('jobs') or [] if j['id'] == i), None); return (j, True) if j else ((self.all.get(i) or {}).get('job'), False)
-    def start(self, profile, job, added=None): return F.make(profile, job, self.added + [dict(text=Q.fact(a), about=a['about']) for a in self.answers.values() if a['yes']] if added is None else added)
+    def told(self): return [(x['text'], x['about'], '') for x in self.added] + [(Q.fact(a), a['about'], a['term']) for a in self.answers.values() if a['yes']]
+    def start(self, profile, job, added=None): return F.make(profile, job, [dict(text=t, about=w) for t, w, _ in self.told()] if added is None else added)
     def places(self): p = self.part.read('profile'); o = F.make(p, {})['original'] if p else dict(work=[], projects=[]); return [n for n in [F.joined(e['title'], e['org']) for e in o['work']] + [e['name'] for e in o['projects']] if n]
 
     # making one
@@ -76,11 +79,27 @@ class Tailor:
     def older(self, i):
         """Written by earlier rules, and not sent yet. What was sent stays as it was."""
         d = (self.all.get(i) or {}).get('done'); return bool(d) and d.get('rules') != W.RULES and not self.sent(i)
+    def follows(self, i, told=None):
+        """Whether what the person told since this resume was written could make it fit better, or took away something it says. What was sent stays."""
+        d = (self.all.get(i) or {}).get('done') or {}; f = d.get('facts')
+        if not isinstance(f, dict) or not d.get('match') or self.sent(i): return False
+        now = {t: term for t, _, term in (self.told() if told is None else told)}; was = {t: k for k, t in f.items() if k[:1] == 'A'}
+        if any(Q.helps(t, term, d['match']) for t, term in now.items() if t not in was): return True
+        gone = {k: t for t, k in was.items() if t not in now}
+        if not gone: return False
+        c = d['content']; cited = {k for q in points(c) for k in q.get('facts') or []}; rest = '\n'.join([t for k, t in f.items() if k not in gone] + list(now)); own = [x for g in c['skills'] for x in g['items']] + [q['text'] for q in points(c)]
+        return bool(cited & set(gone)) or any(M.has(t, x) and not M.has(rest, x) for t in gone.values() for x in own)
+    def following(self): T = self.told(); return [j['id'] for j in self.part.read('jobs') or [] if not j.get('hidden') and self.follows(j['id'], T)]
+    def changed(self, done=False):
+        """The person told something new. Resumes follow once they are done, or after ten quiet minutes."""
+        with self.lock:
+            self.news += 1; self.open = 0 if done else self.clock(); self.hold(); self.state['tried'] = {i: x for i, x in self.state['tried'].items() if not ((self.all.get(i) or {}).get('done') or {}).get('match')}; self.keep()
+        self.wake.set()
     def left(self):
         """Every job in the list that still needs a resume or a stronger one: first those without any, then best match first. The switch is all or nothing."""
         if not self.state['on'] or not self.part.read('profile'): return []
-        has = lambda i: bool(((self.all.get(i) or {}).get('done') or {}).get('match'))
-        return [j['id'] for j in sorted(self.part.read('jobs') or [], key=lambda j: (has(j['id']), -(j.get('score') or 0))) if not j.get('hidden') and (not has(j['id']) or self.older(j['id'])) and self.state['tried'].get(j['id'], (0, 0))[0] < TRIES]
+        T = self.told(); calm = self.clock() - self.open >= QUIET; has = lambda i: bool(((self.all.get(i) or {}).get('done') or {}).get('match'))
+        return [j['id'] for j in sorted(self.part.read('jobs') or [], key=lambda j: (has(j['id']), -(j.get('score') or 0))) if not j.get('hidden') and (not has(j['id']) or self.older(j['id']) or calm and self.follows(j['id'], T)) and self.state['tried'].get(j['id'], (0, 0))[0] < TRIES]
     def pick(self):
         t = self.clock(); return None if t < self.state['pause'] else next((i for i in self.left() for n, last in [self.state['tried'].get(i, (0, 0))] if not n or t - last >= 3600), None)
     def automatic(self): return self.state['on']
@@ -90,11 +109,11 @@ class Tailor:
             with self.lock:
                 i = None if self.now or self.queue else self.pick()
                 if not i: return
-                self.now = dict(id=i, step=0, asked=False)
+                self.now = dict(id=i, step=0, asked=False); news = self.news
                 self.keep()
             if self.run(i): continue
             p = (self.all.get(i) or {}).get('problem')
-            if p or i in self.left(): # also when it says it worked but still needs one, so it can't go on forever
+            if p or i in self.left() and news == self.news: # also when it says it worked but still needs one, so it can't go on forever
                 self.state['tried'][i] = (TRIES if p and p['kind'] in ('thin', 'empty') else self.state['tried'].get(i, (0, 0))[0] + 1, self.clock())
             else: self.state['tried'].pop(i, None)
             self.keep()
@@ -111,7 +130,7 @@ class Tailor:
             if not p: r['problem'] = dict(message='Finish your profile first.', kind='profile', until=None); return
             c = p.get('contact') or {}; step(1)
             if (r.get('brief') or {}).get('key') != B.key(j): r['brief'] = B.make(ask, j); self.save(r)
-            up = self.older(i) and not r.get('recheck'); again = r.get('again') or up and (r.get('draft') or {}).get('rules') != W.RULES; s = self.start(p, j); key = f"{s['key']} {s['pages']} {r['brief']['key']}"; done = r.get('done')
+            by_itself = (self.now or {}).get('asked') is False; up = self.older(i) and not r.get('recheck'); again = r.get('again') or up and (r.get('draft') or {}).get('rules') != W.RULES; s = self.start(p, j); key = f"{s['key']} {s['pages']} {r['brief']['key']}"; done = r.get('done')
             if not again and not up and done and done['key'] == key and done['match'] and not r.get('recheck'): return
             if again or not (r.get('draft') or {}).get('key') == key:
                 step(2); d = W.write(ask, r['brief'], s, c); step(3); d, fixes = K.check(ask, d, s, c)
@@ -119,7 +138,7 @@ class Tailor:
             step(4); same = done if done and done['content'] == r['draft']['content'] and done['key'] == key else None; m, seen = (same or {}).get('match'), (same or {}).get('seen', '') # an older explanation stays until there is a new one
             try: now = said(r); m, seen = M.make(ask, r['brief'], s, mine(r, 'draft')[0], c, r['draft']['fixes']), now; r.pop('recheck', None)
             finally:
-                if up and self.sent(i): r['draft'] = {k: v for k, v in done.items() if k not in ('match', 'seen', 'made')} # applied in the meantime: what was sent stays
+                if done and (up or by_itself) and self.sent(i): r['draft'] = {k: v for k, v in done.items() if k not in ('match', 'seen', 'made')} # applied in the meantime: what was sent stays
                 else: r['done'] = {**r['draft'], 'match': m, 'seen': seen, 'made': same['made'] if same else time.time()} # the resume doesn't depend on its explanation
         except self.part.Unavailable as e: r['problem'] = dict(message=str(e), kind=e.kind, until=e.until)
         except (B.Trouble, W.Trouble, M.Trouble) as e: r['problem'] = dict(message=str(e), kind=e.kind, until=None)
@@ -152,15 +171,17 @@ class Tailor:
             q = self.answers.get(k) or next((x for x in self.asks() if x['key'] == k), None)
             if not q: raise ValueError('This question is no longer open. Reload the page.')
             if about and about != Q.CLASS and about not in self.places() and about != q.get('about'): raise ValueError('Choose one of your jobs or projects.')
+            was = self.told()
             if yes is None: self.answers.pop(k, None)
             else: self.answers[k] = dict(term=q['term'], kind=q['kind'], yes=yes, about=about if yes else '', words=F.tidy(words) if yes else '', when=self.clock())
-            self.hold()
-        return {}
+            self.changed() if self.told() != was else self.hold()
+            return dict(resumes=len(self.following()), auto=self.state['on'])
     def answered(self, b):
-        """The card was closed. It comes back when enough new questions matter."""
-        with self.lock: self.shut = list(dict.fromkeys(self.shut + [x['key'] for x in self.questions({})['ask']] + ['']))[-500:]; self.hold()
+        """The list was closed, so the resumes may follow. The card comes back when enough new questions matter. old: only earlier answers were shown."""
+        with self.lock: self.shut = self.shut if b.get('old') else list(dict.fromkeys(self.shut + [x['key'] for x in self.questions({})['ask']] + ['']))[-500:]; self.open = 0; self.hold()
+        self.wake.set()
         return {}
-    def hold(self): places.write(self.answers_file, dict(answers=self.answers, shut=self.shut))
+    def hold(self): places.write(self.answers_file, dict(answers=self.answers, shut=self.shut, open=self.open))
 
     # I have this
     def add(self, b):
@@ -168,10 +189,10 @@ class Tailor:
         if not 10 <= len(t) <= 600: raise ValueError('Write what you did in a sentence or two.' if len(t) < 10 else 'Keep it under 600 characters.')
         if not isinstance(b.get('job'), str) or not self.job(b['job'])[0]: raise ValueError('This job is no longer in your list.')
         with self.lock:
-            if t.casefold() not in {x['text'].casefold() for x in self.added}: self.added.append(dict(id=hashlib.sha256(t.casefold().encode()).hexdigest()[:12], text=t, about=F.tidy(b.get('about')))); places.write(self.file, self.added)
+            if t.casefold() not in {x['text'].casefold() for x in self.added}: self.added.append(dict(id=hashlib.sha256(t.casefold().encode()).hexdigest()[:12], text=t, about=F.tidy(b.get('about')))); places.write(self.file, self.added); self.changed()
         return self.make(dict(job=b.get('job')))
     def remove(self, b):
-        with self.lock: self.added = [x for x in self.added if x['id'] != b.get('id')]; places.write(self.file, self.added)
+        with self.lock: self.added = [x for x in self.added if x['id'] != b.get('id')]; places.write(self.file, self.added); self.changed()
         return self.make(dict(job=b['job'])) if b.get('job') else self.view({})
 
     # changing a line by hand
@@ -240,10 +261,11 @@ class Tailor:
         j, open_ = self.job(i); r = self.all.get(i) or {}
         if not j: return dict(status='gone')
         p = self.part.read('profile') or {}; c = p.get('contact') or {}; d = r.get('done'); stale = ''
-        if d and p: stale = 'posting' if B.key(j) != d['posting'] else 'profile' if self.start(p, j, [])['key'] != d['profile'] else 'writer' if self.older(i) else ''
+        if d and p: stale = 'posting' if B.key(j) != d['posting'] else 'profile' if self.start(p, j, [])['key'] != d['profile'] else 'writer' if self.older(i) else 'answers' if self.follows(i) else ''
         s = self.start(p, j, []) if p else None; places_ = [n for e in s['original']['work'] for n in [F.joined(e['title'], e['org'])] if n] + [e['name'] for e in s['original']['projects'] if e['name']] if s else []
         return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
                     sheet=sheet(d, mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
+def points(c): return [q for q in [c.get('summary')] + [q for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points']] + list(c.get('extras') or []) if q]
 ME = re.compile(r'(?i)\b(I|my|me|mine|myself)\b')
 def posting(j): L = [x for x in (F.tidy(x) for x in re.split(r'\n+', str(j.get('text') or ''))) if len(x) > 3]; return {f'C{n}': x[:400] for n, x in enumerate(L[:120], 1)}
 def spots(c, T):

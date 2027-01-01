@@ -93,7 +93,7 @@ function care() { // only what needs the person
   const q = quiet().length; if (q > 2) L.push(['clock', `${q} have been quiet for 3 weeks`, 'Most employers never reply. It isn’t about you.', '#progress', 'See']);
   const w = box('care'); w.append(...L.slice(0, 3).map(([i, t, p, h, a, bad]) => { const e = box('ask' + (bad ? ' bad' : ''), icon(i), box('', el('b', '', t), el('p', 'mute', p))); if (h) e.append(typeof h === 'function' ? btn(a, 'small', h) : link(a, 'small', h)); return e; })); return L.length ? w : '';
 }
-const quick = old => quiz(X.quick, old, async (yes, n) => { await extra(); if (n) toast(yes ? 'Saved. Your resumes can use it.' : 'Saved.'); });
+const quick = old => quiz(X.quick, old, async (n, r) => { await extra(); if (n) toast(!r.resumes ? 'Saved.' : r.auto ? `Saved. ${r.resumes === 1 ? 'One resume is' : r.resumes + ' resumes are'} being rewritten, best match first.` : 'Saved. Resumes aren’t written by themselves, so press Update resume on a job you want.'); });
 const today = () => [hello(), care(), box('bento', next(), week(), tile('daily', 'Last 14 days', 'chart', bars(daily(14), { name: 'Applications in the last 14 days', tall: 132 })), tile('path', 'Your applications', 'later', flow()), tile('search', 'Job search', 'search', radar()))];
 
 // Jobs

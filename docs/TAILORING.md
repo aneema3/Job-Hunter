@@ -17,8 +17,8 @@
 | 5.13 Resumes already made (extends 5.7) | **done** |
 | 5.14 What jobs keep asking for | **done** |
 | 5.15 Quick questions (extends 5.6) | **done** |
-| 5.16 Resumes follow the answers (extends 5.13) | next |
-| 5.17 Second try for low ones (extends 5.9) | |
+| 5.16 Resumes follow the answers (extends 5.13) | **done** |
+| 5.17 Second try for low ones (extends 5.9) | next |
 | 5.18 Best jobs first | |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
@@ -554,3 +554,15 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 | Internal communications intern | 77 | 79 |
 
 **Found live, fixed test-first:** the fact check refused "used Claude in the campaign", because the fact didn't say where. And a corrected line could repeat what the lines around it already say; it now goes.
+
+## 5.16 Resumes follow the answers (`part.py`, `asks.follows`)
+**What happens:** when the list of questions is closed, every open resume a new fact can help is written again by itself, best match first, once. The list says beforehand how many. **I have this** now does the same for the other jobs.
+
+**Rules**
+- A resume follows when a new fact covers a requirement or search word it doesn't show yet (`Q.helps`), or when a fact it uses was taken back or changed.
+- Nothing is rewritten while the person is still answering. If Done is never pressed, it starts ten minutes after the last answer, also after a restart.
+- Sent resumes stay, also when the person applies during the rewriting. Lines changed by hand stay. Hidden and closed jobs are left alone.
+- With the switch off nothing happens by itself: the resume's page says it can use something new, with **Update resume**.
+- A limit or a restart loses nothing. A failing one is tried 3 times at most; a new answer starts the count again.
+
+**Tests:** `Follow` (15) and `FollowAttacks` (11), and `follow` in `tests/pages.mjs`. 16 of the first 23 failed before the code. 10 deliberate breaks: 7 caught, tests added or sharpened for the other 3. No live AI requests: the prompts didn't change, and the final round covers it from start to end.

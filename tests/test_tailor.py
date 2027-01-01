@@ -1207,6 +1207,47 @@ class AnswersAttacks(Answers):
 for _c in (Answers, AnswersAttacks):
     for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(_c, _n, None)
 for _n in [n for n in dir(Answers) if n.startswith('test_') and getattr(Answers, n)]: setattr(AnswersAttacks, _n, None)
+class Follow(Auto):
+    """5.16: resumes follow the answers. Runs only its own tests."""
+    YES = dict(key='docker', yes=True)
+    def ready_(self, *scores, **k): self.many(*(scores or (90, 80))); a = self.app(**k); a.tick(); self.ai.stages.clear(); return a
+    def has(self, a): return sorted(i for i, r in a.all.items() if any('Docker' in t for k, t in r['done']['facts'].items() if k[0] == 'A'))
+    def say(self, a, **b): a.answer({**self.YES, **b}); a.answered({}); a.tick()
+    def test_all_it_can_help_best_first(self): a = self.ready_(60, 90, 75); order = []; self.ai.hook = lambda k: k == 'write' and order.append(a.now['id']); self.say(a); self.assertEqual((order, self.has(a)), (['j1', 'j2', 'j0'], ['j0', 'j1', 'j2'])); n = len(self.ai.stages); a.tick(); self.assertEqual(len(self.ai.stages), n)
+    def test_not_after_every_tap(self): a = self.ready_(); a.answer(self.YES); a.tick(); self.assertEqual(self.ai.stages, []); self.t += 300; a.tick(); self.assertEqual(self.ai.stages, []); a.answered({}); a.tick(); self.assertEqual(self.wrote(), 2)
+    def test_the_page_was_closed_without_done(self): a = self.ready_(); a.answer(self.YES); self.t += 700; b = self.app(); b.tick(); self.assertEqual(self.has(b), ['j0', 'j1'])
+    def test_no_changes_nothing(self): a = self.ready_(); self.say(a, yes=False); self.assertEqual(self.ai.stages, [])
+    def test_only_the_jobs_that_ask_for_it(self): a = self.ready_(); m = a.all['j1']['done']['match']; m['rows'] = [r for r in m['rows'] if 'Docker' not in r['text']]; a.save(a.all['j1']); self.say(a); self.assertEqual(self.has(a), ['j0'])
+    def test_a_search_word_counts_too(self): a = self.ready_(90); m = a.all['j0']['done']['match']; m['rows'] = [r for r in m['rows'] if 'Docker' not in r['text']]; m['words'] = [dict(term='Docker', must=True, before=False, after=False, of='')]; a.save(a.all['j0']); self.say(a); self.assertEqual(self.has(a), ['j0'])
+    def test_taken_back(self):
+        a = self.ready_(); self.ai.d = draft(implied=[dict(item='Docker', facts=['A1'])], skills=[dict(group='Tools', items=['Git', 'Docker'])]); self.say(a); self.assertEqual(self.has(a), ['j0', 'j1']); self.ai.d = None; self.say(a, yes=False); self.assertEqual(self.has(a), []); self.assertNotIn('Docker', json.dumps([r['done']['content'] for r in a.all.values()]))
+    def test_taken_back_but_never_used(self): a = self.ready_(); self.say(a); self.ai.stages.clear(); self.say(a, yes=False); self.assertEqual(self.ai.stages, [])
+    def test_i_have_this_helps_the_others_too(self):
+        a = self.ready_(); a.add(dict(job='j1', text='I ran Docker for my systems class')); a.work(); self.assertEqual(self.has(a), ['j1']); a.tick(); self.assertEqual(self.has(a), ['j1']); self.t += 700; a.tick(); self.assertEqual(self.has(a), ['j0', 'j1'])
+    def test_what_was_sent_stays(self): a = self.ready_(); self.p.write('applied', dict(j0=dict(when=1))); x = json.dumps(self.p.read('resumes')['j0']); self.say(a); self.assertEqual(self.has(a), ['j1']); self.assertEqual(json.dumps(self.p.read('resumes')['j0']), x)
+    def test_applied_while_it_was_being_written(self): a = self.ready_(90); x = json.dumps(a.all['j0']['done']['content']); self.ai.hook = lambda k: k == 'match' and self.p.write('applied', dict(j0=dict(when=1))); self.say(a); self.assertEqual(json.dumps(a.all['j0']['done']['content']), x); self.assertEqual(self.has(a), []); n = len(self.ai.stages); a.tick(); self.assertEqual(len(self.ai.stages), n)
+    def test_hand_edits_stay(self): a = self.ready_(90); q = self.see(a, 'j0')['sheet']['work'][0]['points'][1]; a.edit(dict(job='j0', line=q['id'], was=q['text'], text='My very own words')); self.say(a); self.assertEqual(self.has(a), ['j0']); self.assertIn('My very own words', json.dumps(self.p.read('resumes')['j0']))
+    def test_switched_off(self): a = self.ready_(); a.auto(dict(on=False)); self.say(a); self.assertEqual(self.ai.stages, []); self.assertEqual(self.see(a, 'j0')['stale'], 'answers'); a.make(dict(job='j0')); a.tick(); self.assertEqual((self.has(a), self.see(a, 'j0')['stale']), (['j0'], ''))
+    def test_it_says_how_many_beforehand(self): a = self.ready_(90, 80, 70); self.p.write('applied', dict(j2=dict(when=1))); self.assertEqual(a.answer(self.YES), dict(resumes=2, auto=True)); self.assertEqual(a.answer({**self.YES, 'yes': False}), dict(resumes=0, auto=True)); a.auto(dict(on=False)); self.assertEqual(a.answer(self.YES), dict(resumes=2, auto=False))
+    def test_hidden_and_closed_stay(self): a = self.ready_(90, 80, 70); self.p.write('jobs', [dict(PJ, id='j0', score=90, hidden=True), dict(PJ, id='j1', score=80, hidden=False)]); self.say(a); self.assertEqual(self.has(a), ['j1'])
+class FollowAttacks(Follow):
+    def test_a_limit_loses_nothing(self):
+        for stage in ('write', 'check', 'match', 'explain'):
+            self.setUp(); self.t = datetime.datetime(2026, 12, 30, 9).timestamp(); a = self.ready_(); self.ai.fail = {stage: [server.Unavailable('x', 'limit', self.t + 600)]}; self.say(a); self.assertTrue(all(x['status'] == 'ready' for x in a.list().values()), stage); b = self.app(); self.t += 5000; b.tick(); self.assertEqual(self.has(b), ['j0', 'j1'], stage)
+    def test_failing_is_not_forever(self): a = self.ready_(90); self.ai.fail = {'write': server.Unavailable('x', 'slow')}; self.say(a); [(setattr(self, 't', self.t + 4000), a.tick()) for _ in range(9)]; self.assertLessEqual(self.wrote(), 3); self.ai.fail = {}; self.say(a, words='in my lab'); self.assertEqual(self.has(a), ['j0'], 'a new answer is a new try')
+    def test_answers_during_the_rewriting(self): a = self.ready_(); self.ai.hook = lambda k: k == 'write' and self.wrote() == 1 and a.answer({**self.YES, 'words': 'in my lab'}); self.say(a); a.answered({}); self.ai.hook = None; a.tick(); self.assertTrue(all('in my lab' in json.dumps(r['done']['facts']) for r in a.all.values()))
+    def test_answered_and_done_during_the_rewriting(self):
+        a = self.ready_(90); self.ai.d = draft(implied=[dict(item='Docker', facts=['A1'])]); new = lambda: (a.answer({**self.YES, 'words': 'in my lab'}), a.answered({})); self.ai.hook = lambda k: k == 'match' and self.wrote() == 1 and new(); self.say(a); self.assertIn('in my lab', json.dumps(a.all['j0']['done']['facts']), 'at once, not an hour later'); self.assertEqual(self.wrote(), 2)
+    def test_changing_an_answer_does_not_hide_new_questions(self): a = self.ready_(); a.answer(self.YES); a.answered(dict(old=True)); self.assertEqual((a.shut, a.open), ([], 0)); a.answered({}); self.assertTrue(a.shut)
+    def test_what_is_shown_already_needs_nothing(self): a = self.ready_(90); m = a.all['j0']['done']['match']; [r.update(after='shown') for r in m['rows']]; [w.update(after=True) for w in m['words']]; a.answers['docker'] = dict(term='Docker', kind='word', yes=True, about='', words='', when=1); self.assertEqual(a.following(), [])
+    def test_old_resumes_without_facts(self): a = self.ready_(90); a.all['j0']['done'].pop('facts'); a.answer(self.YES); a.answered({}); a.left(); a.view({})
+    def test_damaged_time(self): a = self.ready_(); a.answer(self.YES); d = json.load(open(a.answers_file)); [(json.dump({**d, 'open': bad}, open(a.answers_file, 'w')), self.app().left()) for bad in ('x', None, [], 1e99)]
+    def test_the_same_answer_twice(self): a = self.ready_(); self.say(a); self.ai.stages.clear(); self.say(a); self.assertEqual(self.ai.stages, [])
+    def test_another_place_is_another_fact(self): a = self.ready_(90); self.ai.d = draft(implied=[dict(item='Docker', facts=['A1'])]); self.say(a); self.assertIn('Docker', json.dumps(a.all['j0']['done']['content'])); self.ai.stages.clear(); self.say(a, about='Tidepool'); self.assertEqual(self.wrote(), 1)
+    def test_quick_with_many(self): a = self.ready_(*range(1, 45)); a.answer(self.YES); a.answered({}); t = R.time.time(); a.left(); self.assertLess(R.time.time() - t, .5)
+for _c in (Follow, FollowAttacks):
+    for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(_c, _n, None)
+for _n in [n for n in dir(Follow) if n.startswith('test_') and getattr(Follow, n)]: setattr(FollowAttacks, _n, None)
 class EchoAI:
     """Not a real AI. Writes the facts it is given back as the resume, whatever the field. trouble(stage) may raise or return nonsense."""
     def __init__(self, trouble=None): self.sent, self.stages, self.trouble = [], [], trouble or (lambda k, a: a)
