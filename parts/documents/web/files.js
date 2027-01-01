@@ -1,5 +1,6 @@
 // The download buttons and the cover letter, for the resume page. files(job) -> { bar, panel, refresh }
 import { call as api, el } from '/web/api.js';
+import { drafter } from '/web/draft.js';
 const call = (p, b) => api('documents/' + p, b), put = (e, ...k) => { e.append(...k.filter(Boolean)); return e; }, btn = (t, c, f) => { const b = el('button', 'btn small ' + c, t); b.type = 'button'; b.onclick = f; return b; };
 const at = t => new Date(t * 1000).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
 export function files(job) {
@@ -23,7 +24,7 @@ export function files(job) {
   }
   function ask(again) { // the only thing a letter can't know by itself
     const l = el('label', 'f', 'Why do you want this job? (optional)'), t = el('textarea'); t.maxLength = 400; t.placeholder = 'In your own words. Your AI won’t make up a reason for you.'; t.value = S.letter.why; t.oninput = () => { typing = true; }; l.append(t); const m = el('p'); m.setAttribute('role', 'alert');
-    return put(el('section', 'sec'), !again && el('p', '', 'Your AI writes a one-page letter for this job from what’s true about you and what the posting says. It uses about 2 requests.'), again && S.letter.own && el('p', '', 'This replaces the letter, including your own changes.'), l, m, put(el('div', 'acts'), btn(again ? 'Write a new letter' : 'Write cover letter', 'pri', act('letter', () => ({ why: t.value }))), again && btn('Cancel', 'plain', () => { typing = false; letter(); })));
+    return put(el('section', 'sec'), !again && el('p', '', 'Your AI writes a one-page letter for this job from what’s true about you and what the posting says. It uses about 2 requests.'), again && S.letter.own && el('p', '', 'This replaces the letter, including your own changes.'), l, drafter(t, () => { typing = true; return { what: 'why', job }; }).bar, m, put(el('div', 'acts'), btn(again ? 'Write a new letter' : 'Write cover letter', 'pri', act('letter', () => ({ why: t.value }))), again && btn('Cancel', 'plain', () => { typing = false; letter(); })));
   }
   function edit() {
     typing = true; const f = el('section', 'sec'), l = el('label', 'f', 'Your cover letter'), t = el('textarea', 'tall'), m = el('p'); m.setAttribute('role', 'alert'); t.maxLength = 6000; t.value = S.letter.text; l.append(t);

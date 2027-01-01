@@ -1,6 +1,6 @@
 """Makes the files a student uploads: the resume as PDF and Word, and a cover letter when asked. Reads the shared files profile and resumes.
 layout.py describes the page, pdf.py and word.py write it, letter.py writes a letter with the person's own AI. The tailoring part offers the facts for it, and checks it."""
-import base64, hashlib, importlib.util, json, os, sys, threading, time
+import base64, hashlib, importlib.util, json, os, re, sys, threading, time
 from base import places
 def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s); sys.modules[s.name] = m; s.loader.exec_module(m); return m
 P, D, T = _load('pdf'), _load('word'), _load('letter'); L = P.L; V = _load('save')
@@ -83,6 +83,7 @@ class Documents:
         i, why = b.get('job'), L.clean(b.get('why') if isinstance(b.get('why'), str) else '')
         if not isinstance(i, str) or not self.source(i, 'resume'): raise ValueError('There is no resume for this job yet.')
         if len(why) > 400: raise ValueError('Keep it under 400 characters.')
+        if re.search(r'\[[^\[\]]{2,90}\?\]', why): raise ValueError('Fill in or delete the parts in [brackets] first.') # a draft with a gap only the person can fill
         with self.lock:
             if i in self.writing: return self.state(b)
             self.writing[i] = True; self.troubles.pop(i, None)

@@ -1,4 +1,5 @@
 import { call as api, el } from '/web/api.js';
+import { drafter } from '/web/draft.js';
 const page = document.getElementById('page'), id = new URLSearchParams(location.search).get('job'), call = (p, b) => api('tailor/' + p, b), put = (e, ...k) => { e.append(...k.filter(Boolean)); return e; };
 const btn = (t, c, f) => { const b = el('button', 'btn ' + c, t); b.type = 'button'; b.onclick = f; return b; }, link = (t, h, c) => { const a = el('a', c, t); a.href = h; return a; };
 const joined = (...a) => a.filter(Boolean).join(', '), dates = x => [x.start, x.end].filter(Boolean).join(' – '), shut = u => u.replace(/^(https?:\/\/)?(www\.)?|\/+$/gi, '');
@@ -42,7 +43,7 @@ function have(m) { // "I have this"
   function form() {
     open = m.id; const f = el('form', 'add'), t = el('textarea'), l = el('label', 'f', m.ask), w2 = el('label', 'f', 'Where was this?'), s = el('select'), msg = el('p'); msg.setAttribute('role', 'alert'); t.maxLength = 600; t.placeholder = 'What you really did, in your own words'; l.append(t); s.append(new Option('Somewhere else', ''), ...S.places.map(x => new Option(x, x))); w2.append(s);
     const ok = el('button', 'btn small pri', 'Add and update resume'); f.onsubmit = async e => { e.preventDefault(); ok.disabled = true; try { await call('add', { job: id, text: t.value, about: s.value }); open = ''; await poll(true); } catch (x) { msg.className = 'note'; msg.textContent = x.message; ok.disabled = false; } };
-    f.append(l, w2, msg, put(el('div', 'acts'), ok, btn('Cancel', 'small plain', () => { open = ''; f.remove(); go.hidden = false; go.focus(); }))); go.hidden = true; w.append(f); t.focus();
+    f.append(l, drafter(t, () => ({ what: 'missing', job: id, key: m.id, about: s.value })).bar, w2, msg, put(el('div', 'acts'), ok, btn('Cancel', 'small plain', () => { open = ''; f.remove(); go.hidden = false; go.focus(); }))); go.hidden = true; w.append(f); t.focus();
   } return w;
 }
 function why() {

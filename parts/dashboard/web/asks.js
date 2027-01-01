@@ -1,6 +1,6 @@
 // Quick questions: what the jobs keep asking for that the person never told. One tap each.
 import { call, el } from '/web/api.js';
-import { icon } from '/web/look.js';
+import { drafter } from '/web/draft.js';
 const CLASS = '*class', put = (e, ...k) => { e.append(...k.filter(Boolean)); return e; }, button = (c, t) => { const b = el('button', c, t); b.type = 'button'; return b; };
 const where = a => a.about === CLASS ? 'In a class' : a.about;
 function one(q, a, S, tell) { // one question; a: what was answered before, or nothing
@@ -9,7 +9,7 @@ function one(q, a, S, tell) { // one question; a: what was answered before, or n
   const [yes, no] = [['Yes', true], ['No', false]].map(([n, v]) => { const b = button('btn small', n); b.onclick = () => save({ yes: now.yes === v ? null : v }); return b; }); g.append(yes, no);
   const pick = el('div', 'chips'), P = [...S.places.map(p => [p, p]), [CLASS, 'In a class'], ['', 'Somewhere else']].map(([v, n]) => { const b = button('chip', n); b.onclick = () => save({ about: v }); pick.append(b); return [v, b]; }), pid = id + 'w', l = el('span', 'mute', 'Where?'), i = el('input'); l.id = pid; pick.setAttribute('role', 'group'); pick.setAttribute('aria-labelledby', pid); i.type = 'text'; i.maxLength = 300; i.placeholder = 'What you did with it (optional)'; i.setAttribute('aria-label', 'What you did with it: ' + q.term); i.value = now.words; i.onchange = () => { if (i.value.trim() !== now.words) save({ words: i.value.trim() }); };
   const draw = () => { yes.setAttribute('aria-pressed', now.yes === true); no.setAttribute('aria-pressed', now.yes === false); more.hidden = now.yes !== true; for (const [v, b] of P) b.setAttribute('aria-pressed', v === now.about); };
-  more.append(l, pick, i); draw(); r.finish = () => { if (now.yes && i.value.trim() !== now.words) save({ words: i.value.trim() }); return line; }; return put(r, put(el('div', 'line'), put(el('div'), t, q.jobs && el('span', 'mute', `${q.jobs} ${q.jobs === 1 ? 'job asks' : 'jobs ask'}`)), g), more);
+  more.append(l, pick, i, drafter(i, () => ({ what: 'quick', key: q.key, about: now.about })).bar); draw(); r.finish = () => { if (now.yes && i.value.trim() !== now.words) save({ words: i.value.trim() }); return line; }; return put(r, put(el('div', 'line'), put(el('div'), t, q.jobs && el('span', 'mute', `${q.jobs} ${q.jobs === 1 ? 'job asks' : 'jobs ask'}`)), g), more);
 }
 /** S: what tailor/questions says. told: change earlier answers instead. done: runs after closing. */
 export function quiz(S, told, done) {

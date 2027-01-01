@@ -25,6 +25,7 @@
 | 5.21 Points built from the plan (revises 5.9) | **done** |
 | 5.22 The five-second look (revises 5.11) | **done** |
 | 5.23 The recruiter test | tried, not built |
+| 5.24 Draft with AI | **done** |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -766,3 +767,25 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 - [x] 5.21 Points built from the need; hollow lines go; the person's own skills the employer asks for always stay
 - [x] 5.22 A headline, a line for each project, words in bold, on the page, in the PDF and in Word
 - [x] 5.23 Measured, not built
+
+## 5.24 Draft with AI (`drafts.py`, `part.py`, `base/web/draft.js`)
+**Why:** an empty box is work. The person should be able to start from a draft, for every question the app asks.
+
+**The rule for every question, also later ones:** a box for the person's own words gets `drafter(box, about)` from `/web/draft.js`, and `what` gets a case in `Tailor.draft`. `test_every_question_has_the_button` fails otherwise. Not for boxes where there is nothing to draft: facts of the resume, a pasted posting, a finished line or letter.
+
+**Where:** Your stories (`story`), "What you did with it" in the quick questions (`quick`), **I have this** (`missing`), and "Why do you want this job?" (`why`). Questions on forms have their own draft in the extension (7.9).
+
+**In:** the question, what the person told about that job or project (everything, when there is none), and what stands in the box. For `why` also the posting. **Out:** 2 to 4 sentences, with a gap such as `[about how many people?]` where only they know, and up to 3 likely answers for each gap to tap.
+
+**Rules**
+- A draft says only what was told. Likely answers are guesses, so they stand beside the draft and never in it: the person picks the true one or types over the gap.
+- Code drops a sentence, gap or likely answer with a number, tool, title, award or the like that wasn't told. Each sentence is held against one job or project at a time. What it can't see is an ordinary sentence that isn't true, so the person reads it.
+- The posting proves nothing about the person. Sentences about the employer never contain I or my.
+- A draft saves nothing, and an answer with a gap can't be saved anywhere.
+- An untouched draft is not sent back as the person's own words when they press **Draft again**.
+- One AI request, two if nothing in the first could stay. Name and contact details are hidden.
+- `POST draft`.
+
+**Tests:** `Drafts` and `DraftsAttacks` in `tests/test_tailor.py`; `tale`, `quiz` and `tailor` in `tests/pages.mjs`.
+
+**Live** (made-up people, 8 questions, 3 rounds, about 20 requests): the first version invented nothing but was mostly gaps, so the likely answers were added. In the last round every question got a usable draft.

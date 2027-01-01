@@ -11,7 +11,7 @@ Each part is a folder in `parts/` with a `part.py` that has one function, `start
 - `part.step(order, title, fn)`: adds a setup step to the home page. `fn()` returns `done`, and optionally `note`, `action` (the button's words) and `link`. Every step has a page to itself: a part's own page if it gives a `link`, or `/?step=<part>` if it has a `card.js`. Job Hunter opens the first step that isn't done.
 - `web/card.js` in the part's folder: draws the step's contents, when it has no link. Call `done()` when it's finished.
 
-- `web/page.html` in the part's folder: a full page at `/<part>`. Pages use `/web/api.js` to talk to Job Hunter, `/web/look.js` for icons, rings and pictures, and `/web/steps.js` for the frame: the picture and the steps during setup, a way back to the dashboard afterwards.
+- `web/page.html` in the part's folder: a full page at `/<part>`. Pages use `/web/api.js` to talk to Job Hunter, `/web/look.js` for icons, rings and pictures, `/web/draft.js` for **Draft with AI** (every question that takes the person’s own words gets it), and `/web/steps.js` for the frame: the picture and the steps during setup, a way back to the dashboard afterwards.
 - `/` shows the first unfinished step. Once every step was done, `ready` is saved in the base settings and `/` shows the dashboard from then on. A step that needs attention later appears on the dashboard.
 
 ## What parts offer

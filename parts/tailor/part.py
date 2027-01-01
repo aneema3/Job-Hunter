@@ -3,7 +3,7 @@ Stages: brief.py reads the posting, facts.py numbers what is true, writer.py wri
 import collections, copy, datetime, hashlib, importlib.util, json, os, re, secrets, sys, threading, time
 from base import places
 def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s); sys.modules[s.name] = m; s.loader.exec_module(m); return m
-B, S = _load('brief'), _load('stories'); Q = S.Q; M = Q.M; K = M.K; W, F = K.W, K.F
+B, S, D = _load('brief'), _load('stories'), _load('drafts'); Q = S.Q; M = Q.M; K = M.K; W, F = K.W, K.F
 SHOWN = ('name', 'email', 'phone', 'city', 'state', 'linkedin', 'github', 'website') # what a resume shows; the street stays out
 
 QUIET = 600 # seconds without another answer before the resumes follow, when Done wasn't pressed
@@ -172,6 +172,7 @@ class Tailor:
         k, yes, about, words = b.get('key'), b.get('yes', 0), b.get('about', ''), b.get('words', '')
         if not isinstance(k, str) or yes is not None and type(yes) is not bool or not isinstance(about, str) or not isinstance(words, str): raise ValueError('Something is missing. Reload the page.')
         if len(words) > 300: raise ValueError('Keep it under 300 characters.')
+        whole(words)
         with self.lock:
             q = self.answers.get(k) or next((x for x in self.asks() if x['key'] == k), None)
             if not q: raise ValueError('This question is no longer open. Reload the page.')
@@ -201,6 +202,7 @@ class Tailor:
         n, k, t = b.get('key'), b.get('kind'), b.get('text')
         if not all(isinstance(x, str) for x in (n, k, t)) or k not in S.KINDS: raise ValueError('Something is missing. Reload the page.')
         if len(t) > S.LONG: raise ValueError(f'Keep it under {S.LONG} characters.')
+        whole(t)
         with self.lock:
             E = self.entries(); e = next((e for e in E if e['name'] == n), None)
             if not e: raise ValueError('This is no longer on your profile. Reload the page.')
@@ -213,6 +215,37 @@ class Tailor:
         """The interview was closed, so the resumes may follow. The card comes back for a new job or project."""
         with self.lock: self.book['shut'] = list(dict.fromkeys(self.book['shut'] + [e['sig'] for e in self.entries()]))[-300:]; self.write(); self.open = 0; self.hold()
         self.wake.set(); return {}
+    def draft(self, b):
+        """Draft with AI, for every question that takes the person's own words. what: story, quick, missing or why. Saves nothing. The question comes from here, never from the page."""
+        what, k, i, about, text = (b.get(n, '') for n in ('what', 'key', 'job', 'about', 'text')); lost = ValueError('This question is no longer open. Reload the page.')
+        if not all(isinstance(x, str) for x in (what, k, i, about, text)) or 'text' not in b: raise ValueError('Something is missing. Reload the page.')
+        if len(text) > S.LONG: raise ValueError(f'Keep it under {S.LONG} characters.')
+        p = self.part.read('profile')
+        if not p: raise ValueError('Finish your profile first.')
+        c = p.get('contact') or {}; s = self.start(p, {}); E = self.entries(); hide = lambda t: F.hide(t, c, F.known(s)); extra, theirs, limit = [], [], S.LONG
+        if what == 'story':
+            e = next((e for e in E if e['name'] == k), None); kind = b.get('kind')
+            if not e or not isinstance(kind, str) or kind not in S.KINDS: raise lost
+            q = (self.book['asked'].get(e['sig']) or {}).get(kind) or S.fixed(e, kind); about = k
+        elif what == 'quick':
+            x = self.answers.get(k) or next((x for x in self.asks() if x['key'] == k), None)
+            if not x: raise lost
+            q, limit = f"What did you do with this: {x['term']}?", 300; extra = [Q.fact(dict(x, about=about if about == Q.CLASS or about in self.places() else '', words=''))]
+        elif what == 'missing':
+            x = next((x for x in (((self.all.get(i) or {}).get('done') or {}).get('match') or {}).get('missing') or [] if x['id'] == k), None)
+            if not x: raise lost
+            q, extra = x['ask'], ['They say they have this: ' + x['text']]
+        elif what == 'why':
+            j = self.job(i)[0]
+            if not j: raise ValueError('This job is no longer in your list.')
+            q, theirs, limit = f"Why do you want this job? ({j['title']}, {j['company']})", [hide(t) for t in list(posting(j).values())[:40]], 400
+        else: raise lost
+        e = next((e for e in E if e['name'] == about), None) # about one job or project: nothing from another one can slip in
+        G = {}; [G.setdefault(f['of'] or (f['id'] if f['id'][0] in 'WP' else ''), []).append(hide(f['text'])) for f in s['facts'] if not e or e['id'] in (f['id'], f['of'])]; own = [g + [hide(t) for t in extra] for g in G.values()] or [[hide(t) for t in extra]]
+        try: d = D.write(lambda *a: self.part.call('ai.ask', *a), hide(q), own, hide(text), theirs, limit)
+        except self.part.Unavailable as x: raise ValueError(str(x))
+        if not d: raise ValueError('Your AI couldn’t answer this from what you told. Type a few rough words, then try again.')
+        return dict(d, text=F.show(d['text'], c), options=[dict(gap=F.show(o['gap'], c), list=[F.show(t, c) for t in o['list']]) for o in d['options']])
     def interview(self, b): self.opened = True; self.wake.set(); return self.stories({})
     def write(self): places.write(self.stories_file, self.book)
     def prepare(self):
@@ -236,6 +269,7 @@ class Tailor:
         t = F.tidy(b.get('text')) if isinstance(b.get('text'), str) else ''
         if not 10 <= len(t) <= 600: raise ValueError('Write what you did in a sentence or two.' if len(t) < 10 else 'Keep it under 600 characters.')
         if not isinstance(b.get('job'), str) or not self.job(b['job'])[0]: raise ValueError('This job is no longer in your list.')
+        whole(t)
         with self.lock:
             if t.casefold() not in {x['text'].casefold() for x in self.added}: self.added.append(dict(id=hashlib.sha256(t.casefold().encode()).hexdigest()[:12], text=t, about=F.tidy(b.get('about')))); places.write(self.file, self.added); self.changed()
         return self.make(dict(job=b.get('job')))
@@ -319,6 +353,8 @@ class Tailor:
         s = self.start(p, j, []) if p else None; places_ = [n for e in s['original']['work'] for n in [F.joined(e['title'], e['org'])] if n] + [e['name'] for e in s['original']['projects'] if e['name']] if s else []
         return dict(status=self.status(i), later=self.later(i), step=self.now['step'] if self.now and self.now['id'] == i else 0, ahead=self.queue.index(i) if i in self.queue else 0, problem=r.get('problem'), open=open_, stale=stale, job={k: j.get(k) for k in ('id', 'company', 'title', 'url', 'places')}, contact={k: c[k] for k in SHOWN if c.get(k)},
                     sheet=sheet(d, mine(r)[0]) if d else None, plan=idea(mine(r)[0]) if d else None, match=told(r) if d else None, old=bool(d and d['match'] and d.get('seen', '') != said(r)), edits=[dict(id=e['id'], was=e['was'], text=e['text'], placed=e['id'] in mine(r)[1]) for e in r.get('edits') or []] if d else [], given=d['given'] if d else bool(p.get('resume')), made=d['made'] if d else None, added=self.added, places=places_)
+def whole(t):
+    if D.GAP.search(t): raise ValueError('Fill in or delete the parts in [brackets] first.')
 def points(c): return [q for q in [c.get('headline'), c.get('summary')] + [e.get('about') for e in c.get('projects') or []] + [q for k in ('work', 'projects', 'sections') for e in c.get(k) or [] for q in e['points']] + list(c.get('extras') or []) if q]
 SPAN = re.compile(r'(?i)^(?:at least |a minimum of |minimum (?:of )?)?\d+\s*(?:\+|plus|or more|(?:-|–|to)\s*\d+)?\s*(?:years|yrs)\b(?:[’\']? (?:of )?(?:[\w-]+ )?experience)?')
 def lacks(r):
@@ -378,6 +414,6 @@ def sheet(d, c):
     return dict(order=c['order'], pages=c['pages'], headline=q(c.get('headline')), summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=c.get('titles') or {})
 
 def start(part):
-    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('GET', 'stories', t.stories); part.route('POST', 'interview', t.interview); part.route('POST', 'story', t.story); part.route('POST', 'storied', t.storied); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)
+    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('GET', 'stories', t.stories); part.route('POST', 'interview', t.interview); part.route('POST', 'story', t.story); part.route('POST', 'storied', t.storied); part.route('POST', 'draft', t.draft); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)
     part.route('POST', 'edit', t.edit); part.route('POST', 'undo', t.undo); part.route('POST', 'compare', t.compare); part.offer('ground', t.ground); part.offer('prove', t.prove); part.offer('hide', t.hide); part.offer('auto', t.automatic); part.offer('told', t.extra)
     threading.Thread(target=t.loop, daemon=True).start()
