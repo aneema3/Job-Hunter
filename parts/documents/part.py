@@ -170,11 +170,12 @@ class Documents:
     def state(self, b):
         i = b.get('job')
         if not isinstance(i, str): return dict(resume=None, letter=dict(status='none'), busy=False)
+        writing = i in self.writing # first, because a letter is saved before this ends
         r = self.about(i, 'resume'); x = self.kept(i) if r else {}; w = self.words(x); files = self.about(i, 'letter') if w else None; old = False
         if w:
             try: old = self.part.call('tailor.ground', i)['key'] != x.get('key')
             except Exception: pass # it can't be compared now, for example without a profile
-        return dict(name=L.filename(self.contact(), 'Resume', 'pdf')[:-4], resume=r, busy=any(k[0] == i for k in list(self.busy)), letter=dict(status='writing' if i in self.writing else 'ready' if w else 'none', text=w, own=bool(x.get('mine')), paragraphs=x.get('paragraphs') or [], why=x.get('why') or '', old=old, files=files, problem=self.troubles.get(i)))
+        return dict(name=L.filename(self.contact(), 'Resume', 'pdf')[:-4], resume=r, busy=any(k[0] == i for k in list(self.busy)), letter=dict(status='writing' if writing else 'ready' if w else 'none', text=w, own=bool(x.get('mine')), paragraphs=x.get('paragraphs') or [], why=x.get('why') or '', old=old, files=files, problem=self.troubles.get(i)))
 
 def start(part):
     a = Documents(part); part.route('GET', 'state', a.state); part.route('GET', 'file', a.file); part.route('POST', 'letter', a.letter); part.route('POST', 'letteredit', a.letteredit); part.offer('files', a.files); part.route('GET', 'place', a.place); part.route('POST', 'folder', a.folder); part.route('POST', 'choose', a.choose)

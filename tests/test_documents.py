@@ -176,6 +176,10 @@ class Files(unittest.TestCase):
         for b in ({}, dict(job=None), dict(job=5)): self.a.state(b)
     def test_strange_ids_stay_in_the_folder(self): i = '../../../evil'; self.p.write('resumes', {i: dict(title='x', company='y', made=1, resume=resume())}); self.a.file(dict(job=i, what='resume', kind='docx')); self.assertEqual(len(os.listdir(places.DATA + '/documents/files')), 1); self.assertFalse(os.path.exists(os.path.join(places.HOME, 'evil')))
     # letters
+    def test_a_letter_finished_while_the_page_asks(self): # it must never say there is none
+        self.a.writing[J] = True; real = self.a.kept
+        def kept(i): x = real(i); self.a.kept = real; self.a.attempt(i, ''); return x
+        self.a.kept = kept; self.assertEqual(self.a.state(dict(job=J))['letter']['status'], 'writing'); self.assertEqual(self.a.state(dict(job=J))['letter']['status'], 'ready')
     def test_a_letter_only_when_asked(self): self.settle(); self.assertEqual(self.ai.sent, []); self.assertEqual(self.settle()['letter']['status'], 'none'); self.a.letter(dict(job=J, why='')); s = self.settle(); self.assertEqual(s['letter']['status'], 'ready'); self.assertIn('Dear Northwind', s['letter']['text']); self.assertEqual(self.get('letter')[0], 'Maya Okonkwo Cover Letter.pdf'); self.assertEqual(self.get('letter', 'docx')[1][:2], b'PK'); self.assertEqual(len(self.ai.sent), 1)
     def test_letter_sentences_say_what_they_rest_on(self): self.a.letter(dict(job=J)); self.assertEqual(self.settle()['letter']['paragraphs'][0][1]['from'], ['W1.1'])
     def test_editing_a_letter(self):

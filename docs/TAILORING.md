@@ -628,3 +628,5 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 - [x] 5.16 One press rewrites every resume the answers help; taking a yes back rewrites the ones that used it
 - [x] 5.17 Tried, measured, taken out
 - [x] 5.18 Best finished resumes first, with one line why a match is low
+
+**Found by GitHub's tests:** a letter that was finished at the very moment the page asked could be reported as missing. Fixed in `parts/documents/part.py`, with a test that forces that moment.
