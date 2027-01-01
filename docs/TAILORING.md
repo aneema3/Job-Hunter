@@ -20,6 +20,11 @@
 | 5.16 Resumes follow the answers (extends 5.13) | **done** |
 | 5.17 Second try for low ones (extends 5.9) | **tried, taken out** |
 | 5.18 Best jobs first | **done** |
+| 5.19 Your stories | **done** |
+| 5.20 A plan for each job (revises 5.3) | next |
+| 5.21 Points built from the plan (revises 5.9) | |
+| 5.22 The five-second look (revises 5.11) | |
+| 5.23 The recruiter test | |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -630,3 +635,27 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 - [x] 5.18 Best finished resumes first, with one line why a match is low
 
 **Found by GitHub's tests:** a letter that was finished at the very moment the page asked could be reported as missing. Fixed in `parts/documents/part.py`, with a test that forces that moment.
+
+## 5.19 Your stories (`stories.py`, `part.py`, `parts/dashboard/web/stories.js`)
+**Why:** better instructions on the same facts barely changed a resume. The same instructions with six real details made strong points. Only the person has those details.
+
+**What the person sees:** a card on Today and a section in Settings. One question at a time about each job and project, the ones the resumes use most first. Each can be skipped, answered again or emptied. Closing keeps everything, and the unsent resumes that can use the answers are written once more.
+
+**In:** the profile, and the 15 things finished resumes show jobs ask for most. **Out:** five questions per entry (`how`, `hard`, `choice`, `reach`, `change`), and each answer word for word as a fact of that entry, such as "Who used it or relied on it: about 40 dispatchers".
+
+**Rules**
+- One AI request for all new or changed entries. Without it, or when a question fails the checks, a fixed question is used.
+- A question is dropped when it can be answered with yes or no, names a tool, number or result the person didn't write, gives an example, or assumes they led, won or improved something.
+- "No", "nothing", "n/a" and empty are skips, never facts.
+- An answer belongs to its job or project, also after a new title. If the entry is gone from the profile the answer isn't used, but kept.
+- Answers are never sent while questions are made. Name and contact details are hidden.
+- With automatic writing off, the AI is asked for questions only when the interview is opened.
+- `data/tailor/stories.json`; `GET stories`, `POST story`, `POST storied`, `POST interview`.
+
+**Tests:** `Stories` (16), `StoriesAttacks` (12), `tale` in `tests/pages.mjs`. All failed before the code. 12 deliberate breaks: 10 caught at once, 2 after better tests.
+
+**Bugs found:** a question could suggest the person led a team; "promotion" in a marketing question counted as a claim; three tests shared a name with an inherited one and never ran, one of them since 5.15. `Honest` now fails when that happens.
+
+**Live** (4 requests, made-up people: computer science, marketing, finance, medical assistant): 50 questions, 48 kept, and the 2 dropped ones got the fixed question. They name the real work: "How did your Course Finder page find out about seat changes and show them to students?"
+
+**Not known yet:** whether the answers make resumes better in practice. 5.21 and the final round measure that.

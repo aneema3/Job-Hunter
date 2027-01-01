@@ -1,12 +1,13 @@
 """Writes a resume for each job with the person's own AI, and explains it. Reads the shared files profile and jobs. Writes the shared file resumes.
 Stages: brief.py reads the posting, facts.py numbers what is true, writer.py writes, check.py checks every line, match.py compares and explains."""
-import copy, datetime, hashlib, importlib.util, json, os, re, secrets, sys, threading, time
+import collections, copy, datetime, hashlib, importlib.util, json, os, re, secrets, sys, threading, time
 from base import places
 def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py')); m = importlib.util.module_from_spec(s); sys.modules[s.name] = m; s.loader.exec_module(m); return m
-B, Q = _load('brief'), _load('asks'); M = Q.M; K = M.K; W, F = K.W, K.F
+B, S = _load('brief'), _load('stories'); Q = S.Q; M = Q.M; K = M.K; W, F = K.W, K.F
 SHOWN = ('name', 'email', 'phone', 'city', 'state', 'linkedin', 'github', 'website') # what a resume shows; the street stays out
 
 QUIET = 600 # seconds without another answer before the resumes follow, when Done wasn't pressed
+ANY = '*' # a story can help every resume
 MOST = 20 # questions at once
 TRIES = 3 # how often a failing job is tried
 PAUSE = dict(limit=3600, offline=300, signin=600, setup=600, missing=600) # the AI itself is unavailable: everything waits this long, unless it says when
@@ -20,6 +21,9 @@ class Tailor:
         try: x = places.read(self.answers_file, {}); self.answers, self.shut = Q.saved(x); t = x.get('open') if isinstance(x, dict) else 0
         except ValueError: self.answers, self.shut, t = {}, [], 0
         self.open = t if type(t) in (int, float) and t < time.time() + 86400 else 0; self.news = 0 # when they last answered something and didn't press Done; how often what they told changed
+        self.stories_file = os.path.join(part.data(), 'stories.json'); self.opened = False
+        try: self.book = S.saved(places.read(self.stories_file, {}))
+        except ValueError: self.book = S.saved({})
         self.state = dict(on=True, queue=[], tried={}, pause=0, wait=None)
         try: old = places.read(self.auto_file, {})
         except ValueError: old = {}
@@ -37,7 +41,8 @@ class Tailor:
     def job(self, i):
         """The job as it is now, or as it was when it closed."""
         j = next((j for j in self.part.read('jobs') or [] if j['id'] == i), None); return (j, True) if j else ((self.all.get(i) or {}).get('job'), False)
-    def told(self): return [(x['text'], x['about'], '') for x in self.added] + [(Q.fact(a), a['about'], a['term']) for a in self.answers.values() if a['yes']]
+    def told(self): return [(x['text'], x['about'], '') for x in self.added] + [(Q.fact(a), a['about'], a['term']) for a in self.answers.values() if a['yes']] + [(t, n, ANY) for t, n in S.facts(self.book['told'], self.entries())]
+    def entries(self): p = self.part.read('profile'); return S.entries(F.make(p, {})['original']) if p else []
     def start(self, profile, job, added=None): return F.make(profile, job, [dict(text=t, about=w) for t, w, _ in self.told()] if added is None else added)
     def places(self): p = self.part.read('profile'); o = F.make(p, {})['original'] if p else dict(work=[], projects=[]); return [n for n in [F.joined(e['title'], e['org']) for e in o['work']] + [e['name'] for e in o['projects']] if n]
 
@@ -84,7 +89,7 @@ class Tailor:
         d = (self.all.get(i) or {}).get('done') or {}; f = d.get('facts')
         if not isinstance(f, dict) or not d.get('match') or self.sent(i): return False
         now = {t: term for t, _, term in (self.told() if told is None else told)}; was = {t: k for k, t in f.items() if k[:1] == 'A'}
-        if any(Q.helps(t, term, d['match']) for t, term in now.items() if t not in was): return True
+        if any(term == ANY or Q.helps(t, term, d['match']) for t, term in now.items() if t not in was): return True
         gone = {k: t for t, k in was.items() if t not in now}
         if not gone: return False
         c = d['content']; cited = {k for q in points(c) for k in q.get('facts') or []}; rest = '\n'.join([t for k, t in f.items() if k not in gone] + list(now)); own = [x for g in c['skills'] for x in g['items']] + [q['text'] for q in points(c)]
@@ -147,7 +152,7 @@ class Tailor:
     def loop(self):
         while True:
             self.wake.wait(30); self.wake.clear() # clock time, so what was due while the computer slept runs soon after it wakes
-            try: self.tick()
+            try: self.prepare(); self.tick()
             except Exception as e: print('tailor:', type(e).__name__, flush=True)
 
     # what the jobs keep asking for
@@ -182,6 +187,49 @@ class Tailor:
         self.wake.set()
         return {}
     def hold(self): places.write(self.answers_file, dict(answers=self.answers, shut=self.shut, open=self.open))
+
+    # the interview
+    def stories(self, b):
+        """Every job and project with its five questions, the ones the resumes use most first. left: questions without an answer. show: whether the card is worth showing by itself."""
+        E = self.entries(); M = S.match(self.book['told'], E); used = collections.Counter(i.split('.')[0] for r in self.all.values() for q in points((r.get('done') or {}).get('content') or {}) for i in q.get('facts') or []); out = []
+        for e in sorted(E, key=lambda e: (-used[e['id']], not e['main'])):
+            said = (M.get(e['id']) or {}).get('said') or {}; own = self.book['asked'].get(e['sig']) or {}
+            out.append(dict(key=e['name'], name=e['name'], kind=e['kind'], answered=sum(not S.EMPTY.match(x['text']) for x in said.values()), left=len(S.KINDS) - len(said), new=e['sig'] not in self.book['shut'], asked=[dict(kind=k, ask=(said.get(k) or {}).get('ask') or own.get(k) or S.fixed(e, k), text=(said.get(k) or {}).get('text', ''), done=k in said) for k in S.KINDS]))
+        return dict(entries=out, left=sum(x['left'] for x in out), show=any(x['new'] and x['left'] for x in out))
+    def story(self, b):
+        """Saves one answer as it was typed. Empty means skipped."""
+        n, k, t = b.get('key'), b.get('kind'), b.get('text')
+        if not all(isinstance(x, str) for x in (n, k, t)) or k not in S.KINDS: raise ValueError('Something is missing. Reload the page.')
+        if len(t) > S.LONG: raise ValueError(f'Keep it under {S.LONG} characters.')
+        with self.lock:
+            E = self.entries(); e = next((e for e in E if e['name'] == n), None)
+            if not e: raise ValueError('This is no longer on your profile. Reload the page.')
+            was = self.told(); x = S.match(self.book['told'], E).get(e['id'])
+            if not x: x = dict(said={}); self.book['told'].append(x)
+            x.update(name=e['name'], org=e['org'], points=e['points']); x['said'][k] = dict(text=F.tidy(t), ask=(self.book['asked'].get(e['sig']) or {}).get(k) or S.fixed(e, k)); self.write()
+            if self.told() != was: self.changed()
+            return dict(resumes=len(self.following()), auto=self.state['on'])
+    def storied(self, b):
+        """The interview was closed, so the resumes may follow. The card comes back for a new job or project."""
+        with self.lock: self.book['shut'] = list(dict.fromkeys(self.book['shut'] + [e['sig'] for e in self.entries()]))[-300:]; self.write(); self.open = 0; self.hold()
+        self.wake.set(); return {}
+    def interview(self, b): self.opened = True; self.wake.set(); return self.stories({})
+    def write(self): places.write(self.stories_file, self.book)
+    def prepare(self):
+        """Fits the questions to the work, in one request for everything new. Without it there are the fixed ones."""
+        p, t = self.part.read('profile'), self.clock()
+        if not p or t < self.state['pause'] or not (self.opened or self.state['on'] and self.part.read('jobs')): return
+        E = self.entries(); T = self.book['tries']; todo = {e['sig'] for e in E if e['sig'] not in self.book['asked'] and T.get(e['sig'], (0, 0))[0] < S.TRIES and t - T.get(e['sig'], (0, 0))[1] >= 3600}
+        if not todo: return
+        c = p.get('contact') or {}; s = self.start(p, {}); wants = [x['term'] for x in self.asks()[:15]]; ok = {}
+        try: ok = S.read(self.part.call('ai.ask', S.ASK, S.prompt(E, todo, s, c, wants), S.SHAPE), E, s); again = False
+        except self.part.Unavailable as e: again = e.kind in PAUSE
+        except Exception as e: print('tailor:', type(e).__name__, flush=True); again = False
+        with self.lock:
+            for g in todo:
+                if again: T[g] = [T.get(g, (0, 0))[0] + 1, t]
+                else: self.book['asked'][g] = {k: F.show(q, c) for k, q in (ok.get(g) or {}).items()}; T.pop(g, None)
+            self.write()
 
     # I have this
     def add(self, b):
@@ -317,6 +365,6 @@ def sheet(d, c):
     return dict(order=c['order'], pages=c['pages'], summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=c.get('titles') or {})
 
 def start(part):
-    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)
+    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('GET', 'stories', t.stories); part.route('POST', 'interview', t.interview); part.route('POST', 'story', t.story); part.route('POST', 'storied', t.storied); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)
     part.route('POST', 'edit', t.edit); part.route('POST', 'undo', t.undo); part.route('POST', 'compare', t.compare); part.offer('ground', t.ground); part.offer('prove', t.prove); part.offer('hide', t.hide); part.offer('auto', t.automatic); part.offer('told', t.extra)
     threading.Thread(target=t.loop, daemon=True).start()

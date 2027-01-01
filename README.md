@@ -19,7 +19,7 @@ You need Claude Code with a paid Claude plan, or Codex with a ChatGPT account, a
 
 **Finds jobs.** It looks through public job boards every few hours and keeps the ones that fit your roles, places and visa situation. Your AI scores them against your profile.
 
-**Writes a resume for each job.** One page, rebuilt around what the employer asks for: your points rewritten boldly, new points drawn from your real work, sections added, renamed or moved. It is told never to invent an employer, a title, a degree, a tool or a number. It goes further than your own words, so read it before you apply. You can change any line. When jobs keep asking for something you never mentioned, it asks you once, Yes or No, and a yes goes into every resume it helps. You get PDF and Word, and a cover letter.
+**Writes a resume for each job.** One page, rebuilt around what the employer asks for: your points rewritten boldly, new points drawn from your real work, sections added, renamed or moved. It is told never to invent an employer, a title, a degree, a tool or a number. It goes further than your own words, so read it before you apply. You can change any line. When jobs keep asking for something you never mentioned, it asks you once, Yes or No, and a yes goes into every resume it helps. You get PDF and Word, and a cover letter. A short interview about your work brings out what you never wrote down: what was hard, what you decided, who used it.
 
 ![A resume next to the reasons for each choice](docs/pictures/resume.png)
 
