@@ -17,7 +17,7 @@ This describes what version 1.0 really does. It is updated with every new part.
 - **When you add a resume:** all the text and links in it, including your contact details.
 - **When you click Write from my notes:** those notes, and the name of that job or project.
 - **When the job hunt compares jobs:** the job postings, the roles and job types you want, and your education, work, projects, skills and extras. Not your name, contact details or city.
-- **When a resume is written for a job,** by itself for every new job if you leave that switched on, or when you ask: the posting; your education, work, projects, skills and extras; what you added with **I have this**; and the new resume, so further requests can check it, compare it with your own resume and explain it. The same happens again, once, for jobs you haven’t applied to when an update writes better resumes. Your name and contact details are replaced with marks such as `[NAME]` first, also where they appear inside your own text.
+- **When a resume is written for a job,** by itself for every new job if you leave that switched on, or when you ask: the posting; your education, work, projects, skills and extras; what you added with **I have this** or said yes to in the quick questions; and the new resume, so further requests can check it, compare it with your own resume and explain it. The same happens again, once, for jobs you haven’t applied to when an update writes better resumes. Your name and contact details are replaced with marks such as `[NAME]` first, also where they appear inside your own text.
 - **When a cover letter is written,** by the same switch or when you ask: the same as for a resume, and your reason for wanting the job if you typed one. Your name and contact details are replaced with marks first.
 - **When you click Draft with my AI** on a form: that question, the same facts as for a cover letter, and the words you add there. Your name and contact details are taken out.
 
@@ -39,7 +39,7 @@ Never sent: your answers to the form questions in your profile. That is work aut
 - **Your progress:** the jobs you applied to, how far each one got, and your weekly goal. This never goes to your AI. Light or dark is remembered by your browser.
 - **Your job hunt:** the jobs found with their descriptions and scores, companies you added or skipped, and which boards answered.
 - **Automatic resumes:** whether they are on, and which are waiting.
-- **Your tailored resumes:** each resume with its explanation, a copy of its job posting, and what you added with **I have this**.
+- **Your tailored resumes:** each resume with its explanation, a copy of its job posting, what you added with **I have this**, and your answers to the quick questions.
 - **Your files:** the PDF and Word files of each resume and cover letter, your changes to them, and your reason for wanting a job if you typed one.
 - **Your profile:** a copy of your resume, and everything on the profile page, including your answers to form questions.
 - **Your settings:** the address it uses on your computer.

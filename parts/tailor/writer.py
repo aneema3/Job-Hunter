@@ -20,6 +20,7 @@ The limit: an interview question or a background check must not be able to expos
 - a named tool, language, product or company that is not in the facts. Name a tool under a job or project only if that job's or project's own facts name it;
 - managing or supervising people, or a kind of work that the facts don't state and such work doesn't normally involve.
 Don't let something from one job or project seem to belong to another. If nothing the person did comes near a requirement, leave it out; never write "familiar with" or "eager to learn".
+A fact that only says "Has experience with" something is a yes the person gave: the thing itself is true, nothing more is known. If it is for a job or project, name it in a line about work there that plainly uses it. Otherwise put it in skills or implied. Never write that sentence itself.
 Marks such as [NAME] stand for hidden words. Copy them as they are when the line needs them.
 What to return:
 - summary: 2 sentences, 30-55 words, presenting the person as the match for this job, strongest evidence first. No "I", no company name, no wish or promise. facts: what it rests on. Empty text if there is too little to say.

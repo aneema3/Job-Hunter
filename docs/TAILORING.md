@@ -16,8 +16,8 @@
 | 5.12 Score (revises 5.5) | **done** |
 | 5.13 Resumes already made (extends 5.7) | **done** |
 | 5.14 What jobs keep asking for | **done** |
-| 5.15 Quick questions (extends 5.6) | next |
-| 5.16 Resumes follow the answers (extends 5.13) | |
+| 5.15 Quick questions (extends 5.6) | **done** |
+| 5.16 Resumes follow the answers (extends 5.13) | next |
 | 5.17 Second try for low ones (extends 5.9) | |
 | 5.18 Best jobs first | |
 
@@ -529,3 +529,28 @@ Code alone missed 9 of the 14 new lies; the AI caught them. The AI alone missed 
 **Found with ten real postings:** personal qualities written as requirements ("You also have an eye for great copy") came through at first.
 
 **Weak:** some words only make sense in their posting ("queue", "All Hands"). They rank low.
+
+## 5.15 Quick questions (`part.py`, `asks.py`, `parts/dashboard/web/asks.js`)
+**What the person sees:** a card on Today, "Your jobs keep asking for these". It opens one list of at most 20: Yes or No, one tap each. Yes asks where (a job, a project, a class, somewhere else) and, if they like, what they did with it. Every tap is saved at once. Settings shows what they said yes to, and lets them change it or answer more.
+
+**Rules**
+- Nothing is chosen beforehand, and everything can be skipped.
+- No is remembered and never asked again. Pressing an answer again takes it back.
+- The card needs at least 3 questions worth a point or more. Once closed, it comes back only for 5 new ones.
+- The words of a question come from the server, never from the page.
+
+**What a yes is:** a fact, "Has experience with Docker, used in Course Finder", tied to that job or project. It allows the word, in skills and in a line about that place. It doesn't allow a number, a result, years, a certificate, a course or a second tool; the fact check refuses those as before. The sentence itself never becomes a line on a resume.
+
+**Doors:** `GET questions` → {ask, more, jobs, show, places, answers}. `POST answer` {key, yes: true, false or null, about, words}. `POST answered` when the list is closed.
+
+**Tests:** `Answers` (14) and `AnswersAttacks` (12), and `quiz` in `tests/pages.mjs` with real clicks, the keyboard, a phone size, light and dark. Before the code 21 of the first 22 failed; the other one tests the fact check, which was there already. 13 deliberate breaks: 12 caught, a test added for the last.
+
+**Live (Claude Code, 18 requests).** What these made-up people have was fixed beforehand, 3 yeses each:
+
+| Posting | Without | With |
+|---|---|---|
+| Software intern (Stripe) | 47 | 60 |
+| Corporate finance intern | 22 | 43 |
+| Internal communications intern | 77 | 79 |
+
+**Found live, fixed test-first:** the fact check refused "used Claude in the campaign", because the fact didn't say where. And a corrected line could repeat what the lines around it already say; it now goes.

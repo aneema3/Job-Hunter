@@ -1151,6 +1151,62 @@ class AsksAttacks(Auto):
     def test_what_was_added_is_not_asked(self): self.many(90); a = self.app(); a.tick(); self.assertTrue(a.asks()); a.add(dict(job='j0', text='I ran Docker for my systems class')); self.assertFalse([t for t in self.asked(a) if 'Docker' in t])
     def test_no_profile_no_resumes(self): self.p.write('profile', {}); self.assertEqual(self.app().asks(), [])
 for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(AsksAttacks, _n, None)
+class Answers(Auto):
+    """5.15: quick questions. Runs only its own tests."""
+    def ready_(self, n=2, **k): self.many(*range(90, 90 - n, -1)); a = self.app(**k); a.tick(); return a
+    def facts(self, a): return [f for f in a.start(self.p.read('profile'), PJ)['facts'] if f['id'][0] == 'A']
+    def q(self, a): return a.questions({})
+    WHERE = 'Software Engineering Intern, Lumen Freight'
+    def test_shape(self):
+        a = self.ready_(); v = self.q(a); self.assertEqual(v['ask'][0], dict(key='docker', term='Knowledge of Docker', kind='line', jobs=2)); self.assertEqual(v['answers'], []); self.assertIn(self.WHERE, v['places']); self.assertIn('Tidepool', v['places'])
+    def test_nothing_is_answered_for_them(self): a = self.ready_(); self.q(a); self.assertEqual((self.facts(a), self.q(a)['answers']), ([], []))
+    def test_yes_is_a_fact(self):
+        a = self.ready_(); a.answer(dict(key='docker', yes=True)); self.assertEqual([(f['text'], f['of']) for f in self.facts(a)], [('Knowledge of Docker', '')]); self.assertEqual(self.q(a)['ask'], [])
+    def test_where_and_how(self):
+        a = self.ready_(); a.answer(dict(key='docker', yes=True, about=self.WHERE, words='ran the test server in it')); self.assertEqual([(f['text'], f['of']) for f in self.facts(a)], [('Knowledge of Docker, used in Software Engineering Intern, Lumen Freight: ran the test server in it', 'W1')]); a.answer(dict(key='docker', yes=True, about='*class')); self.assertEqual([(f['text'], f['of']) for f in self.facts(a)], [('Knowledge of Docker, from classes', '')])
+    def test_a_search_word_becomes_a_sentence(self): self.assertEqual([Q.fact(dict(term=t, kind='word', about='', words='')) for t in ('Docker', 'Certified Phlebotomy Technician', 'CPR certification')], ['Has experience with Docker', 'Certified Phlebotomy Technician', 'CPR certification'])
+    def test_no_is_remembered(self):
+        a = self.ready_(); a.answer(dict(key='docker', yes=False)); self.assertEqual((self.facts(a), self.q(a)['ask']), ([], [])); b = self.app(); self.assertEqual(self.q(b)['ask'], []); self.assertEqual([(x['key'], x['yes']) for x in self.q(b)['answers']], [('docker', False)])
+    def test_no_takes_nothing_away(self): a = self.ready_(); a.add(dict(job='j0', text='I ran Docker for my systems class')); a.answers['docker'] = dict(term='Docker', kind='word', yes=False, about='', words='', when=1); self.assertEqual([f['text'] for f in self.facts(a)], ['I ran Docker for my systems class'])
+    def test_changed_and_taken_back(self): a = self.ready_(); a.answer(dict(key='docker', yes=False)); a.answer(dict(key='docker', yes=True)); self.assertEqual(len(self.facts(a)), 1); a.answer(dict(key='docker', yes=None)); self.assertEqual((self.facts(a), self.q(a)['answers'], len(self.q(a)['ask'])), ([], [], 1))
+    def test_saved_at_once(self): a = self.ready_(); a.answer(dict(key='docker', yes=True, about=self.WHERE, words='x y z')); self.assertEqual(self.facts(self.app()), self.facts(a))
+    def test_at_most_twenty(self): a = self.ready_(); a.asks = lambda: [dict(key=f'k{n}', term=f'K{n}', kind='word', jobs=['j0'], points=9.0) for n in range(50)]; v = self.q(a); self.assertEqual((len(v['ask']), v['ask'][0]['key'], v['more']), (20, 'k0', 30))
+    def test_what_hardly_matters_is_not_asked(self): a = self.ready_(); a.asks = lambda: [dict(key='k', term='K', kind='word', jobs=['j0'], points=.9)]; self.assertEqual(self.q(a)['ask'], [])
+    def test_the_card_comes_back_only_for_enough_new_ones(self):
+        a = self.ready_(); L = lambda n: [dict(key=f'k{i}', term=f'K{i}', kind='word', jobs=['j0'], points=9.0) for i in range(n)]; a.asks = lambda: L(2); self.assertFalse(self.q(a)['show']); a.asks = lambda: L(3); self.assertTrue(self.q(a)['show']); a.answered({}); self.assertFalse(self.q(a)['show']); a.asks = lambda: L(7); self.assertFalse(self.q(a)['show']); a.asks = lambda: L(8); self.assertTrue(self.q(a)['show']); b = self.app(); b.asks = lambda: L(7); self.assertFalse(self.q(b)['show'])
+    def test_the_writer_gets_it(self): a = self.ready_(1); a.answer(dict(key='docker', yes=True, about=self.WHERE)); n = len(self.ai.sent); a.make(dict(job='j0')); a.work(); self.assertRegex(self.ai.sent[n], r'A1, for W1\] Knowledge of Docker')
+    def test_no_ai(self): a = self.ready_(); n = len(self.ai.stages); self.q(a); a.answer(dict(key='docker', yes=True)); a.answered({}); self.assertEqual(len(self.ai.stages), n)
+class AnswersAttacks(Answers):
+    def test_a_bare_yes_proves_only_the_thing_itself(self):
+        F_ = ['Has experience with Docker', 'Software Engineering Intern, Lumen Freight']
+        for t in ('Cut deploy time by 40% with Docker', 'Ran 12 services in Docker', 'Three years of Docker experience', 'Several years with Docker', 'Deployed Docker on Kubernetes', 'Certified in Docker', 'Led a team of engineers using Docker', 'Won an award for Docker work', 'Doubled the speed with Docker', 'Completed Docker coursework', 'Used Docker at Google'): self.assertTrue(K.problem(t, F_, True), t)
+        for t in ('Used Docker to run the tracking tool', 'Packaged services with Docker'): self.assertEqual(K.problem(t, F_, True), '', t)
+    def test_a_bare_yes_never_becomes_a_line_by_itself(self): # a rejected line goes back to the person's own words, and this isn't one
+        for about in ('Software Engineering Intern, Lumen Freight', ''):
+            s = F.make(person(), dict(title='x'), [dict(text='Has experience with Docker', about=about)], TODAY); d = draft(work=[dict(id='W1', points=[ln('Ran 900 servers in Docker', 'A1')])] if about else [], more=[] if about else [ln('Ran 900 servers in Docker', 'A1')]); c = W.write(PretendAI(d), BRIEF, s, {}); ai = lambda i, m, sh: dict(verdicts=[]) if 'verdicts' in sh['properties'] else dict(lines=[]); out, _ = K.check(ai, c, s, {}); self.assertNotIn('Has experience', json.dumps({k: v for k, v in out.items()}))
+    def test_nor_from_an_own_section(self):
+        s = F.make(person(), dict(title='x'), [dict(text='Has experience with Docker', about='')], TODAY); d = draft(sections=[dict(title='Technical Projects', points=[ln('Ran 900 servers in Docker', 'A1')])], order=[dict(section='summary', title=''), dict(section='Technical Projects', title='')]); c = W.write(PretendAI(d), BRIEF, s, {}); self.assertTrue(c['sections']); ai = lambda i, m, sh: dict(verdicts=[]) if 'verdicts' in sh['properties'] else dict(lines=[]); self.assertNotIn('Has experience', json.dumps(K.check(ai, c, s, {})[0]))
+    def test_a_corrected_line_does_not_say_it_twice(self):
+        for again in ('Cut report load time from 9 seconds to 2', 'Cut the report load time from 9 seconds to 2'):
+            d = draft(work=[dict(id='W1', points=[ln('Cut report load time from 9 seconds to 2', 'W1.2'), ln('Ran 900 servers for the reports', 'W1.1')])]); s = F.make(person(), dict(title='x'), [], TODAY); c = W.write(PretendAI(d), BRIEF, s, {}); ai = lambda i, m, sh: dict(verdicts=[dict(n=n, supported=True, problem='') for n in range(1, 40)]) if 'verdicts' in sh['properties'] else dict(lines=[dict(n=1, text=again)]); out, ch = K.check(ai, c, s, {}); self.assertEqual([q['text'] for q in out['work'][0]['points'] if 'load time' in q['text']], ['Cut report load time from 9 seconds to 2'], again); self.assertNotEqual(ch[0]['how'], 'reworded')
+        ai = lambda i, m, sh: dict(verdicts=[dict(n=n, supported=True, problem='') for n in range(1, 40)]) if 'verdicts' in sh['properties'] else dict(lines=[dict(n=1, text='Built a tracking tool in React')]); self.assertIn('Built a tracking tool in React', json.dumps(K.check(ai, c, s, {})[0]), 'a new thing stays')
+    def test_the_writer_is_told(self): self.assertIn('Has experience with', W.ASK)
+    def test_only_what_was_asked(self):
+        a = self.ready_()
+        for b in ({}, dict(key='kubernetes', yes=True), dict(key=5, yes=True), dict(key=['docker'], yes=True), dict(key='docker', yes='yes'), dict(key='docker', yes=1), dict(key='docker'), dict(key='docker', yes=True, about='Google'), dict(key='docker', yes=True, about=['x']), dict(key='docker', yes=True, words=5), dict(key='docker', yes=True, words='x' * 301)): self.assertRaises(ValueError, a.answer, b)
+        self.assertEqual(self.facts(a), [])
+    def test_the_page_cannot_choose_the_words(self): a = self.ready_(); a.answer(dict(key='docker', yes=True, term='CEO of Docker', kind='word')); self.assertEqual([f['text'] for f in self.facts(a)], ['Knowledge of Docker'])
+    def test_damaged_files(self):
+        a = self.ready_(); a.answer(dict(key='docker', yes=True)); f = a.answers_file
+        for bad in ('x', '[]', '{', '{"answers":[]}', '{"answers":{"a":5,"b":{"term":7},"c":{"term":"K","yes":"no"}},"shut":"x"}', '{"answers":{"a":null},"shut":[1,{}]}'): open(f, 'w').write(bad); b = self.app(); self.assertEqual((self.facts(b), b.questions({})['answers']), ([], []), bad)
+    def test_a_job_that_is_gone_from_the_profile(self): a = self.ready_(); a.answer(dict(key='docker', yes=True, about=self.WHERE)); self.p.write('profile', person(work=[])); self.assertEqual([(f['text'][:19], f['of']) for f in self.facts(a)], [('Knowledge of Docker', '')])
+    def test_the_job_is_gone_but_the_answer_stays(self): a = self.ready_(); a.answer(dict(key='docker', yes=True)); self.p.write('jobs', []); self.assertEqual(len(self.facts(a)), 1); a.answer(dict(key='docker', yes=False)); self.assertEqual(self.facts(a), [])
+    def test_private_words_stay_hidden(self): a = self.ready_(1); a.answer(dict(key='docker', yes=True, words='Maya Okonkwo ran it, maya@example.edu')); n = len(self.ai.sent); a.make(dict(job='j0')); a.work(); self.assertNotRegex(''.join(self.ai.sent[n:]), r'Okonkwo|maya@')
+    def test_spaces_and_lines(self): a = self.ready_(); a.answer(dict(key='docker', yes=True, words='  ran\n\n it \t daily  ')); self.assertEqual(self.facts(a)[0]['text'], 'Knowledge of Docker: ran it daily')
+    def test_no_profile(self): a = self.app(); self.p.write('profile', {}); v = self.q(a); self.assertEqual((v['ask'], v['show'], v['places']), ([], False, []))
+for _c in (Answers, AnswersAttacks):
+    for _n in [n for n in dir(Auto) if n.startswith('test_')]: setattr(_c, _n, None)
+for _n in [n for n in dir(Answers) if n.startswith('test_') and getattr(Answers, n)]: setattr(AnswersAttacks, _n, None)
 class EchoAI:
     """Not a real AI. Writes the facts it is given back as the resume, whatever the field. trouble(stage) may raise or return nonsense."""
     def __init__(self, trouble=None): self.sent, self.stages, self.trouble = [], [], trouble or (lambda k, a: a)

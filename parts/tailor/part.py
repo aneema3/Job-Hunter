@@ -6,6 +6,7 @@ def _load(n): s = importlib.util.spec_from_file_location(f'{__name__}_{n}', os.p
 B, Q = _load('brief'), _load('asks'); M = Q.M; K = M.K; W, F = K.W, K.F
 SHOWN = ('name', 'email', 'phone', 'city', 'state', 'linkedin', 'github', 'website') # what a resume shows; the street stays out
 
+MOST = 20 # questions at once
 TRIES = 3 # how often a failing job is tried
 PAUSE = dict(limit=3600, offline=300, signin=600, setup=600, missing=600) # the AI itself is unavailable: everything waits this long, unless it says when
 
@@ -14,6 +15,9 @@ class Tailor:
         self.part, self.lock, self.wake, self.queue, self.now = part, threading.RLock(), threading.Event(), [], None; self.dir = os.path.join(part.data(), 'resumes'); os.makedirs(self.dir, mode=0o700, exist_ok=True); self.file = os.path.join(part.data(), 'added.json'); self.all = {}; self.clock = time.time; self.auto_file = os.path.join(part.data(), 'auto.json')
         try: self.added = places.read(self.file, [])
         except ValueError: self.added = []
+        self.answers_file = os.path.join(part.data(), 'answers.json')
+        try: self.answers, self.shut = Q.saved(places.read(self.answers_file, {}))
+        except ValueError: self.answers, self.shut = {}, []
         self.state = dict(on=True, queue=[], tried={}, pause=0, wait=None)
         try: old = places.read(self.auto_file, {})
         except ValueError: old = {}
@@ -31,7 +35,8 @@ class Tailor:
     def job(self, i):
         """The job as it is now, or as it was when it closed."""
         j = next((j for j in self.part.read('jobs') or [] if j['id'] == i), None); return (j, True) if j else ((self.all.get(i) or {}).get('job'), False)
-    def start(self, profile, job, added=None): return F.make(profile, job, self.added if added is None else added)
+    def start(self, profile, job, added=None): return F.make(profile, job, self.added + [dict(text=Q.fact(a), about=a['about']) for a in self.answers.values() if a['yes']] if added is None else added)
+    def places(self): p = self.part.read('profile'); o = F.make(p, {})['original'] if p else dict(work=[], projects=[]); return [n for n in [F.joined(e['title'], e['org']) for e in o['work']] + [e['name'] for e in o['projects']] if n]
 
     # making one
     def make(self, b):
@@ -132,7 +137,30 @@ class Tailor:
         p = self.part.read('profile')
         if not p: return []
         L = [dict(id=i, company=j.get('company'), title=j.get('title'), rows=m.get('rows'), words=m.get('words')) for j in self.part.read('jobs') or [] if not j.get('hidden') for i in [j['id']] for m in [((self.all.get(i) or {}).get('done') or {}).get('match')] if m and not self.sent(i)]
-        return Q.gather(L, '\n'.join(f['text'] for f in self.start(p, {})['facts']))
+        return Q.gather(L, '\n'.join(f['text'] for f in self.start(p, {})['facts']), self.answers)
+    def questions(self, b):
+        """The quick questions: at most 20, and everything answered so far. show: whether the card is worth showing by itself."""
+        L = [x for x in self.asks() if x['points'] >= 1]; top = L[:MOST]; fresh = [x for x in top if x['key'] not in self.shut]
+        return dict(ask=[dict(key=x['key'], term=x['term'], kind=x['kind'], jobs=len(x['jobs'])) for x in top], more=len(L) - len(top), jobs=len({i for x in top for i in x['jobs']}), show=len(fresh) >= (5 if self.shut else 3), places=self.places(),
+                    answers=[dict(key=k, **{n: a[n] for n in ('term', 'kind', 'yes', 'about', 'words')}) for k, a in sorted(self.answers.items(), key=lambda x: -x[1]['when'])])
+    def answer(self, b):
+        """yes: true, false, or null to take the answer back. The words of the question come from here, never from the page."""
+        k, yes, about, words = b.get('key'), b.get('yes', 0), b.get('about', ''), b.get('words', '')
+        if not isinstance(k, str) or yes is not None and type(yes) is not bool or not isinstance(about, str) or not isinstance(words, str): raise ValueError('Something is missing. Reload the page.')
+        if len(words) > 300: raise ValueError('Keep it under 300 characters.')
+        with self.lock:
+            q = self.answers.get(k) or next((x for x in self.asks() if x['key'] == k), None)
+            if not q: raise ValueError('This question is no longer open. Reload the page.')
+            if about and about != Q.CLASS and about not in self.places() and about != q.get('about'): raise ValueError('Choose one of your jobs or projects.')
+            if yes is None: self.answers.pop(k, None)
+            else: self.answers[k] = dict(term=q['term'], kind=q['kind'], yes=yes, about=about if yes else '', words=F.tidy(words) if yes else '', when=self.clock())
+            self.hold()
+        return {}
+    def answered(self, b):
+        """The card was closed. It comes back when enough new questions matter."""
+        with self.lock: self.shut = list(dict.fromkeys(self.shut + [x['key'] for x in self.questions({})['ask']] + ['']))[-500:]; self.hold()
+        return {}
+    def hold(self): places.write(self.answers_file, dict(answers=self.answers, shut=self.shut))
 
     # I have this
     def add(self, b):
@@ -257,6 +285,6 @@ def sheet(d, c):
     return dict(order=c['order'], pages=c['pages'], summary=q(c['summary']) if c['summary'] else None, education=c['education'], work=[e(x) for x in c['work']], projects=[e(x) for x in c['projects']], skills=[dict(id=g['id'], group=g['group'], items=g['items'], own=bool(g.get('own'))) for g in c['skills']], extras=[q(x) for x in c['extras']], sections=[e(x) for x in c.get('sections') or []], titles=c.get('titles') or {})
 
 def start(part):
-    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.offer('list', t.list)
+    t = Tailor(part); part.route('GET', 'state', t.view); part.route('POST', 'make', t.make); part.route('POST', 'add', t.add); part.route('POST', 'remove', t.remove); part.route('POST', 'auto', t.auto); part.route('GET', 'questions', t.questions); part.route('POST', 'answer', t.answer); part.route('POST', 'answered', t.answered); part.offer('list', t.list)
     part.route('POST', 'edit', t.edit); part.route('POST', 'undo', t.undo); part.route('POST', 'compare', t.compare); part.offer('ground', t.ground); part.offer('prove', t.prove); part.offer('hide', t.hide); part.offer('auto', t.automatic)
     threading.Thread(target=t.loop, daemon=True).start()

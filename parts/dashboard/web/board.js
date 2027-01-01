@@ -1,5 +1,6 @@
 // The dashboard: Today, Jobs, Progress and Settings, all on one page.
 import { call, el } from '/web/api.js';
+import { quiz, told } from '/parts/dashboard/asks.js';
 import { fills, load as filled } from '/parts/dashboard/fills.js';
 import { LOGO, html, icon, mono, ring } from '/web/look.js';
 const DAY = 864e5, HAND = 'Manual', AUTO = 'Autofill', $ = (s, r = document) => r.querySelector(s), put = (e, ...k) => { e.append(...k.filter(x => x != null && x !== false && x !== '')); return e; }, box = (c, ...k) => put(el('div', c), ...k);
@@ -85,12 +86,14 @@ function radar() {
 function care() { // only what needs the person
   const L = []; for (const x of T.steps) if (!x.done) L.push(['alert', x.title, x.note || 'Needs your attention', x.link || '/?step=' + x.part, 'Fix', true]);
   if (H.problem && !H.now) L.push(['alert', 'The last search failed', H.problem]); if (H.note && !H.now) L.push(['spark', 'Your AI is busy', H.note]); if (X.place && (!X.place.path || X.place.problem)) L.push(['folder', X.place.path ? 'Your resume folder' : 'Where should resumes be saved?', X.place.problem || 'They stay there, even if you uninstall Job Hunter.', '/hunt#folder', 'Choose', !!X.place.problem]);
+  if (X.quick?.show) L.push(['target', 'Your jobs keep asking for these', `${X.quick.ask.length} quick questions. Each yes makes your resumes stronger.`, () => quick(false), 'Answer']);
   if (X.ask > 0) L.push(['doc', 'Fill in more of every form', `${X.ask} question${X.ask === 1 ? '' : 's'} many forms ask. Answer once, or skip.`, '/profile#answers.status', 'Answer']);
   if (X.ext && !X.ext.seen) L.push(['puzzle', 'Autofill is off', 'Add the extension, and it fills in forms for you.', '/autofill', 'Add']);
   if (X.up?.new && !X.up.code) L.push(['down', `Job Hunter ${X.up.new} is ready`, 'Takes about a minute. Your data stays.', '#settings', 'Update']);
   const q = quiet().length; if (q > 2) L.push(['clock', `${q} have been quiet for 3 weeks`, 'Most employers never reply. It isn’t about you.', '#progress', 'See']);
-  const w = box('care'); w.append(...L.slice(0, 3).map(([i, t, p, h, a, bad]) => { const e = box('ask' + (bad ? ' bad' : ''), icon(i), box('', el('b', '', t), el('p', 'mute', p))); if (h) e.append(link(a, 'small', h)); return e; })); return L.length ? w : '';
+  const w = box('care'); w.append(...L.slice(0, 3).map(([i, t, p, h, a, bad]) => { const e = box('ask' + (bad ? ' bad' : ''), icon(i), box('', el('b', '', t), el('p', 'mute', p))); if (h) e.append(typeof h === 'function' ? btn(a, 'small', h) : link(a, 'small', h)); return e; })); return L.length ? w : '';
 }
+const quick = old => quiz(X.quick, old, async (yes, n) => { await extra(); if (n) toast(yes ? 'Saved. Your resumes can use it.' : 'Saved.'); });
 const today = () => [hello(), care(), box('bento', next(), week(), tile('daily', 'Last 14 days', 'chart', bars(daily(14), { name: 'Applications in the last 14 days', tall: 132 })), tile('path', 'Your applications', 'later', flow()), tile('search', 'Job search', 'search', radar()))];
 
 // Jobs
@@ -172,7 +175,7 @@ function settings() {
   const sw = el('input', 'switch'); sw.type = 'checkbox'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Write resumes and cover letters by themselves'); sw.checked = !!X.auto; sw.onchange = act(async () => { try { await call('tailor/auto', { on: sw.checked }); X.auto = sw.checked; } catch (e) { sw.checked = !sw.checked; throw e; } });
   const NAME = { ai: 'Your AI', profile: 'Your profile', hunt: 'Job search', autofill: 'Extension and saved answers' }, f = el('nav', 'foot'); f.setAttribute('aria-label', 'About'); for (const [t, u] of [['Setup directions', '/setup'], ['Privacy', '/privacy'], ['Uninstall', '/?uninstall']]) { const a = el('a', '', t); a.href = u; f.append(a); } f.append(el('span', '', 'Version ' + T.version));
   return [box('head', h), box('sets', ...T.steps.map(x => go(ICON[x.part] || ['gear', '#63636a', '#8a8a90'], NAME[x.part] || x.title, x.done ? x.part === 'hunt' ? 'Sources, schedule and resume folder' : x.note || 'Ready' : x.note || 'Needs your attention', x.link || '/?step=' + x.part, !x.done)),
-    H.tailor && one(['doc', '#0062cc', '#21b4ff'], 'Write resumes by themselves', 'For every new job, with a cover letter. Uses your AI plan.', sw), one(['sun', '#48484c', '#8a8a90'], 'Appearance', '', choose('Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, v => { try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch { /* storage is off */ } document.documentElement.style.colorScheme = v === 'auto' ? '' : v; draw(); })), updates(one)), fills(() => { if (view === 'settings') draw(); extra(); }, toast), f];
+    H.tailor && one(['doc', '#0062cc', '#21b4ff'], 'Write resumes by themselves', 'For every new job, with a cover letter. Uses your AI plan.', sw), one(['sun', '#48484c', '#8a8a90'], 'Appearance', '', choose('Appearance', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, v => { try { v === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch { /* storage is off */ } document.documentElement.style.colorScheme = v === 'auto' ? '' : v; draw(); })), updates(one)), told(X.quick, quick), fills(() => { if (view === 'settings') draw(); extra(); }, toast), f];
 }
 function cheer() { // for an offer, and nothing else
   if (calm()) return; const c = box('cheer'); c.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 46; i++) { const p = el('i'); p.style.cssText = `--x:${Math.random() * 100}vw;--d:${(Math.random() * .5).toFixed(2)}s;--r:${Math.round(Math.random() * 900)}deg;--k:var(--${['applied', 'interview', 'offer', 'fit'][i % 4]})`; c.append(p); } document.body.append(c); setTimeout(() => c.remove(), 3200);
@@ -205,6 +208,6 @@ export default async function (m, status) {
   extra(true); addEventListener('visibilitychange', () => { if (!document.hidden) extra(); });
 }
 async function extra(first) { // what isn't about jobs, again whenever the person comes back
-  const before = JSON.stringify(X), [p, e, t, c, up] = await Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common'), get('update'), filled()]); X = { place: p, ext: e && { ...e, seen: !!e.seen }, auto: t?.auto?.on, ask: c?.left, up }; if (up?.going) watch();
+  const before = JSON.stringify(X), [p, e, t, c, up, quick] = await Promise.all([get('documents/place'), get('autofill/state'), get('tailor/state'), get('profile/common'), get('update'), get('tailor/questions'), filled()]); X = { place: p, ext: e && { ...e, seen: !!e.seen }, auto: t?.auto?.on, ask: c?.left, up, quick }; if (up?.going) watch();
   if ((first || view === 'settings' || JSON.stringify(X) !== before) && ['today', 'settings'].includes(view) && !$('dialog[open]')) redraw();
 }

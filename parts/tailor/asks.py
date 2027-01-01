@@ -55,3 +55,13 @@ def gather(L, known='', answered=()):
             t = PLUS.sub('', r['text']).strip(); k = key(core(t))
             if k and k not in groups and not QUALITY.search(t) and new(t, j, k, True): add(k, [t], 'line', j['id'], better([up(x) if m == n else x for m, x in enumerate(j['rows'])], j['words']))
     return sorted((dict(key=k, term=min(x['terms'], key=lambda t: (-x['terms'][t], len(t), t)), kind=x['kind'], jobs=sorted(set(x['jobs'])), points=round(x['points'], 1)) for k, x in out.items()), key=lambda x: (-x['points'], -len(x['jobs']), x['key']))
+
+PAPER = B(r'(?i)certif|licen[sc]|registered\b') # has it or not; nobody has "experience with" a certificate
+def fact(a):
+    """What a yes says, in one line. Nothing more than the person tapped and typed."""
+    t = a['term'] if a['kind'] == 'line' or PAPER.search(a['term']) else 'Has experience with ' + a['term']; return t + (', from classes' if a['about'] == CLASS else ', used in ' + a['about'] if a['about'] else '') + (': ' + a['words'] if a['words'] else '')
+CLASS = '*class'
+def saved(x):
+    """The answers file, without anything damaged. -> answers {key: {term, kind, yes, about, words, when}}, keys the card was closed on"""
+    x = x if isinstance(x, dict) else {}; A = x.get('answers'); shut = x.get('shut'); good = lambda a: isinstance(a, dict) and all(isinstance(a.get(k), str) for k in ('term', 'kind', 'about', 'words')) and a['term'].strip() and type(a.get('yes')) is bool and isinstance(a.get('when'), (int, float))
+    return {k: a for k, a in (A if isinstance(A, dict) else {}).items() if good(a)}, [k for k in (shut if isinstance(shut, list) else []) if isinstance(k, str)]

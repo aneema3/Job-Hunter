@@ -103,6 +103,7 @@ def problem(text, facts, bold=False):
             if name and not spelled and (len(w) > 1 or w not in 'AI') and not (first and n == 0 and w[1:] == w[1:].lower() and not re.search(r'\d', w)) and not any(x in known for x in map(stem, MAKERS.get(w.casefold(), '').split())): return w
     return ''
 
+BARE = re.compile(r'Has experience with ') # a quick yes. It allows a word, and is no line of a resume itself
 # The whole check
 def check(ask, content, start, contact, letter=False):
     bold = not letter; c = copy.deepcopy(content); T = {f['id']: f['text'] for f in start['facts']}; keep = F.known(start); hide = lambda t: F.hide(t, contact, keep); today = datetime.date.today().strftime('%B %Y'); L = []
@@ -133,6 +134,11 @@ def check(ask, content, start, contact, letter=False):
         for y in ask(FIXBOLD if bold else FIX + LETTER, show(bad, True), LINES)['lines']: new.setdefault(y['n'], y['text'])
         for n, x in enumerate(bad, 1): t = F.show(W.neat(new.get(n, ''), T, letter or x['e'] is None), contact); x['q']['text'] = t if t and len(t) <= (450 if x['e'] is None else W.LONG) else x['was']
         again = [x for x in bad if x['q']['text'] != x['was']]; [x.update(why='') for x in again]; judge([x for x in again if x['q']['text'] not in x['facts']])
+    sense = lambda t: {stem(w) for w in W.words(t).split() if w not in W.SMALL}
+    for x in bad: # a corrected line that says nothing the lines around it don't say already is one too many
+        if bold and x['e'] and not x['why'] and x['q']['text'] != x['was']:
+            a, rest = sense(x['q']['text']), set().union(*[sense(y['q']['text']) for y in L if y['e'] is x['e'] and y is not x and not y['why']])
+            if len(a & rest) >= .7 * len(a): x['why'] = 'says again what another line says'
     changes = []
     for i, x in enumerate(bad): 
         if not x['why']: changes.append(dict(was=x['was'], now=x['q']['text'], why=first[i], how='reworded'))
@@ -143,9 +149,9 @@ def check(ask, content, start, contact, letter=False):
         if x['e'] in own_: x['e']['points'].remove(x['q']); L_ += [dict(id=i, text=T[i]) for i in x['q']['facts'] if (i[0] == 'X' or i[0] == 'A' and not of[i]) and i not in {y['id'] for y in L_} | {k for z in own_ for q in z['points'] for k in q['facts']}]
         elif x['e']:
             P = x['e']['points']; at = next(n for n, q in enumerate(P) if q is x['q']); covered = {i for q in P if id(q) not in gone for i in q['facts'] if '.' in i and not i.endswith('.t') or i[0] == 'A'}
-            back = [dict(id=x['q']['id'] + ('' if n == 0 else 'abcdefghijklmnop'[n % 16]), text=T[i], facts=[i]) for n, i in enumerate(i for i in x['q']['facts'] if ('.' in i and not i.endswith('.t') or i[0] == 'A') and i not in covered)]; P[at:at + 1] = back
+            back = [dict(id=x['q']['id'] + ('' if n == 0 else 'abcdefghijklmnop'[n % 16]), text=T[i], facts=[i]) for n, i in enumerate(i for i in x['q']['facts'] if ('.' in i and not i.endswith('.t') or i[0] == 'A' and not BARE.match(T[i])) and i not in covered)]; P[at:at + 1] = back
         changes.append(dict(was=x['was'], now=' / '.join(q['text'] for q in back), why=why[id(x)], how='original' if back else 'removed'))
-    c['extras'] = more['points'] + L_; own = {e['id']: e['points'] for k in ('work', 'projects') for e in start['original'][k]}
+    c['extras'] = more['points'] + [x for x in L_ if not BARE.match(x['text'])]; own = {e['id']: e['points'] for k in ('work', 'projects') for e in start['original'][k]}
     for e in c['work'] + c['projects']:
         if not e['points'] and own.get(e['id']): e['points'] = [dict(id=f"{e['id']}-{n}", text=p['text'], facts=[p['id']]) for n, p in enumerate(own[e['id']])]
     if own_: # an own section with nothing left goes; an extra it had taken comes back
