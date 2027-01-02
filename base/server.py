@@ -108,14 +108,19 @@ class Handler(BaseHTTPRequestHandler):
         if not re.fullmatch(r'\d{1,12}', n): self.close_connection = True; return self.reply(400, {'error': 'Bad request'})
         n = int(n)
         if (self.headers.get('Origin') or '').startswith('chrome-extension://'): return self.door(n)
-        if not self.ours() or not secrets.compare_digest(self.headers.get('X-Job-Hunter') or '', TOKEN): return self.reply(403, {'error': 'Not allowed'})
+        if not self.ours() or not secrets.compare_digest(self.headers.get('X-Job-Hunter') or '', TOKEN): return self.refuse(n)
         if n > 20_000_000: return self.reply(413, {'error': 'Too large'})
         try: b = json.loads(self.rfile.read(n) or b'{}')
         except ValueError: return self.reply(400, {'error': 'Bad request'})
         self.api('POST', urlsplit(self.path).path, b)
+    def refuse(self, n):
+        """Reads what was sent before saying no. Windows cuts a connection that is closed with something unread, and the answer with it."""
+        try: self.connection.settimeout(2); n <= 65536 and self.rfile.read(n)
+        except OSError: pass
+        self.reply(403, {'error': 'Not allowed'})
     def door(self, n):
         ids, fn = DOORS.get(self.path, ((), None))
-        if self.headers.get('Host') not in self.names() or len(self.headers.get_all('Origin')) != 1 or self.headers.get('Origin') not in ids: return self.reply(403, {'error': 'Not allowed'})
+        if self.headers.get('Host') not in self.names() or len(self.headers.get_all('Origin')) != 1 or self.headers.get('Origin') not in ids: return self.refuse(n)
         if n > 1_000_000: return self.reply(413, {'error': 'Too large'})
         try: b = json.loads(self.rfile.read(n) or b'{}'); assert isinstance(b, dict)
         except (ValueError, AssertionError): return self.reply(400, {'error': 'Bad request'})

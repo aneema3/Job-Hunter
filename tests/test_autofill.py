@@ -65,6 +65,14 @@ class Connection(Served):
     def test_the_extension_gets_only_its_own_door(self):
         for m, p in (('GET', '/'), ('GET', '/ping'), ('GET', '/api/status'), ('POST', '/api/status'), ('POST', '/api/run'), ('POST', '/api/profile/save'), ('GET', '/api/autofill/fill'), ('POST', '/api/autofill/../run'), ('POST', '/api/autofill/nothing')):
             for more in ({}, {'X-Job-Hunter': server.TOKEN}): s, t, _ = self.raw(m, p, {}, {'Origin': self.me, **more}); self.assertIn(s, (403, 404), (m, p)); self.assertNotIn(server.TOKEN, t)
+    def test_a_refusal_comes_after_the_whole_request(self): # Windows cuts a connection that is closed with something unread, and the answer with it
+        import socket
+        for o in (self.me, 'https://evil.example', f'http://127.0.0.1:{self.port}'):
+            for whole in (True, False):
+                with socket.create_connection(('127.0.0.1', self.port), 8) as c:
+                    c.sendall(f'POST /api/run HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\nOrigin: {o}\r\nContent-Length: 2\r\n\r\n'.encode()); c.settimeout(.3)
+                    with self.assertRaises(socket.timeout, msg=o): c.recv(1)
+                    c.settimeout(8); whole and c.sendall(b'{}'); self.assertIn(b' 403 ', c.recv(99), (o, whole)) # one that never sends the rest is refused too
     def test_a_script_cant_read_the_key_from_our_page(self):
         for d in ('empty', 'script', 'image', 'iframe', 'object'): s, t, _ = self.raw('GET', '/', headers={'Sec-Fetch-Dest': d}); self.assertEqual(s, 403, d); self.assertNotIn(server.TOKEN, t)
         for d in ('document', None): self.assertIn(server.TOKEN, self.raw('GET', '/', headers={'Sec-Fetch-Dest': d})[1])
