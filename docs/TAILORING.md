@@ -26,6 +26,7 @@
 | 5.22 The five-second look (revises 5.11) | **done** |
 | 5.23 The recruiter test | tried, not built |
 | 5.24 Draft with AI | **done** |
+| 5.25 The explanation, redesigned (revises 5.6) | **done** |
 
 All of it is in `parts/tailor/`. Only the AI the person connected does the work, through `part.call('ai.ask')`. `part.py` runs the stages, stores the results and serves the page.
 
@@ -789,3 +790,22 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 **Tests:** `Drafts` and `DraftsAttacks` in `tests/test_tailor.py`; `tale`, `quiz` and `tailor` in `tests/pages.mjs`.
 
 **Live** (made-up people, 8 questions, 3 rounds, about 20 requests): the first version invented nothing but was mostly gaps, so the likely answers were added. In the last round every question got a usable draft.
+
+## 5.25 The explanation, redesigned (`web/page.js`, `web/page.css`; revises 5.6)
+**Purpose:** the left side answers "how well does this fit, and what can I do about it?" in one look. Before, nine cards of the same weight stood under each other, the counting rules came before the result, and the same numbers were said three times.
+
+**What it shows:** four tabs.
+- **Overview:** the match, the points gained over the original, one block per requirement (full, half, empty), at most two gaps to fill (must-haves first), why the person fits, and who they want. How the match is counted is one press away.
+- **Requirements:** each one once, what is missing first, with "I have this" next to it. Then the search words, and what isn't counted.
+- **Changes:** the plan, then new, reworded, order and headings, left out. The person's own changes, with Undo, come first.
+- **Interview:** what they may ask.
+
+**Same as before:** the data, the score, selecting something to see its line on the resume, and Draft with AI. Nothing was taken out.
+
+**Based on:** summary first and details on request (Nielsen Norman Group), and an explanation that says what to do next (Google's People + AI Guidebook).
+
+**Tests:** the browser test `explain`, with a full explanation: 9 requirements, 5 personal qualities, 20 search words and 14 changes. It checks each tab at 1360, 920, 390 and 320 pixels, in light and dark.
+
+**Bugs found and fixed:** the open tab wasn't marked when the page opened; "See all" counted personal qualities; the name of the phone tab that isn't open was too faint (older).
+
+**Not tested:** with real users.
