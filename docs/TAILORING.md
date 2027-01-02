@@ -800,12 +800,19 @@ One of four scored ones rose, by one requirement, and none reached 70. The first
 - **Changes:** the plan, then new, reworded, order and headings, left out. The person's own changes, with Undo, come first.
 - **Interview:** what they may ask.
 
+**A calmer screen (second round):** at 1288 by 727 pixels, a resume being written left only two thirds of the screen for reading, and each requirement repeated "Must-have" and "I have this".
+- The top is one line: back, the job, and what is being written. The page starts at 75 pixels, not 245.
+- Each requirement and change is one short row. Opening it shows the line that proves it, what it said before, and "I have this". Several can be open. Only "Nice to have" is marked, and must-haves come first.
+- While a resume is written, only the top line changes. What is being read stays where it is, and open rows stay open.
+- One note above the resume, not two.
+- Based on: two panes that scroll apart are fine when each clearly has its own part (Baymard's tests), people scan headings first (Nielsen Norman Group, eye tracking), no more than two levels to open, and more than one open at a time (Nielsen Norman Group).
+
 **Same as before:** the data, the score, selecting something to see its line on the resume, and Draft with AI. Nothing was taken out.
 
 **Based on:** summary first and details on request (Nielsen Norman Group), and an explanation that says what to do next (Google's People + AI Guidebook).
 
 **Tests:** the browser test `explain`, with a full explanation: 9 requirements, 5 personal qualities, 20 search words and 14 changes. It checks each tab at 1360, 920, 390 and 320 pixels, in light and dark.
 
-**Bugs found and fixed:** the open tab wasn't marked when the page opened; "See all" counted personal qualities; the name of the phone tab that isn't open was too faint (older).
+**Bugs found and fixed:** the open tab wasn't marked when the page opened; "See all" counted personal qualities; an undone change didn't show until the page was opened again (caught by the older test while building); the name of the phone tab that isn't open was too faint (older).
 
 **Not tested:** with real users.
