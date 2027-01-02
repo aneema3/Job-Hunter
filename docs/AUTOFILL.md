@@ -332,6 +332,8 @@ If this works, Workday moves to Autofill in `parts/hunt/sources.py`: add `workda
 
 **It shows** the job, how much was filled, what is left (a click goes there), which resume and cover letter were attached, and problems with **Try again**. It appears only where there is a form that Job Hunter fills. It can be folded, and stays folded on the next form. In a small window it starts folded.
 
+**Order (redesigned after 5.25):** the number of questions still to answer comes first. Then **Required** in its own colored box, **Optional** below it in grey (folded when there are four or more), and last what is done: files with a tick, filled answers, remembered answers. A file that isn't attached is said above the questions. When a form marks nothing as required, the panel doesn't guess: everything stands under "Left for you".
+
 **Rules for the page:** the page can't read the panel or press its buttons: it is closed to the page, and only real clicks and keys count. The panel never takes the keyboard by itself, never covers the page when printing, and keys typed in it don't start the page's shortcuts.
 
 **Draft with my AI** is on questions in the student's own words, for a job with a resume. One click writes a draft, with the same facts and the same fact check as the cover letter. The question is information, never instructions. The student reads and edits it, and only **Put it in the form** puts it there. It never replaces text that is already in the box. A sentence that goes past the box's limit is left out whole. A reason in the student's own words can be added, and then it is written again.
